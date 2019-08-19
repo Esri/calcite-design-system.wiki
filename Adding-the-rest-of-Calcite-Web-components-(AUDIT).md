@@ -1,25 +1,15 @@
 Exploration of what adding the rest of the Calcite-Web components would look like.
 
+# Inputs, forms, validation (phase 2)
 
-# Labels
-`<calcite-label type="blue"></calcite-label>`
+# Pagination (phase 2)
 
-# Panels
+# super select (phase 2)
 
-# Breadcrumbs
+# Chips (labels) (phase 2)
 
-# Tooltips
+# Stepper (phase 2, vertical orientation)
 
-# Tables
+# Tooltips (phase 2)
 
-# Form Validation
-
-# Text Inputs
-
-# Input Groups
-
-# Sub Nav
-
-# Side Nav
-
-# Pagination
+# color-picker (phase 2)
