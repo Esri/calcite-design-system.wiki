@@ -1,6 +1,6 @@
 Exploration of what adding the rest of the Calcite-Web components would look like.
 
-# Inputs, forms, validation
+# Inputs, forms & validation
 
 # Pagination
 
