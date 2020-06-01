@@ -1,4 +1,4 @@
-## Component preview & Storybook documentation
+## Component Storybook
 A live playground of our components
 > https://esri.github.io/calcite-components
 
@@ -6,7 +6,15 @@ A live playground of our components
 Example applications for consuming Calcite Components in `Angular`, `Ember`, `React`, and `Vue`.
 > https://github.com/ArcGIS/calcite-components-examples
 
-
-## Sketch library
+## Calcite Sketch Libraries
 Symbol and type libraries for designers
 > https://github.com/Esri/calcite-sketch-libraries
+
+## Other Calcite Repositories
+### Calcite Base
+Tokens, mixins, and other Sass utilities for Esri's Calcite Design System
+> https://github.com/Esri/calcite-base
+
+### Calcite Colors
+Esri's official color documentation repository that is leveraged by Calcite Web and all other Esri initiatives.
+> https://github.com/Esri/calcite-colors
