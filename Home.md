@@ -12,7 +12,7 @@ Symbol and type libraries for designers
 
 ## Other Calcite Repositories
 ### Calcite App Components
-A collection of Calcite Components for building single page applications
+A collection of layout components for building single page applications
 > https://github.com/Esri/calcite-app-components
 
 ### Calcite Base
