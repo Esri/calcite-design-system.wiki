@@ -3,7 +3,7 @@ A live playground of our components
 > https://esri.github.io/calcite-components
 
 ## Calcite Components Examples
-Example applications for consuming Calcite Components in `Angular`, `Ember`, `React`, and `Vue`.
+Example applications for consuming Calcite Components in `Angular`, `Ember`, `React`, `Preact`, and `Vue`.
 > https://github.com/ArcGIS/calcite-components-examples
 
 ## Calcite Sketch Libraries
