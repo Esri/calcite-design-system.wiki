@@ -1,6 +1,9 @@
 After porting components from calcite-app-components, there are a number of components that have structural and functional overlap. Some of these may also have different use cases.
 
-## Notice, Tip, and Card
+## Alert, Notice, Tip, and Card
+
+### Alert
+Conveys timely information and appears on a layer above the interface.
 
 ### Notice
 Conveys inline information such as warnings, errors, or general information.
@@ -15,6 +18,7 @@ Convey introductory information that can lead to more content.
 
 | Component | Image | body text | "more" link | footer | 
 |-----------|-------|-----------|-------------|--------|
+| Alert | ❌  | ✔️  | ✔️ | ❌ |
 | Notice | ❌  | ✔️  | ✔️ | ❌ |
 | Tip | ✔️ | ✔️ | ✔️ | ❌  |
 | Card | ✔️ | ✔️ | ❌  | ✔️ |
