@@ -16,12 +16,12 @@ Convey introductory information that can lead to more content.
 
 ### Anatomy overlaps
 
-| Component | Image | body text | "more" link | footer | 
-|-----------|-------|-----------|-------------|--------|
-| Alert | ❌  | ✔️  | ✔️ | ❌ |
-| Notice | ❌  | ✔️  | ✔️ | ❌ |
-| Tip | ✔️ | ✔️ | ✔️ | ❌  |
-| Card | ✔️ | ✔️ | ❌  | ✔️ |
+| Component | Image | body text | "more" link | footer | "stackable" with count | 
+|-----------|-------|-----------|-------------|--------|------------------------|
+| Alert | ❌  | ✔️  | ✔️ | ❌ | ✔️ |
+| Notice | ❌  | ✔️  | ✔️ | ❌ | ❌  |
+| Tip | ✔️ | ✔️ | ✔️ | ❌  | ❌  |
+| Card | ✔️ | ✔️ | ❌  | ✔️ | ❌  |
 
 ### Tip Manager
 The Tip Manager is related in that it is a carousel that houses Tips. Notice and Card does not have this kind of thing.
