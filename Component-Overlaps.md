@@ -23,7 +23,7 @@ Convey introductory information that can lead to more content.
 | Alert | ✔️ | ❌  | ✔️ | ✔️ | ✔️ | ❌ | ✔️ | ✔️ |
 | Notice | ✔️ | ❌  | ✔️ | ✔️  | ✔️ | ❌ | ✔️ | ❌  |
 | Tip | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ❌  |  ✔️ |❌  |
-| Tile | ✔️ | ❌  | ✔️ | ✔️ | ❌  | ✔️ | ❌  | ❌  |
+| Tile | ✔️ | ❌  | ✔️ | ✔️ | ❌  | ❌  | ❌  | ❌  |
 | Card | ❌  | ✔️ | ✔️ | ✔️ | ❌  | ✔️ | ❌  | ❌  |
 
 ### Tip Manager
