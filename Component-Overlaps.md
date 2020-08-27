@@ -1,3 +1,5 @@
+After porting components from calcite-app-components, there are a number of components that have structural and functional overlap. Some of these may also have different use cases.
+
 ## Notice and Tip
 
 ### Notice
