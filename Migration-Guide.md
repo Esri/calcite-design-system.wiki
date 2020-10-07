@@ -1,10 +1,8 @@
-![status: draft](https://img.shields.io/badge/status-draft-c4c4c4)
-
 All `calcite-app-components` will now be shipping as part of `calcite-components`. There were a few changes that went into some calcite-app-components when moved, so this guide is meant to help existing users move to the latest `calcite-components` version and avoid any conflicts. 
 
 ## Steps
 
-1. Update your `calcite-components` dependency and/or scripts to version `1.0.0-beta.41` (or greater). 
+1. Update your `calcite-components` dependency and/or scripts to version `next` or  `>= 1.0.0-beta.42` (when released). 
 2. Remove all `calcite-app-components` dependency and/or scripts.
 3. Make any necessary adjustments based on the change section below.
 
@@ -19,13 +17,9 @@ For consistency, styling adjustments were made. Some of these adjustments includ
 * font sizing 
 * spacing
 
-### `calcite-block`
-
-Alignment changes were made.
-
 ### `calcite-flow`
 
-Changes were made to allow it to work with `calcite-panel` instead of `calcite-flow-item`s.
+Changes were made to allow it to work with `calcite-panel` instead of `calcite-flow-item`s ([see below for an example](./#flowitem-and-panel)).
 
 **BREAKING CHANGES**:
 
@@ -33,8 +27,7 @@ Changes were made to allow it to work with `calcite-panel` instead of `calcite-f
 
 ### `calcite-panel`
 
-* Height adjustments were made.
-* This component replaces `calcite-flow-item`. The following methods/props/events/slots were added for this purpose:
+* This component replaces `calcite-flow-item` ([see below for an example](./#flowitem-and-panel)). The following methods/props/events/slots were added for this purpose:
 
   **Methods**
   
@@ -62,6 +55,8 @@ Changes were made to allow it to work with `calcite-panel` instead of `calcite-f
   * `header-actions-end`
   * `header-menu-actions`
 
+* Common usage of `header-content` can now be accomplished using the newly added `heading` and `summary` properties.
+
 **BREAKING CHANGES**:
 
 * `header-leading-content` slot was renamed to `header-actions-start`
@@ -69,8 +64,6 @@ Changes were made to allow it to work with `calcite-panel` instead of `calcite-f
 * `detachedScale` was removed in favor of `heightScale` and `width-scale` – existing usages of `detachedScale` need to be renamed to `heightScale`
 
 ### `calcite-pick-list`
-
-Alignment changes were made.
 
 **BREAKING CHANGES**:
 
@@ -86,24 +79,18 @@ Alignment changes were made.
 
 **BREAKING CHANGES**:
 
+* `secondaryAction` was renamed to `actionsEnd`.
 * `textDescription` was removed - use `description` instead.
 * `textLabel` was removed - use `label` instead.
+* `textRemove` was removed - use `intlRemove` instead.
 
-### `calcite-shell-panel`
-
-Alignment changes were made for un-detached use cases.
-
-### `calcite-tip`, `calcite-tip-group`, `calcite-tip-manager`
-
-Alignment changes were made.
+### `calcite-tip-group`
 
 **BREAKING CHANGES**:
 
-`textGroupTitle` (`calcite-tip-group`) was removed - use `groupTitle` instead.
+`textGroupTitle` was removed - use `groupTitle` instead.
 
 ### `calcite-value-list`
-
-Alignment changes were made.
 
 **BREAKING CHANGES**:
 
@@ -113,6 +100,7 @@ Alignment changes were made.
 
 **BREAKING CHANGES**:
 
+* `secondaryAction` was renamed to `actionsEnd`.
 * `textDescription` was removed - use `description` instead.
 * `textLabel` was removed - use `label` instead.
 
@@ -122,7 +110,8 @@ Alignment changes were made.
 FlowItem has been replaced by Panel. Panel now has all the capabilities that FlowItem but the slot names have changed. There are few additional options too. Here is a before and after:
 
 #### Before
-```
+
+```html
 <calcite-flow>
   <calcite-flow-item ...>
     <!-- content -->
@@ -153,7 +142,8 @@ FlowItem has been replaced by Panel. Panel now has all the capabilities that Flo
 ```
 
 #### After
-```
+
+```html
 <flow>
   <calcite-panel ...>
     <!-- content -->
@@ -187,5 +177,3 @@ FlowItem has been replaced by Panel. Panel now has all the capabilities that Flo
   </calcite-panel>
 </flow>
 ```
-
-Panel's `header-content` amd `footer` slots still work and will override any of the newer slots.
