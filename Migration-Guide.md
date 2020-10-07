@@ -19,7 +19,7 @@ For consistency, styling adjustments were made. Some of these adjustments includ
 
 ### `calcite-flow`
 
-Changes were made to allow it to work with `calcite-panel` instead of `calcite-flow-item`s ([see below for an example](./#flowitem-and-panel)).
+Changes were made to allow it to work with `calcite-panel` instead of `calcite-flow-item`s ([see below for an example](#flowitem-and-panel)).
 
 **BREAKING CHANGES**:
 
