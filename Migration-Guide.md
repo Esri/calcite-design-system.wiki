@@ -27,7 +27,7 @@ Changes were made to allow it to work with `calcite-panel` instead of `calcite-f
 
 ### `calcite-panel`
 
-* This component replaces `calcite-flow-item` ([see below for an example](./#flowitem-and-panel)). The following methods/props/events/slots were added for this purpose:
+* This component replaces `calcite-flow-item` ([see below for an example](#flowitem-and-panel)). The following methods/props/events/slots were added for this purpose:
 
   **Methods**
   
