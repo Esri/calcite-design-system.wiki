@@ -84,6 +84,11 @@ Changes were made to allow it to work with `calcite-panel` instead of `calcite-f
 * `textLabel` was removed - use `label` instead.
 * `textRemove` was removed - use `intlRemove` instead.
 
+### `calcite-shell-panel`
+
+**BREAKING CHANGES**
+ * `detached-scale` was renamed to `detached-height-scale`.
+
 ### `calcite-tip-group`
 
 **BREAKING CHANGES**:
