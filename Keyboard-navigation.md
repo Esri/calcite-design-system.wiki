@@ -1,4 +1,5 @@
 ### Keyboard navigation
+[Additional resource](https://webaim.org/techniques/keyboard/)
 
 | Key | action |
 |-----|--------|
