@@ -10,11 +10,6 @@ Example applications for consuming Calcite Components in `Angular`, `Ember`, `Re
 Symbol and type libraries for designers
 > https://github.com/Esri/calcite-sketch-libraries
 
-## Other Calcite Repositories
-### Calcite App Components
-A collection of layout components for building single page applications
-> https://github.com/Esri/calcite-app-components
-
 ### Calcite Base
 Tokens, mixins, and other Sass utilities for Esri's Calcite Design System
 > https://github.com/Esri/calcite-base
