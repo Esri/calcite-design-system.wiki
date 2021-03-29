@@ -10,9 +10,9 @@ Example applications for consuming Calcite Components in `Angular`, `Ember`, `Re
 Symbol and type libraries for designers
 > https://github.com/Esri/calcite-sketch-libraries
 
-### Calcite Base
-Tokens, mixins, and other Sass utilities for Esri's Calcite Design System
-> https://github.com/Esri/calcite-base
+### Calcite Styles
+Tokens, mixins, and other style utilities for Esri's Calcite Design System
+> https://github.com/Esri/calcite-styles
 
 ### Calcite Colors
 Esri's official color documentation repository that is leveraged by Calcite Web and all other Esri initiatives.
