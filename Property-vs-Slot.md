@@ -16,7 +16,7 @@
 
 ## Action Items
 * Review places where we disallow the default slot
-* Refactor components to use slots when adding external content, e.g. Button should have ``content-start`` and ``content-end`` slots in place of ``iconStart`` and ``iconEnd`` properties.
-* For now, retain existing properties, e.g. ``iconStart`` in Button or ``icon`` in Action. Let those properties remain as convenience properties and consider for deprecation on a case-by-case basis.
+* Refactor components to use slots when adding external content, e.g. Button should have ``content-start`` and ``content-end`` slots in place of ``icon-start`` and ``icon-end`` properties.
+* For now, retain existing properties, e.g. ``icon-start`` in Button or ``icon`` in Action. Let those properties remain as convenience properties and consider for deprecation on a case-by-case basis.
 * Components will include styles for known ::slotted components.
 
