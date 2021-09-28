@@ -7,31 +7,34 @@
 To release a new version of Calcite Components you must:
 
 1. Be a member of the [@esri](https://www.npmjs.com/org/esri) organization on npm.
-1. Be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components).
-1. Make sure you have a remote named `origin` pointing to [Esri/calcite-components](https://github.com/Esri/calcite-components).
-1. Ensure you have set up an access token (see below)
-1. Run `npm run release:prepare`. This script will:
+2. Be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components).
+3. Make sure you have a remote named `origin` pointing to [Esri/calcite-components](https://github.com/Esri/calcite-components).
+4. Ensure you have set up an access token (see below)
+5. Run `npm run release:prepare`. This script will:
 
-- Create a build
-- Run all the tests
-- Update the package version
-- Create a changelog entry for the current release
-- Create a commit and tag it - ⚠️ **Note** if you need to make changes after this step, make sure to amend the commit (`git commit --amend`) and recreate the tag (`git tag --force <version>`)
+    - Create a build
+    - Run all the tests
+    - Update the package version
+    - Create a changelog entry for the current release
+    - Create a commit and tag it - ⚠️ **Note** if you need to make changes after this step, make sure to amend the commit (`git commit --amend`) and recreate the tag (`git tag --force <version>`)
 
-1. Run `npm run release:publish`. This script will:
+6. Run `npm run release:publish`. This script will:
 
-- Push the release tag to the repo
-- Publish to NPM
-- Publish to GitHub (including source and package)
+    - Push the release tag to the repo
+    - Publish to NPM
+    - Publish to GitHub (including source and package)
 
-1. Lastly, run `npm run release:docs` to update the docs. This script will:
+7. Run `npm run release:docs` to update the docs. This script will:
 
-- Create the component doc
-- Create the storybook build
-- Push all doc content to the `gh-pages` branch
+    - Create the component doc
+    - Create the storybook build
+    - Push all doc content to the `gh-pages` branch
 
-  **Note**: this script can be run anytime the docs need to be updated
 
+
+     **Note**: this script can be run anytime the docs need to be updated
+
+8. Lastly, release the output targets following [these steps](https://devtopia.esri.com/WebGIS/calcite-components/wiki/Release-Process)
 ### Setting up an access token for release
 
 In order for the release script to work, you'll need to generate an access token with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
