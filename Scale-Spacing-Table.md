@@ -1,5 +1,10 @@
 More info in issue [#2972](https://github.com/Esri/calcite-components/issues/2972)
 
+* All units are in `rem`s.
+* "S", "M", and "L" are for scale.
+* "x" and "y" are for x-scale and y-scale.
+* "f" is for font-size.
+* last two columns are for general increments between scales.
 
 | A              | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
 | -------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
