@@ -1,16 +1,16 @@
 More info in issue [#2972](https://github.com/Esri/calcite-components/issues/2972)
 
 
-| A              | Sx    | Sy   | Sf       | Mx   | My  | Mf        | Lx  | Ly   | Lf       | spacing | font |
-| -------------- |:------|:-----|:---------|:-----|:----|:----------|:----|:-----|:---------|:--------|:-----|
+| A              | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
+| -------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
 | accordion      | NA |
-| accordion-item | 0.5   | 0.25 | **0.75** | 0.75 | 0.5 | **0.875** | 1.0 | 0.75 | **1.0** | 0.25 asymmetrical | **0.125** |
-| action         | 0.5   | 0.5  | **0.75** | 1.0 | 1.0 | **0.875** | 1.25 | 1.25 | **1.0** | 0.5, 0.25 | **0.125** |
-| action-group   |
-| action-menu    |
-| action-pad     |
-| action-bar     |
-| alert          |
+| accordion-item | 0.5   | 0.25 | f 0.75 | 0.75 | 0.5 | f 0.875 | 1.0 | 0.75 | f 1.0 | 0.25 | 0.125 |
+| action         | 0.5   | 0.5  | f 0.75 | 1.0 | 1.0 | f 0.875 | 1.25 | 1.25 | f 1.0 | 0.5, 0.25 | 0.125 |
+| action-group   | NA |
+| action-menu    | NA |
+| action-pad     | NA |
+| action-bar     | NA |
+| alert          | 0.5 | 0.5 | f 0.875 | 0.75 | 0.75 | 1.0 | 1.0 | 1.0 | f 1.125 | 0.25 | 0.125 |
 | avatar         |
 
 
