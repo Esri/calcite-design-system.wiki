@@ -4,8 +4,8 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | A              | Sx    | Sy   | Sf       | Mx   | My  | Mf        | Lx  | Ly   | Lf       | spacing | font |
 | -------------- |:------|:-----|:---------|:-----|:----|:----------|:----|:-----|:---------|:--------|:-----|
 | accordion      | NA |
-| accordion-item | 0.5   | 0.25 | **0.75** | 0.75 | 0.5 | **0.875** | 1.0 | 0.75 | **1.0** | 0.25 | **0.125** |
-| action         | 0.25 | 0.25 | **0.75** |
+| accordion-item | 0.5   | 0.25 | **0.75** | 0.75 | 0.5 | **0.875** | 1.0 | 0.75 | **1.0** | 0.25 asymmetrical | **0.125** |
+| action         | 0.5   | 0.5  | **0.75** | 1.0 | 1.0 | **0.875** | 1.25 | 1.25 | **1.0** | 0.5, 0.25 | **0.125** |
 | action-group   |
 | action-menu    |
 | action-pad     |
