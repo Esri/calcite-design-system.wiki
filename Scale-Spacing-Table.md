@@ -1,18 +1,17 @@
 More info in issue [#2972](https://github.com/Esri/calcite-components/issues/2972)
 
-Units are presented as x, y pairs.
 
-| A              | S Unit    | M Unit    | L Unit    | increment |
-| -------------- | --------- | --------- | --------- |-----------|
-| accordion      | NA | NA | NA | NA |
-| accordion-item | 0.5, 0.25 | 0.75, 0.5 | 1.0, 0.75 | 0.25 |
-| action         |        |        |        |     |
-| action-group   |        |        |        |     |
-| action-menu    |        |        |        |     |
-| action-pad     |        |        |        |     |
-| action-bar     |        |        |        |     |
-| alert          |        |        |        |     |
-| avatar         |        |        |        |     |
+| A              | Sx    | Sy   | Sf       | Mx   | My  | Mf        | Lx  | Ly   | Lf       | spacing | font |
+| -------------- |:------|:-----|:---------|:-----|:----|:----------|:----|:-----|:---------|:--------|:-----|
+| accordion      | NA |
+| accordion-item | 0.5   | 0.25 | **0.75** | 0.75 | 0.5 | **0.875** | 1.0 | 0.75 | **1.0** | 0.25 | **0.125** |
+| action         | 0.25 | 0.25 | **0.75** |
+| action-group   |
+| action-menu    |
+| action-pad     |
+| action-bar     |
+| alert          |
+| avatar         |
 
 
 
