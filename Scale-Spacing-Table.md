@@ -31,7 +31,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | C                      | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
 | ---------------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
 | card                   | na    | na   | na     | 0.75 | 0.75 | **0.875** | na   | na   | na     | na      | na   |
-| checkbox               |        |        |        |
+| checkbox               | 0.75  | 0.75 | na     | 0.875 | 0.875 | na   | 1   | 1   | na      | 0.125   | na   |
 | chip                   |        |        |        |
 | color-picker           |        |        |        |
 | color-picker-hex-input |        |        |        |
