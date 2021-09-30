@@ -36,7 +36,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | color-picker           | 0.75 | 0.75 (1.5 fixed) | **0.75** | 0.75 | 0.75 (1.5 fixed) | **0.75** | 1.0 | 1.0 (2.0 fixed) | **0.875** | -- | -- |
 | color-picker-hex-input |        |        |        |
 | color-picker-swatch    |        |        |        |
-| combobox               |        |        |        |
+| combobox               | 0.5 | 1.5 fixed | **0.75** | 0.75 | 2.0 fixed | **0.875** | 1.0 | 2.75 fixed | **1.0** | _0.25_ | **0.125** |
 | combobox-item          |        |        |        |
 
 
