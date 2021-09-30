@@ -33,7 +33,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | card                   | na    | na   | na     | 0.75 | 0.75 | **0.875** | na   | na   | na     | na      | na   |
 | checkbox               | 0.75  | 0.75 | na     | 0.875 | 0.875 | na   | 1   | 1   | na      | 0.125   | na   |
 | chip                   | 0.5, 0.25 | 1.5 fixed | **0.75** | 0.75, 6px | 2 fixed | **0.875** | 1.0, 0.5 | 2.75 fixed | **1.0** | 0.25 | **0.125** |
-| color-picker           |        |        |        |
+| color-picker           | 0.75 | 0.75 (1.5 fixed) | **0.75** | 0.75 | 0.75 (1.5 fixed) | **0.75** | 1.0 | 1.0 (2.0 fixed) | **0.875** | -- | -- |
 | color-picker-hex-input |        |        |        |
 | color-picker-swatch    |        |        |        |
 | combobox               |        |        |        |
