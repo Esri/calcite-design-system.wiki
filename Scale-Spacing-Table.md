@@ -23,7 +23,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | B             | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
 | ------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
 | block         | NA    | NA   | NA     | 0    | 0.75 | **0.875**  | NA  | NA   | NA     | NA      | NA   |
-| block-section | NA    | NA   | NA     | 0    | 0.75 (p, m combo) | **0.875** | NA | NA | NA | NA | NA |
+| block-section | NA    | NA   | NA     | 0    | 0.75 (combo) | **0.875** | NA | NA | NA | NA | NA |
 | button        | 7px   | 3px  | **0.75**   | 11px | 7px | **0.875**  | 15px | 11px | **1.0** | ??? | **0.125** |
 
 
