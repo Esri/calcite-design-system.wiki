@@ -28,9 +28,9 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 
 
 
-| C                      | S Unit | M Unit | L Unit |
-| ---------------------- | ------ | ------ | ------ |
-| card                   |        |        |        |
+| C                      | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
+| ---------------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
+| card                   | NA    | NA   | NA     | 0.75 | 0.75 | **0.875** | NA   | NA   | NA     | NA      | NA   |
 | checkbox               |        |        |        |
 | chip                   |        |        |        |
 | color-picker           |        |        |        |
