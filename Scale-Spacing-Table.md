@@ -8,13 +8,13 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 
 | A              | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
 | -------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
-| accordion      | NA |
+| accordion      | na |
 | accordion-item | 0.5   | 0.25 | **0.75** | 0.75 | 0.5 | **0.875** | 1.0 | 0.75 | **1.0** | 0.25 | **0.125** |
 | action         | 0.5   | 0.5  | **0.75** | 1.0 | 1.0 | **0.875** | 1.25 | 1.25 | **1.0** | 0.5, 0.25 | **0.125** |
-| action-group   | NA |
-| action-menu    | NA |
-| action-pad     | NA |
-| action-bar     | NA |
+| action-group   | na |
+| action-menu    | na |
+| action-pad     | na |
+| action-bar     | na |
 | alert          | 0.5 | 0.5 | **0.875** | 0.75 | 0.75 | **1.0** | 1.0 | 1.0 | **1.125** | 0.25 | **0.125** |
 | avatar         | 1.5 | 1.5 | **0.625** | 2.0 | 2.0 | **0.75** | 2.75 | 2.75 | **1.0** | 0.5, 0.75 | **0.125, 0.25** |
 
@@ -22,15 +22,15 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 
 | B             | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
 | ------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
-| block         | NA    | NA   | NA     | 0    | 0.75 | **0.875**  | NA  | NA   | NA     | NA      | NA   |
-| block-section | NA    | NA   | NA     | 0    | 0.75 (combo) | **0.875** | NA | NA | NA | NA | NA |
+| block         | na    | na   | na     | 0    | 0.75 | **0.875**  | na  | na   | na     | na      | na   |
+| block-section | na    | na   | na     | 0    | 0.75 (combo) | **0.875** | na | na | na | na | na |
 | button        | 7px   | 3px  | **0.75**   | 11px | 7px | **0.875**  | 15px | 11px | **1.0** | ??? | **0.125** |
 
 
 
 | C                      | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
 | ---------------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
-| card                   | NA    | NA   | NA     | 0.75 | 0.75 | **0.875** | NA   | NA   | NA     | NA      | NA   |
+| card                   | na    | na   | na     | 0.75 | 0.75 | **0.875** | na   | na   | na     | na      | na   |
 | checkbox               |        |        |        |
 | chip                   |        |        |        |
 | color-picker           |        |        |        |
