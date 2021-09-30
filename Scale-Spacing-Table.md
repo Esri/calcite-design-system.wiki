@@ -41,9 +41,9 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 
 
 
-| D                        | S Unit | M Unit | L Unit |
-| ------------------------ | ------ | ------ | ------ |
-| date-picker              |        |        |        |
+| D                        | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
+| ------------------------ |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
+| date-picker              | 0.25 | 0.5 | **0.75** | 0.25 | 0.75 | **1.0** | 0.25 | 1.0 | **1.125** | 00, 0.25 | -- |
 | date-picker-day          |        |        |        |
 | date-picker-month        |        |        |        |
 | date-picker-month-header |        |        |        |
