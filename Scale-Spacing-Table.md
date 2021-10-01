@@ -47,7 +47,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 
 | F-H    | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
-| fab    |     |     |     |     |     |     |     |     |     |         |      |
+| fab    | see Button |     |     |     |     |     |     |     |     |         |      |
 | filter |     |     |     |     |     |     |     |     |     |         |      |
 | flow   |     |     |     |     |     |     |     |     |     |         |      |
 | graph  |     |     |     |     |     |     |     |     |     |         |      |
