@@ -39,7 +39,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | ------------------------ | :--- | :-- | :------- | :--- | :--- | :------ | :--- | :-- | :-------- | :------- | :--- |
 | date-picker              | 0.25 | 0.5 | **0.75** | 0.25 | 0.75 | **1.0** | 0.25 | 1.0 | **1.125** | 00, 0.25 | --   |
 | date-picker-day          | 0.0 | 0.125 | **0.75** | 0.25 | 0.25 | **0.875** | 0.25 | 0.25 | **1.0** | -- | 0.125 |
-| date-picker-month        |      |     |          |      |      |         |      |     |           |          |      |
+| date-picker-month        | --  |     |          |      |      |         |      |     |           |          |      |
 | date-picker-month-header |      |     |          |      |      |         |      |     |           |          |      |
 | dropdown                 |      |     |          |      |      |         |      |     |           |          |      |
 | dropdown-group           |      |     |          |      |      |         |      |     |           |          |      |
