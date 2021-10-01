@@ -1,158 +1,134 @@
 More info in issue [#2972](https://github.com/Esri/calcite-components/issues/2972)
 
-* All units are in `rem`s.
-* "S", "M", and "L" are for scale.
-* "x" and "y" are for x-scale and y-scale.
-* "f" is for font-size.
-* last two columns are for general increments between scales.
+- All units are in `rem`s.
+- "S", "M", and "L" are for scale.
+- "x" and "y" are for x-scale and y-scale.
+- "f" is for font-size.
+- last two columns are for general increments between scales.
 
-| A              | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
-| -------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
-| accordion      | na |
-| accordion-item | 0.5   | 0.25 | **0.75** | 0.75 | 0.5 | **0.875** | 1.0 | 0.75 | **1.0** | 0.25 | **0.125** |
-| action         | 0.5   | 0.5  | **0.75** | 1.0 | 1.0 | **0.875** | 1.25 | 1.25 | **1.0** | 0.5, 0.25 | **0.125** |
-| action-group   | na |
-| action-menu    | na |
-| action-pad     | na |
-| action-bar     | na |
-| alert          | 0.5 | 0.5 | **0.875** | 0.75 | 0.75 | **1.0** | 1.0 | 1.0 | **1.125** | 0.25 | **0.125** |
-| avatar         | 1.5 fixed | 1.5 fixed | **0.625** | 2.0 fixed | 2.0 fixed | **0.75** | 2.75 fixed | 2.75 fixed | **1.0** | 0.5, 0.75 | **0.125, 0.25** |
+| A              | Sx        | Sy        | Sf        | Mx        | My        | Mf        | Lx         | Ly         | Lf        | spacing   | font            |
+| -------------- | :-------- | :-------- | :-------- | :-------- | :-------- | :-------- | :--------- | :--------- | :-------- | :-------- | :-------------- |
+| accordion      | na        |
+| accordion-item | 0.5       | 0.25      | **0.75**  | 0.75      | 0.5       | **0.875** | 1.0        | 0.75       | **1.0**   | 0.25      | **0.125**       |
+| action         | 0.5       | 0.5       | **0.75**  | 1.0       | 1.0       | **0.875** | 1.25       | 1.25       | **1.0**   | 0.5, 0.25 | **0.125**       |
+| action-group   | na        |
+| action-menu    | na        |
+| action-pad     | na        |
+| action-bar     | na        |
+| alert          | 0.5       | 0.5       | **0.875** | 0.75      | 0.75      | **1.0**   | 1.0        | 1.0        | **1.125** | 0.25      | **0.125**       |
+| avatar         | 1.5 fixed | 1.5 fixed | **0.625** | 2.0 fixed | 2.0 fixed | **0.75**  | 2.75 fixed | 2.75 fixed | **1.0**   | 0.5, 0.75 | **0.125, 0.25** |
 
+| B             | Sx  | Sy  | Sf       | Mx   | My           | Mf        | Lx   | Ly   | Lf      | spacing | font      |
+| ------------- | :-- | :-- | :------- | :--- | :----------- | :-------- | :--- | :--- | :------ | :------ | :-------- |
+| block         | na  | na  | na       | 0    | 0.75         | **0.875** | na   | na   | na      | na      | na        |
+| block-section | na  | na  | na       | 0    | 0.75 (combo) | **0.875** | na   | na   | na      | na      | na        |
+| button        | 7px | 3px | **0.75** | 11px | 7px          | **0.875** | 15px | 11px | **1.0** | ???     | **0.125** |
 
+| C                      | Sx        | Sy               | Sf       | Mx        | My               | Mf        | Lx       | Ly              | Lf        | spacing | font      |
+| ---------------------- | :-------- | :--------------- | :------- | :-------- | :--------------- | :-------- | :------- | :-------------- | :-------- | :------ | :-------- |
+| card                   | na        | na               | na       | 0.75      | 0.75             | **0.875** | na       | na              | na        | na      | na        |
+| checkbox               | 0.75      | 0.75             | na       | 0.875     | 0.875            | na        | 1        | 1               | na        | 0.125   | na        |
+| chip                   | 0.5, 0.25 | 1.5 fixed        | **0.75** | 0.75, 6px | 2 fixed          | **0.875** | 1.0, 0.5 | 2.75 fixed      | **1.0**   | 0.25    | **0.125** |
+| color-picker           | 0.75      | 0.75 (1.5 fixed) | **0.75** | 0.75      | 0.75 (1.5 fixed) | **0.75**  | 1.0      | 1.0 (2.0 fixed) | **0.875** | --      | --        |
+| color-picker-hex-input |           |                  |          |
+| color-picker-swatch    |           |                  |          |
+| combobox               | 0.5       | 1.5 fixed        | **0.75** | 0.75      | 2.0 fixed        | **0.875** | 1.0      | 2.75 fixed      | **1.0**   | _0.25_  | **0.125** |
+| combobox-item          | 0.5       | 0.5              | **0.75** | 0.75      | 0.75             | **0.875** | 1.0      | 1.0             | **1.0**   | 0.25    | **0.125** |
 
-| B             | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
-| ------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
-| block         | na    | na   | na     | 0    | 0.75 | **0.875**  | na  | na   | na     | na      | na   |
-| block-section | na    | na   | na     | 0    | 0.75 (combo) | **0.875** | na | na | na | na | na |
-| button        | 7px   | 3px  | **0.75**   | 11px | 7px | **0.875**  | 15px | 11px | **1.0** | ??? | **0.125** |
+| D                        | Sx   | Sy  | Sf       | Mx   | My   | Mf      | Lx   | Ly  | Lf        | spacing  | font |
+| ------------------------ | :--- | :-- | :------- | :--- | :--- | :------ | :--- | :-- | :-------- | :------- | :--- |
+| date-picker              | 0.25 | 0.5 | **0.75** | 0.25 | 0.75 | **1.0** | 0.25 | 1.0 | **1.125** | 00, 0.25 | --   |
+| date-picker-day          |      |     |          |      |      |         |      |     |           |          |      |
+| date-picker-month        |      |     |          |      |      |         |      |     |           |          |      |
+| date-picker-month-header |      |     |          |      |      |         |      |     |           |          |      |
+| dropdown                 |      |     |          |      |      |         |      |     |           |          |      |
+| dropdown-group           |      |     |          |      |      |         |      |     |           |          |      |
+| dropdown-item            |      |     |          |      |      |         |      |     |           |          |      |
 
+| F-H    | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| ------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| fab    |     |     |     |     |     |     |     |     |     |         |      |
+| filter |     |     |     |     |     |     |     |     |     |         |      |
+| flow   |     |     |     |     |     |     |     |     |     |         |      |
+| graph  |     |     |     |     |     |     |     |     |     |         |      |
+| handle |     |     |     |     |     |     |     |     |     |         |      |
 
+| I                               | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| ------------------------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| icon                            |     |     |     |     |     |     |     |     |     |         |      |
+| inline-editable                 |     |     |     |     |     |     |     |     |     |         |      |
+| input (including all the types) |     |     |     |     |     |     |     |     |     |         |      |
+| input-date-picker               |     |     |     |     |     |     |     |     |     |         |      |
+| input-message                   |     |     |     |     |     |     |     |     |     |         |      |
+| input-time-picker               |     |     |     |     |     |     |     |     |     |         |      |
 
-| C                      | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
-| ---------------------- |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
-| card                   | na    | na   | na     | 0.75 | 0.75 | **0.875** | na   | na   | na     | na      | na   |
-| checkbox               | 0.75  | 0.75 | na     | 0.875 | 0.875 | na   | 1   | 1   | na      | 0.125   | na   |
-| chip                   | 0.5, 0.25 | 1.5 fixed | **0.75** | 0.75, 6px | 2 fixed | **0.875** | 1.0, 0.5 | 2.75 fixed | **1.0** | 0.25 | **0.125** |
-| color-picker           | 0.75 | 0.75 (1.5 fixed) | **0.75** | 0.75 | 0.75 (1.5 fixed) | **0.75** | 1.0 | 1.0 (2.0 fixed) | **0.875** | -- | -- |
-| color-picker-hex-input |        |        |        |
-| color-picker-swatch    |        |        |        |
-| combobox               | 0.5 | 1.5 fixed | **0.75** | 0.75 | 2.0 fixed | **0.875** | 1.0 | 2.75 fixed | **1.0** | _0.25_ | **0.125** |
-| combobox-item          | 0.5 | 0.5 | **0.75** | 0.75 | 0.75 | **0.875** | 1.0 | 1.0 | **1.0** | 0.25 | **0.125** |
+| L               | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| --------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| label           |     |     |     |     |     |     |     |     |     |         |      |
+| link            |     |     |     |     |     |     |     |     |     |         |      |
+| list            |     |     |     |     |     |     |     |     |     |         |      |
+| list-item       |     |     |     |     |     |     |     |     |     |         |      |
+| list-item-group |     |     |     |     |     |     |     |     |     |         |      |
+| loader          |     |     |     |     |     |     |     |     |     |         |      |
 
+| M-O          | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| ------------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| modal        |     |     |     |     |     |     |     |     |     |         |      |
+| notice       |     |     |     |     |     |     |     |     |     |         |      |
+| option       |     |     |     |     |     |     |     |     |     |         |      |
+| option-group |     |     |     |     |     |     |     |     |     |         |      |
 
+| P                              | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| ------------------------------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| pagination                     |     |     |     |     |     |     |     |     |     |         |      |
+| panel                          |     |     |     |     |     |     |     |     |     |         |      |
+| pick-list                      |     |     |     |     |     |     |     |     |     |         |      |
+| pick-list-item                 |     |     |     |     |     |     |     |     |     |         |      |
+| pick-list-item-group           |     |     |     |     |     |     |     |     |     |         |      |
+| popover (and popover-manager?) |     |     |     |     |     |     |     |     |     |         |      |
+| progress                       |     |     |     |     |     |     |     |     |     |         |      |
 
-| D                        | Sx    | Sy   | Sf     | Mx   | My  | Mf      | Lx  | Ly   | Lf     | spacing | font |
-| ------------------------ |:------|:-----|:-------|:-----|:----|:--------|:----|:-----|:-------|:--------|:-----|
-| date-picker              | 0.25 | 0.5 | **0.75** | 0.25 | 0.75 | **1.0** | 0.25 | 1.0 | **1.125** | 00, 0.25 | -- |
-| date-picker-day          |        |        |        |
-| date-picker-month        |        |        |        |
-| date-picker-month-header |        |        |        |
-| dropdown                 |        |        |        |
-| dropdown-group           |        |        |        |
-| dropdown-item            |        |        |        |
+| R                  | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| ------------------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| radio              |     |     |     |     |     |     |     |     |     |         |      |
+| radio-button       |     |     |     |     |     |     |     |     |     |         |      |
+| radio-button-group |     |     |     |     |     |     |     |     |     |         |      |
+| radio-group        |     |     |     |     |     |     |     |     |     |         |      |
+| radio-group-item   |     |     |     |     |     |     |     |     |     |         |      |
+| rating             |     |     |     |     |     |     |     |     |     |         |      |
 
+| S                | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| ---------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| scrim            |     |     |     |     |     |     |     |     |     |         |      |
+| select           |     |     |     |     |     |     |     |     |     |         |      |
+| shell            |     |     |     |     |     |     |     |     |     |         |      |
+| shell-center-row |     |     |     |     |     |     |     |     |     |         |      |
+| shell-panel      |     |     |     |     |     |     |     |     |     |         |      |
+| slider           |     |     |     |     |     |     |     |     |     |         |      |
+| sortable-list    |     |     |     |     |     |     |     |     |     |         |      |
+| split-button     |     |     |     |     |     |     |     |     |     |         |      |
+| stepper          |     |     |     |     |     |     |     |     |     |         |      |
+| stepper-item     |     |     |     |     |     |     |     |     |     |         |      |
+| switch           |     |     |     |     |     |     |     |     |     |         |      |
 
+| T1                | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| ----------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| tabs              |     |     |     |     |     |     |     |     |     |         |      |
+| tab-nav           |     |     |     |     |     |     |     |     |     |         |      |
+| tab-title         |     |     |     |     |     |     |     |     |     |         |      |
+| tab               |     |     |     |     |     |     |     |     |     |         |      |
+| tile              |     |     |     |     |     |     |     |     |     |         |      |
+| tile-select       |     |     |     |     |     |     |     |     |     |         |      |
+| tile-select-group |     |     |     |     |     |     |     |     |     |         |      |
+| time-picker       |     |     |     |     |     |     |     |     |     |         |      |
 
-| F-H    | S Unit | M Unit | L Unit |
-| ------ | ------ | ------ | ------ |
-| fab    |        |        |        |
-| filter |        |        |        |
-| flow   |        |        |        |
-| graph  |        |        |        |
-| handle |        |        |        |
-
-
-
-| I                               | S Unit | M Unit | L Unit |
-| ------------------------------- | ------ | ------ | ------ |
-| icon                            |        |        |        |
-| inline-editable                 |        |        |        |
-| input (including all the types) |        |        |        |
-| input-date-picker               |        |        |        |
-| input-message                   |        |        |        |
-| input-time-picker               |        |        |        |
-
-
-
-| L               | S Unit | M Unit | L Unit |
-| --------------- | ------ | ------ | ------ |
-| label           |        |        |        |
-| link            |        |        |        |
-| list            |        |        |        |
-| list-item       |        |        |        |
-| list-item-group |        |        |        |
-| loader          |        |        |        |
-
-
-
-| M-O          | S Unit | M Unit | L Unit |
-| ------------ | ------ | ------ | ------ |
-| modal        |        |        |        |
-| notice       |        |        |        |
-| option       |        |        |        |
-| option-group |        |        |        |
-
-
-
-| P                              | S Unit | M Unit | L Unit |
-| ------------------------------ | ------ | ------ | ------ |
-| pagination                     |        |        |        |
-| panel                          |        |        |        |
-| pick-list                      |        |        |        |
-| pick-list-item                 |        |        |        |
-| pick-list-item-group           |        |        |        |
-| popover (and popover-manager?) |        |        |        |
-| progress                       |        |        |        |
-
-
-
-| R                  | S Unit | M Unit | L Unit |
-| ------------------ | ------ | ------ | ------ |
-| radio              |        |        |        |
-| radio-button       |        |        |        |
-| radio-button-group |        |        |        |
-| radio-group        |        |        |        |
-| radio-group-item   |        |        |        |
-| rating             |        |        |        |
-
-
-
-| S                | S Unit | M Unit | L Unit |
-| ---------------- | ------ | ------ | ------ |
-| scrim            |        |        |        |
-| select           |        |        |        |
-| shell            |        |        |        |
-| shell-center-row |        |        |        |
-| shell-panel      |        |        |        |
-| slider           |        |        |        |
-| sortable-list    |        |        |        |
-| split-button     |        |        |        |
-| stepper          |        |        |        |
-| stepper-item     |        |        |        |
-| switch           |        |        |        |
-
-
-
-| T1                | S Unit | M Unit | L Unit |
-| ----------------- | ------ | ------ | ------ |
-| tabs              |        |        |        |
-| tab-nav           |        |        |        |
-| tab-title         |        |        |        |
-| tab               |        |        |        |
-| tile              |        |        |        |
-| tile-select       |        |        |        |
-| tile-select-group |        |        |        |
-| time-picker       |        |        |        |
-
-
-
-| T-V                            | S Unit | M Unit | L Unit |
-| ------------------------------ | ------ | ------ | ------ |
-| tip                            |        |        |        |
-| tip-group                      |        |        |        |
-| tip-manager                    |        |        |        |
-| tooltip (and tooltip-manager?) |        |        |        |
-| tree                           |        |        |        |
-| tree-item                      |        |        |        |
-| value-list                     |        |        |        |
-| value-list-item                |        |        |        |
+| T-V                            | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
+| ------------------------------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
+| tip                            |     |     |     |     |     |     |     |     |     |         |      |
+| tip-group                      |     |     |     |     |     |     |     |     |     |         |      |
+| tip-manager                    |     |     |     |     |     |     |     |     |     |         |      |
+| tooltip (and tooltip-manager?) |     |     |     |     |     |     |     |     |     |         |      |
+| tree                           |     |     |     |     |     |     |     |     |     |         |      |
+| tree-item                      |     |     |     |     |     |     |     |     |     |         |      |
+| value-list                     |     |     |     |     |     |     |     |     |     |         |      |
+| value-list-item                |     |     |     |     |     |     |     |     |     |         |      |
