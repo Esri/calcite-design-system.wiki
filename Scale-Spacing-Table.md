@@ -49,9 +49,9 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | ------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
 | fab    | see Button |     |     |     |     |     |     |     |     |         |      |
 | filter | na | na |na | 2.5, 0.75 | 2 (fixed height)| 0.875 | na | na | na | na | na |
-| flow   |     |     |     |     |     |     |     |     |     |         |      |
-| graph  |     |     |     |     |     |     |     |     |     |         |      |
-| handle |     |     |     |     |     |     |     |     |     |         |      |
+| flow   | na |     |     |     |     |     |     |     |     |         |      |
+| graph  | na |     |     |     |     |     |     |     |     |         |      |
+| handle | na | na | na | 0.25 | 0.75 | na (icon only) |na | na | na | na | na |
 
 | I                               | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ------------------------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
