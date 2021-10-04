@@ -55,7 +55,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 
 | I                               | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ------------------------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
-| icon                            |     |     |     |     |     |     |     |     |     |         |      |
+| icon                            | 1.0 width | 1.0 height | na | 1.5 width | 1.5 height | na | 2.0 width | 2.0 height| na | 0.5 | na |
 | inline-editable                 |     |     |     |     |     |     |     |     |     |         |      |
 | input (including all the types) |     |     |     |     |     |     |     |     |     |         |      |
 | input-date-picker               |     |     |     |     |     |     |     |     |     |         |      |
