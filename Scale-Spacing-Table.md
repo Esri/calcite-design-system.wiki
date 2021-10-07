@@ -110,7 +110,7 @@ Link doesn't use scales. It uses font-size classes.
 | slider           |     |     |     |     |     |     |     |     |     |         |      |
 | sortable-list    |     |     |     |     |     |     |     |     |     |         |      |
 | split-button     |     |     |     |     |     |     |     |     |     |         |      |
-| stepper          |     |     |     |     |     |     |     |     |     |         |      |
+| stepper          | 0.75 | 1.0 | **0.75** | 1.0 | 1.25 | **1.0** | 1.25 | 1.5 | **1.125** | 0.25 | -- |
 | stepper-item     |     |     |     |     |     |     |     |     |     |         |      |
 | switch           |     |     |     |     |     |     |     |     |     |         |      |
 
