@@ -104,9 +104,9 @@ Link doesn't use scales. It uses font-size classes.
 | ---------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
 | scrim            |     |     |     |     |     |     |     |     |     |         |      |
 | select           | 0.5 | 1.25 height | **0.75** | 0.75 | 2.0 height | **0.875** | 1.0 | 44px | 1.0 | 0.25 | -- |
-| shell            |     |     |     |     |     |     |     |     |     |         |      |
-| shell-center-row |     |     |     |     |     |     |     |     |     |         |      |
-| shell-panel      |     |     |     |     |     |     |     |     |     |         |      |
+| shell            | na |     |     |     |     |     |     |     |     |         |      |
+| shell-center-row | na |     |     |     |     |     |     |     |     |         |      |
+| shell-panel      | na |     |     |     |     |     |     |     |     |         |      |
 | slider           |     |     |     |     |     |     |     |     |     |         |      |
 | sortable-list    |     |     |     |     |     |     |     |     |     |         |      |
 | split-button     |     |     |     |     |     |     |     |     |     |         |      |
