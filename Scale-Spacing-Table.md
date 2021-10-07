@@ -94,7 +94,7 @@ Link doesn't use scales. It uses font-size classes.
 | R                  | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ------------------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
 | radio              | 0.75 width| 0.75 height | na | 0.875 width | 0.875 width | na | 1.0 width | 1.0 height | na | 0.125 | na |
-| radio-button       |     |     |     |     |     |     |     |     |     |         |      |
+| radio-button       | 0.5 | 0.5 | **0.75** | 0.5 | 0.75 | **0.875** | 0.75 | 1.0 | **1.0** | -- | **0.125** |
 | radio-button-group |     |     |     |     |     |     |     |     |     |         |      |
 | radio-group        |     |     |     |     |     |     |     |     |     |         |      |
 | radio-group-item   |     |     |     |     |     |     |     |     |     |         |      |
