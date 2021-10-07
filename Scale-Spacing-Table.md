@@ -65,9 +65,9 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | --------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
 | label           | 0.0 | 0.5 | **0.75** | 0.0 | 0.75 | **0.875** | 0.0 | 1.0 | **1.0** | 0.25 | **0.125** |
 | link            | See note below. |
-| list            |     |     |     |     |     |     |     |     |     |         |      |
-| list-item       |     |     |     |     |     |     |     |     |     |         |      |
-| list-item-group |     |     |     |     |     |     |     |     |     |         |      |
+| list            |  na |     |     |     |     |     |     |     |     |         |      |
+| list-item       | na | na | na | 0.75 | 0.5 | **0.75** | na | na | na | na | na |
+| list-item-group | na | na | na | 0.75 | 0.75 | **0.875** | na | na | na | na | na |
 | loader          |     |     |     |     |     |     |     |     |     |         |      |
 
 Link doesn't use scales. It uses font-size classes.
