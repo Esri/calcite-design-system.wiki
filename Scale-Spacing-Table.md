@@ -76,7 +76,7 @@ Link doesn't use scales. It uses font-size classes.
 
 | M-O          | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ------------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
-| modal        |     |     |     |     |     |     |     |     |     |         |      |
+| modal        | 1.0 (body)| 0.75 (body) | **1.0** | 1.25 (body) | 1.0 (body) | **1.0** | 1.5 (body) | 1.25 (body) | **1.0** | 0.25 | inconsistent in header |
 | notice       |     |     |     |     |     |     |     |     |     |         |      |
 | option       |     |     |     |     |     |     |     |     |     |         |      |
 | option-group |     |     |     |     |     |     |     |     |     |         |      |
