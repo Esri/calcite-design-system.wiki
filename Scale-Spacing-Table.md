@@ -112,7 +112,7 @@ Link doesn't use scales. It uses font-size classes.
 | split-button     |     |     |     |     |     |     |     |     |     |         |      |
 | stepper          | na |     |     |     |     |     |     |     |     |         |      |
 | stepper-item     | 0.75 | 1.0 | **0.75** | 1.0 | 1.25 | **1.0** | 1.25 | 1.5 | **1.125** | 0.25 | -- |
-| switch           |     |     |     |     |     |     |     |     |     |         |      |
+| switch           | 1.5 | 0.75 | na | 2.0 | 1.0 | na | 3.0 | 1.5 | na | 2x | na |
 
 | T1                | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ----------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
