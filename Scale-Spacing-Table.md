@@ -63,7 +63,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 
 | L               | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | --------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
-| label           |     |     |     |     |     |     |     |     |     |         |      |
+| label           | 0.0 | 0.5 | **0.75** | 0.0 | 0.75 | **0.875** | 0.0 | 1.0 | **1.0** | 0.25 | **0.125** |
 | link            |     |     |     |     |     |     |     |     |     |         |      |
 | list            |     |     |     |     |     |     |     |     |     |         |      |
 | list-item       |     |     |     |     |     |     |     |     |     |         |      |
