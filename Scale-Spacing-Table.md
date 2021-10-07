@@ -87,7 +87,7 @@ Link doesn't use scales. It uses font-size classes.
 | panel                          | na | na | na | 1.0 | 1.0 | **1.0** (heading) | na | na | na | na | na |
 | pick-list                      | na |     |     |     |     |     |     |     |     |         |      |
 | pick-list-item                 | na | na | na | 0.75 | 0.5 | **0.75** | na | na | na | na | na |
-| pick-list-item-group           |     |     |     |     |     |     |     |     |     |         |      |
+| pick-list-item-group (heading) | na | na | na | 1.0 | 0.5 | **0.875** | na | na | na | na | na |
 | popover (and popover-manager?) |     |     |     |     |     |     |     |     |     |         |      |
 | progress                       |     |     |     |     |     |     |     |     |     |         |      |
 
