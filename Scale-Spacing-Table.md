@@ -84,7 +84,7 @@ Link doesn't use scales. It uses font-size classes.
 | P                              | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ------------------------------ | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
 | pagination                     | 0.5 | 0.25 | **0.75** | 0.75 | 0.5| **0.875** | 1.0 | 0.75 | **1.0** | 0.25 | **0.125**|
-| panel                          |     |     |     |     |     |     |     |     |     |         |      |
+| panel                          | na | na | na | 1.0 | 1.0 | **1.0** (heading) | na | na | na | na | na |
 | pick-list                      |     |     |     |     |     |     |     |     |     |         |      |
 | pick-list-item                 |     |     |     |     |     |     |     |     |     |         |      |
 | pick-list-item-group           |     |     |     |     |     |     |     |     |     |         |      |
