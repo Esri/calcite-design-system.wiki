@@ -68,7 +68,8 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 | list            |  na |     |     |     |     |     |     |     |     |         |      |
 | list-item       | na | na | na | 0.75 | 0.5 | **0.75** | na | na | na | na | na |
 | list-item-group | na | na | na | 0.75 | 0.75 | **0.875** | na | na | na | na | na |
-| loader          |     |     |     |     |     |     |     |     |     |         |      |
+| loader (inline) | 0.75 width | 0.75 height | na | 1.0 width| 1.0 height | na | 1.25 width| 1.25 height | na | 0.25 | na |
+| loader          | 2.0 width| 2.0 height | **0.75** | 4.0 width | 4.0 height | **0.75** | 6.0 width| 6.0 height | **0.75** |  2.0 | 0.0 |
 
 Link doesn't use scales. It uses font-size classes.
 
