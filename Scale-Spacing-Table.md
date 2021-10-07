@@ -103,7 +103,7 @@ Link doesn't use scales. It uses font-size classes.
 | S                | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ---------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
 | scrim            |     |     |     |     |     |     |     |     |     |         |      |
-| select           |     |     |     |     |     |     |     |     |     |         |      |
+| select           | 0.5 | 1.25 height | **0.75** | 0.75 | 2.0 height | **0.875** | 1.0 | 44px | 1.0 | 0.25 | -- |
 | shell            |     |     |     |     |     |     |     |     |     |         |      |
 | shell-center-row |     |     |     |     |     |     |     |     |     |         |      |
 | shell-panel      |     |     |     |     |     |     |     |     |     |         |      |
