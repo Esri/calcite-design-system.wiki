@@ -1,10 +1,11 @@
 More info in issue [#2972](https://github.com/Esri/calcite-components/issues/2972)
 
 ## General observations
-The x-spacing is either more than or the same as the y-spacing.
-The spacing increments between scales is 0.25.
-The font-size increments between scales is 0.125.
+* The x-spacing is either more than or the same as the y-spacing.
+* The spacing increments between scales is 0.25.
+* The font-size increments between scales is 0.125.
 
+### Notes on the table
 - All units are in `rem`s.
 - "S", "M", and "L" are for scale.
 - "x" and "y" are for x-scale and y-scale.
