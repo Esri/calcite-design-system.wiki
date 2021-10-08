@@ -5,10 +5,15 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 * The spacing increments between scales is 0.25.
 * The font-size increments between scales is 0.125.
 
-## Proposed scaling and font-size
-| default x-scale | default y-scale | scale small | scale large | default font | font small | font large |
-|-----------------|-----------------|-------------|-------------|--------------|------------|------------|
-| 0.75 | 0.5 | _-0.25_ | _+0.25_ | **0.875** | _-0.125_ | _+0.125_ |
+## Proposed scaling
+| scale small | default x-scale | default y-scale | scale large |
+|-----------------|-----------------|-------------|-------------|
+| _-0.25_ | **0.75** | **0.5** | _+0.25_ |
+
+## Propose font scaling
+| font small | default font | font large |
+|--------------|------------|------------|
+| _-0.125_ | **0.875** | _+0.125_ |
 
 ### Notes on the table
 - All units are in `rem`s.
