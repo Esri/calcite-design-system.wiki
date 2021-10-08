@@ -4,6 +4,9 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 * The x-spacing is either more than or the same as the y-spacing.
 * The spacing increments between scales is 0.25.
 * The font-size increments between scales is 0.125.
+* Some components allow content and padding to determine height.
+  - I propose this as the preferred approach.
+* Some components set a fixed height.
 
 ## Proposed scaling
 | scale small | default x-scale | default y-scale | scale large |
