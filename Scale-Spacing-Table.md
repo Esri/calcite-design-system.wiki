@@ -134,4 +134,4 @@ Link doesn't use scales. It uses font-size classes.
 | tree                           | na |     |     |     |     |     |     |     |     |         |      |
 | tree-item                      | 0.0 | 0.25 | **0.75** | 0.0 | 0.5 | **0.875** | 0.0 | 0.75 | 1.0 | 0.25 | **0.125** |
 | value-list                     | na |     |     |     |     |     |     |     |     |         |      |
-| value-list-item                |     |     |     |     |     |     |     |     |     |         |      |
+| value-list-item                |  see pick-list-item   |     |     |     |     |     |     |     |     |         |      |
