@@ -122,7 +122,7 @@ Link doesn't use scales. It uses font-size classes.
 | tab               | 0.0 | 0.25 | **0.75** | 0.0 | 0.5 | **0.875** | 0.0 | 0.75 | **1.0** | 0.25 | **0.125** |
 | tile              | na | na | na | 0.75 | 0.75 | **0.875** | na | na | na | na | na |
 | tile-select       |     |     |     |     |     |     |     |     |     |         |      |
-| tile-select-group |     |     |     |     |     |     |     |     |     |         |      |
+| tile-select-group | na |     |     |     |     |     |     |     |     |         |      |
 | time-picker       |     |     |     |     |     |     |     |     |     |         |      |
 
 | T-V                            | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
