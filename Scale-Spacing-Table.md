@@ -116,8 +116,8 @@ Link doesn't use scales. It uses font-size classes.
 
 | T1                | Sx  | Sy  | Sf  | Mx  | My  | Mf  | Lx  | Ly  | Lf  | spacing | font |
 | ----------------- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :------ | :--- |
-| tabs              |     |     |     |     |     |     |     |     |     |         |      |
-| tab-nav           |     |     |     |     |     |     |     |     |     |         |      |
+| tabs              | na |     |     |     |     |     |     |     |     |         |      |
+| tab-nav           | 0.25 | 0.25 | na | 0.25 | 0.25 | na | 0.25 | 0.25 | na | 0.0 | na |
 | tab-title         |     |     |     |     |     |     |     |     |     |         |      |
 | tab               |     |     |     |     |     |     |     |     |     |         |      |
 | tile              |     |     |     |     |     |     |     |     |     |         |      |
