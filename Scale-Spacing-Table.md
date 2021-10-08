@@ -8,12 +8,12 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 ## Proposed scaling
 | scale small | default x-scale | default y-scale | scale large |
 |:---------------:|:---------------:|:-----------:|:-----------:|
-| _-0.25_ | **0.75**<br/>12px | **0.5**<br/>8px | _+0.25_ |
+| _-0.25_<br/>-4px | **0.75**<br/>12px | **0.5**<br/>8px | _+0.25_<br/>+4px |
 
 ## Propose font scaling
 | font small | default font | font large |
 |:------------:|:----------:|:----------:|
-| _-0.125_ | **0.875**<br/>14px | _+0.125_ |
+| _-0.125_<br/>-2px | **0.875**<br/>14px | _+0.125_<br/>+2px |
 
 ### Notes on the table
 - All units are in `rem`s.
