@@ -130,7 +130,7 @@ Link doesn't use scales. It uses font-size classes.
 | tip                            | na | na | na | 1.0 | 1.0 | **1.0 / 0.875** | na | na | na| na | na |
 | tip-group                      |     |     |     |     |     |     |     |     |     |         |      |
 | tip-manager                    | na | na | na | 1.0 | 0.0 | **1.125** | na | na | na | na | na |
-| tooltip (and tooltip-manager?) |     |     |     |     |     |     |     |     |     |         |      |
+| tooltip (and tooltip-manager?) | na | na | na | 1.0 | 0.75 | **0.75** | na | na | na | na | na |
 | tree                           |     |     |     |     |     |     |     |     |     |         |      |
 | tree-item                      |     |     |     |     |     |     |     |     |     |         |      |
 | value-list                     |     |     |     |     |     |     |     |     |     |         |      |
