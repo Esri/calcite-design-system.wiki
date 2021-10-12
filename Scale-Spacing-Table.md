@@ -16,7 +16,7 @@ More info in issue [#2972](https://github.com/Esri/calcite-components/issues/297
 ## Proposed scaling simplified
 | scale small | default x-scale | default y-scale | scale large |
 |:---------------:|:---------------:|:-----------:|:-----------:|
-| _-0.25_<br/>-4px | **0.5**<br/>12px | **0.5**<br/>8px | _+0.25_<br/>+4px |
+| _-0.25_<br/>-4px | **0.5**<br/>8px | **0.5**<br/>8px | _+0.25_<br/>+4px |
 
 ## Propose font scaling
 | font small | default font | font large |
