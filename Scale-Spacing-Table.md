@@ -16,7 +16,8 @@ Define a simple set of rules (3 to 5) for
 * the amount of change between scales
 * how nested components behave when content increases the parent's height.
 
-
+### 3. Third rule
+Have a third rule because three things seem cooler than two.
 
 ## General observations from a component-wide audit
 * The x-spacing is either more than or the same as the y-spacing.
