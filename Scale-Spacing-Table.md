@@ -1,12 +1,22 @@
 More info in issue [#2972](https://github.com/Esri/calcite-components/issues/2972)
 
 ## Goals
-Make all components work together seamlessly in complex interfaces by standardizing
-* padding
-* font-size
-* the amount of change between scales
+### 1. Improve developer experience
+Make all components work together seamlessly in complex interfaces by 
+* standardizing padding
+* standardizing font size
+* standardizing the amount of change between scales
+* standardizing the behavior of nested components when content increases the parent's height
+* and by avoiding fixed dimensions.
 
-and by avoiding fixed dimensions.
+### 2. Improve designer experience
+Define a simple set of rules (3 to 5) for
+* spacing
+* font size
+* the amount of change between scales
+* how nested components behave when content increases the parent's height.
+
+
 
 ## General observations from a component-wide audit
 * The x-spacing is either more than or the same as the y-spacing.
