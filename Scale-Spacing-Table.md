@@ -1,6 +1,14 @@
 More info in issue [#2972](https://github.com/Esri/calcite-components/issues/2972)
 
-## General observations
+## Goals
+Make all components work together seamlessly in complex interfaces by standardizing
+* padding
+* font-size
+* the amount of change between scales
+
+and by avoiding fixed dimensions.
+
+## General observations from a component-wide audit
 * The x-spacing is either more than or the same as the y-spacing.
 * The spacing increments between scales is 0.25.
 * The font-size increments between scales is 0.125.
