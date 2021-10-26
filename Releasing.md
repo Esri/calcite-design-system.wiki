@@ -63,27 +63,3 @@ We deploy the docs with [storybook deployer](https://github.com/storybookjs/stor
 ### Release process
 
 In order to enable next releases, the `$NEXT_RELEASE_ENABLED` Travis CI Environment variable needs to be a truthy value on https://app.travis-ci.com/github/Esri/calcite-components. This variable enables the [`deploy` phase](https://github.com/Esri/calcite-components/blob/master/.travis.yml#L4-L10) after each successful build. When enabled, each deploy phase will run [a script](https://github.com/Esri/calcite-components/blob/master/support/deployNextFromTravis.ts) that runs to determine whether there are deployable commits after the last release. If this is the case, a `calcite-components` production build will be created, tagged and committed then pushed to the repository and then deployed to NPM.
-
-
-## Travis webhook instructions
-
-1. Make sure travis is installed with gem or Homebrew
-   - `gem install travis` or `brew install travis`
-
-2. Login to travis
-   - Create a [personal access token on GitHub](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token).
-   - `travis login --pro -g <github token>`
-
-3. Encrypt the webhook url
-   - `travis encrypt --pro <Webhook URL>`
-
-4. Copy secured variable
-   - `secure: "<generated key>"`
-
-5. Update `.travis.yml` file
-   - it should look like:
-```yml
-notifications:
-  webhooks:
-    secure: "<generated key>"
-```
