@@ -27,21 +27,22 @@ export default {
   }
 };
 
-const createAttributes: (options?: { exceptions: string[] }) => Attributes = ({ exceptions } = { exceptions: [] }) => {
-  return filterComponentAttributes(
-    [
-      {
-        name: "property",
-        commit(): Attribute {
-          this.value = boolean("property", false);
-          delete this.build;
-          return this;
-        }
-      },
-    ],
-    exceptions
-  );
-};
+const createAttributes: (options?: { exceptions: string[] }) =>
+  Attributes = ({ exceptions } = { exceptions: [] }) => {
+    return filterComponentAttributes(
+      [
+        {
+          name: "property",
+          commit(): Attribute {
+            this.value = boolean("property", false);
+            delete this.build;
+            return this;
+          }
+        },
+      ],
+      exceptions
+    );
+  };
 
 export const Default = stepStory(
   (): string => html`${create("calcite-component", createAttributes())}`,
