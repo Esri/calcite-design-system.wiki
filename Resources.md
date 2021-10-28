@@ -36,6 +36,7 @@ This is a list of conceptual resources that may be helpful in the development of
 - https://github.com/goldbergyoni/javascript-testing-best-practices
 - https://github.com/you-dont-need/You-Dont-Need
 - https://github.com/raganwald/javascript-allonge
+- https://github.com/thedaviddias/Front-End-Checklist
 
 
 ### General CS
@@ -57,7 +58,6 @@ This is a list of conceptual resources that may be helpful in the development of
 - https://github.com/yangshun/tech-interview-handbook
 - https://github.com/DopplerHQ/awesome-interview-questions
 - https://github.com/yangshun/front-end-interview-handbook
-- https://github.com/thedaviddias/Front-End-Checklist
 - https://github.com/lydiahallie/javascript-questions
 - https://github.com/jwasham/coding-interview-university
 - https://github.com/viraptor/reverse-interview
