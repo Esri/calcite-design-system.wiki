@@ -7,14 +7,17 @@ This is a list of conceptual resources that may be helpful in the development of
 
 ## Web Components
 - https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements
+- https://javascript.info/web-components
 
 ## Events
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop
+- https://javascript.info/events
 
 ## Forms
-
+- https://javascript.info/forms-controls
 
 ## A11y
+- https://developer.mozilla.org/en-US/docs/Web/Accessibility
 
 ## Styling
 - https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Positioning/Understanding_z_index/The_stacking_context
