@@ -152,6 +152,13 @@ Missing examples, slots, and (maybe) properties need to be added. The existing d
 
 ## Post 1.0.0+
 
+### Deprecate Sass in favor of PostCSS + Tailwind CSS
+
+* List pros/cons
+* List steps to get started on the work/migration
+* Ensure we don't lose any leveraged feature in the process
+* Ensure dependencies are updated first
+
 ### Consistent boolean naming - https://github.com/Esri/calcite-components/issues/2115 
 
 * Define rule on how to name booleans (could extend to methods, others?) 
