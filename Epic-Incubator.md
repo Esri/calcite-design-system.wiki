@@ -27,10 +27,14 @@ Body:
 * Define consistent form-submitting approach 
 * Define approach for a11y between label & components 
 
+Addressed in https://github.com/Esri/calcite-components/pull/2777
+
 ### Consistent form value access/patterns - ensure form/value components have consistent APIs for a better dev experience 
 
 * Audit relevant components and compare APIs 
 * Propose consistent pattern/approach 
+
+Addressed in https://github.com/Esri/calcite-components/pull/2777
 
 #### Issue draft:  
 
