@@ -66,3 +66,19 @@ This utility function takes in a `Story` and a set of `Steps` to execute on the 
 ## `createSteps`
 
 This very simple utility creates a new instance of `screener-storybook`'s `Steps` object and automatically waits for the provided element selector to hydrate before proceeding with the provided steps that are supplied as a chain of method calls.
+
+# Screener Steps API
+
+To actually add steps to the story, you can utilize the methods provided by [Screener's Steps API](https://docs.saucelabs.com/visual/component-testing/storybook-interactions-testing/#steps-api).  You chain these method calls together on the object returned from the `createSteps` utility to produce the desired results.
+
+## `snapshot(name: string)`
+
+This takes a visual snapshot and records the visual state in Screener's history so that each time this snapshot with this unique name is run, Screener will compare it to the most current approved version and alert you to any changes.  NOTE: the snapshot `name` must be unique to the `stepStory` instance otherwise Screener will just capture the one that appears last in the source order.  It is advised to choose a descriptive `name` to identify the visual state that is being captured.
+
+TODO: add more examples of steps methods here.
+
+# Testing Story Steps
+
+To test out your new story steps, you'll have to commit and push your changes to a branch with an open pull request and wait for the Screener build to process the results.  In the checks area of the Github pull request, click the details link on the Screener check to see the result and verify if your changes are producing the desired result.
+
+
