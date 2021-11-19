@@ -14,8 +14,6 @@ Refer to [#3081](https://github.com/Esri/calcite-components/issues/3081) and [#3
 
 ### List of Components with Animation/Transition durations other than 150ms
 
-- calcite-slider
-  [L85](https://github.com/Esri/calcite-components/blob/d811d1c8c6fd475afd3c1cfaab31415b7a135da7/src/components/calcite-tree-item/calcite-tree-item.scss#L85), 
 
 | Component       | 50ms          | 100ms        | 180ms         | 200ms        |  300ms      |
 | --------------- | ------------- |--------------| ------------- | -----------  | ----------- |
