@@ -32,7 +32,7 @@ Refer to [#3081](https://github.com/Esri/calcite-components/issues/3081) and [#3
 | calcite-shell-center-row | | | | | [L23](https://github.com/Esri/calcite-components/blob/f851d53e545303782c16cc723b5e2ef2e871dd9d/src/components/calcite-shell-center-row/calcite-shell-center-row.scss#L23) |
 
 
-Proposed Solution
+## Proposed Solution
 
 * Components with transition/animation duration set to 180ms & 200ms can be matched to global prop value 150ms
 * Create multiple global prop variables with different intervals such as slow (300ms), medium(150ms) and quick (100ms)
