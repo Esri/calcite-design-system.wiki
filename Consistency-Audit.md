@@ -1,1 +1,3 @@
 This list be updated to include inconsistencies across components. Similar items will be grouped and issues/epics created for 1.0.0.
+
+- **`appearance` prop**: `accordion`, `action`, `button`, `fab`, `color-picker`, `radio-group`, and `chip` all have the prop, but with different union types. Lets try to align the names of the options as much as possible.
