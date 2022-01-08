@@ -8,11 +8,11 @@ This is a list of conceptual resources that may be helpful in the development of
 ## Web Components
 - https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements
 - https://javascript.info/web-components
-- https://pm.dartus.fr/blog/a-complete-guide-on-shadow-dom-and-event-propagation/
 
 ## Events
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop
 - https://javascript.info/events
+- https://pm.dartus.fr/blog/a-complete-guide-on-shadow-dom-and-event-propagation/
 
 ## Forms
 - https://javascript.info/forms-controls
