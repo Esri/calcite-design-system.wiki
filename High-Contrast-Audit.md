@@ -42,6 +42,9 @@ SVG rendering methods and colors, [Checkbox](#checkbox), [Inputs - error states]
 #### Severity 1 - Least severe / Little to no obvious issues ####
 [Input - text](#input-text), [Input - numeric](#input-numeric), [Inputs - misc](#inputs-misc), [Inputs - states](#inputs-states), [Inputs - messages](#inputs-messages), [Accordion - basic](#accordion-basic), [Accordion - transparent](#accordion-transparent), [Buttons - solid](#buttons-solid), [Buttons - transparent](#buttons-transparent), [Chips](#chips), [Colorpicker](#colorpicker), [Fab](#fab), [Icons](#icons), [Inline edit](#inlineedit), [Label](#label), [Link](#link), [Loader](#loader), [Pagination](#pagination), [Popover](#popover), [Radio button](#radiobutton), [Rating - active](#rating-active), [Rating - disabled](#rating-disabled), [Scrim](#scrim), [Sortable](#sortable), [Time picker](#timepicker), [Tooltip](#tooltip), [Tree](#tree)
 
+#### Not tested - These are composite components and should be looked at after the parts are addressed ####
+Block, Flow, Panel, Shell
+
 ------
 
 ### Comparison Table ###
