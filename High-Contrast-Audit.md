@@ -24,7 +24,25 @@ While both browser types render high contrast, there are some obvious difference
 
 #### Known issues ####
 
-The most notable changes with high contrast mode are that box-shadow and background-color compute to `none`. This means that any component attempting to show state or other information using either of these properties will not show properly if at all. An obvious example of this is the `calcite-switch` component. It provides no obvious information about its checked state in high contrast. The difference in the way that SVG's are rendered causes issues with the `calcite-checkbox` component on Firefox and the "neutral" colored buttons with symbols on Chromium browsers.
+The most notable changes with high contrast mode are that box-shadow and background-color compute to `none`. This means that any component attempting to show state or other information using either of these properties will not show properly if at all. The difference in the way that SVG's are rendered causes issues with several components and creates significant differences between Firefox and Chromium browsers.
+
+------
+
+### Severity of high contrast issues ###
+
+#### Severity 4 - Most severe / Essentially broken ####
+[Progress](#progress), [Datepicker](#datepicker), [Slider - line](#slider-line) without labeled hash marks
+
+#### Severity 3 - Missing critical information ####
+[Switch](#switch), [Radio Group](#radiogroup), [Stepper](#stepper), [Tabs - normal](#tabs-normal), [Tabs - bordered](#tabs-bordered)
+
+#### Severity 2 - Needs some improvement / Significant issues on one browser type but not the other ####
+SVG rendering methods and colors, [Checkbox](#checkbox), [Inputs - error states](#inputs-error-states), [Accordion - minimal](#accordion-minimal), [Action - general](#action-general), [Action bar](#actionbar), [Alerts](#alerts), [Avatar](#avatar), [Combobox](#combobox), [Dropdown](#dropdown), [List](#list), [Modal](#modal), [Notice](#notice), [Picklist](#picklist), [Rating - read only](#rating-read-only), [Slider - histogram](#slider-histogram), [Tile - basic](#tile-basic), [Tile - input](#tile-input), [Value list](#valuelist)
+
+#### Severity 1 - Least severe / Little to no obvious issues ####
+[Input - text](#input-text), [Input - numeric](#input-numeric), [Inputs - misc](#inputs-misc), [Inputs - states](#inputs-states), [Inputs - messages](#inputs-messages), [Accordion - basic](#accordion-basic), [Accordion - transparent](#accordion-transparent), [Buttons - solid](#buttons-solid), [Buttons - transparent](#buttons-transparent), [Chips](#chips), [Colorpicker](#colorpicker), [Fab](#fab), [Icons](#icons), [Inline edit](#inlineedit), [Label](#label), [Link](#link), [Loader](#loader), [Pagination](#pagination), [Popover](#popover), [Radio button](#radiobutton), [Rating - active](#rating-active), [Rating - disabled](#rating-disabled), [Scrim](#scrim), [Sortable](#sortable), [Time picker](#timepicker), [Tooltip](#tooltip), [Tree](#tree)
+
+------
 
 ### Comparison Table ###
 
