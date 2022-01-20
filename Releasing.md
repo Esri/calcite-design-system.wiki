@@ -72,32 +72,37 @@ In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secre
 ## Bumping the examples
 The versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) should be kept up to date as possible. I wrote a script to bump all of the them to the latest version. Either temporarily put the script in the repo's root directory, or change the `PATH_TO_EXAMPLES_REPO` variable. Test the examples every few releases to make sure the new versions aren't breaking anything.
 
-```js
-const path = require('path');
-const { promises: { readdir } } = require('fs');
-const { spawn } = require('child_process');
+```jsconst { resolve } = require("path");
+const {
+  promises: { readdir },
+} = require("fs");
+const { spawn } = require("child_process");
 
-const PATH_TO_EXAMPLES_REPO = './';
+const PATH_TO_EXAMPLES_REPO = "./";
 
-(async ()=>{
-    try {
-        const getDirectories = async source =>
-        (await readdir(path.resolve(__dirname, source), { withFileTypes: true }))
-            .filter(dirent => dirent.isDirectory())
-            .map(dirent => dirent.name);
+(async () => {
+  try {
+    const getDirectories = async (repo) =>
+      (await readdir(resolve(__dirname, repo), { withFileTypes: true }))
+        .filter((dirent) => dirent.isDirectory())
+        .map((dirent) => dirent.name);
 
-        
-        const examples = await getDirectories(PATH_TO_EXAMPLES_REPO);
+    const examples = await getDirectories(PATH_TO_EXAMPLES_REPO);
 
-        for (const example of examples) {
-            const terminal = spawn('bash');
-            terminal.stdout.on('data', (data) => console.log(data));
-            
-            terminal.stdin.write(`cd ${example}\n`);
-            terminal.stdin.write('npm i @esri/calcite-components@latest\n');
-            terminal.stdin.end();
-        }
-    }
-    catch(e) { console.error(e) };
+    examples.forEach((example) => {
+      if (example.charAt(0) !== ".") {
+        const terminal = spawn("bash");
+        terminal.on("exit", (code) => {
+          console.log(`${example} bump exit code: ${code}`);
+        });
+
+        terminal.stdin.write(`cd ${example}\n`);
+        terminal.stdin.write(`npm i @esri/calcite-components@latest\n`);
+        terminal.stdin.end();
+      }
+    });
+  } catch (e) {
+    console.error(e);
+  }
 })();
 ```
