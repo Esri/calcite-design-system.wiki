@@ -63,3 +63,41 @@ We deploy the docs with [storybook deployer](https://github.com/storybookjs/stor
 ### Release process
 
 In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secret needs to be a truthy value. This variable enables the [`deploy` action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-next.yml) to run after each successful build. When enabled, each deploy phase will run [a script](https://github.com/Esri/calcite-components/blob/master/support/deployNextFromCI.ts) that runs to determine whether there are deployable commits after the last release. If this is the case, a `calcite-components` production build will be created, tagged and committed then pushed to the repository and then deployed to NPM.
+
+
+## Output targets and JSAPI CDN
+[See this internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing)
+
+
+## Bumping the examples
+The versions in [`calcite-components-examples](https://github.com/Esri/calcite-components-examples) should be kept up to date as possible. I wrote a script to bump all of the version to the latest. Either temporarily put the file in the repo's root directory, or change the `PATH_TO_EXAMPLES_REPO` variable. Run the examples every few releases to make sure the new versions aren't breaking anything.
+
+```js
+const path = require('path');
+const { promises: { readdir } } = require('fs');
+const { spawn } = require('child_process');
+
+const PATH_TO_EXAMPLES_REPO = './';
+
+(async ()=>{
+    try {
+        const getDirectories = async source =>
+        (await readdir(path.resolve(__dirname, source), { withFileTypes: true }))
+            .filter(dirent => dirent.isDirectory())
+            .map(dirent => dirent.name);
+
+        
+        const examples = await getDirectories(PATH_TO_EXAMPLES_REPO);
+
+        for (const example of examples) {
+            const terminal = spawn('bash');
+            terminal.stdout.on('data', (data) => console.log(data));
+            
+            terminal.stdin.write(`cd ${example}\n`);
+            terminal.stdin.write('npm i @esri/calcite-components@latest\n');
+            terminal.stdin.end();
+        }
+    }
+    catch(e) { console.error(e) };
+})();
+```
