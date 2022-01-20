@@ -72,7 +72,8 @@ In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secre
 ## Bumping the examples
 The versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) should be kept up to date as possible. I wrote a script to bump all of the them to the latest version. Either temporarily put the script in the repo's root directory, or change the `PATH_TO_EXAMPLES_REPO` variable. Test the examples every few releases to make sure the new versions aren't breaking anything.
 
-```jsconst { resolve } = require("path");
+```js
+const { resolve } = require("path");
 const {
   promises: { readdir },
 } = require("fs");
@@ -80,13 +81,13 @@ const { spawn } = require("child_process");
 
 const PATH_TO_EXAMPLES_REPO = "./";
 
+const getDirectories = async (repo) =>
+(await readdir(resolve(__dirname, repo), { withFileTypes: true }))
+  .filter((dirent) => dirent.isDirectory())
+  .map((dirent) => dirent.name);
+
 (async () => {
   try {
-    const getDirectories = async (repo) =>
-      (await readdir(resolve(__dirname, repo), { withFileTypes: true }))
-        .filter((dirent) => dirent.isDirectory())
-        .map((dirent) => dirent.name);
-
     const examples = await getDirectories(PATH_TO_EXAMPLES_REPO);
 
     examples.forEach((example) => {
