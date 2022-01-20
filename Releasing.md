@@ -30,11 +30,8 @@ To release a new version of Calcite Components you must:
     - Create the storybook build
     - Push all doc content to the `gh-pages` branch
 
-
-
      **Note**: this script can be run anytime the docs need to be updated
 
-8. Lastly, release the output targets following [these steps](https://devtopia.esri.com/WebGIS/calcite-components/wiki/Release-Process)
 ### Setting up an access token for release
 
 In order for the release script to work, you'll need to generate an access token with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
@@ -70,40 +67,4 @@ In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secre
 
 
 ## Bumping the examples
-The versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) should be kept up to date as possible. I wrote a script to bump all of the them to the latest version. Either temporarily put the script in the repo's root directory, or change the `PATH_TO_EXAMPLES_REPO` variable. Test the examples every few releases to make sure the new versions aren't breaking anything.
-
-```js
-const { resolve } = require("path");
-const {
-  promises: { readdir },
-} = require("fs");
-const { spawn } = require("child_process");
-
-const PATH_TO_EXAMPLES_REPO = "./";
-
-const getDirectories = async (repo) =>
-(await readdir(resolve(__dirname, repo), { withFileTypes: true }))
-  .filter((dirent) => dirent.isDirectory())
-  .map((dirent) => dirent.name);
-
-(async () => {
-  try {
-    const examples = await getDirectories(PATH_TO_EXAMPLES_REPO);
-
-    examples.forEach((example) => {
-      if (example.charAt(0) !== ".") {
-        const child = spawn("bash");
-        child.on("exit", (code) => {
-          console.log(`${example} bump exit code: ${code}`);
-        });
-
-        child.stdin.write(`cd ${example}\n`);
-        child.stdin.write(`npm i @esri/calcite-components@latest\n`);
-        child.stdin.end();
-      }
-    });
-  } catch (e) {
-    console.error(e);
-  }
-})();
-```
+A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. While in `beta`, review/accept the PRs and test them locally every once in a while. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script incase any changes are needed.
