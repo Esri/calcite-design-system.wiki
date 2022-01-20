@@ -50,6 +50,14 @@ We deploy the docs with [storybook deployer](https://github.com/storybookjs/stor
 2. Use `npm run release:docs` to build the docs and deploy to gh-pages
 
 
+### Output targets and JSAPI CDN
+[See this internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing)
+
+
+### Bumping the examples
+A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. While in `beta`, review/accept the PRs and test them locally every once in a while. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script incase any changes are needed.
+
+
 ## `next` releases
 
 `next` releases are useful for testing incoming changes between releases. They are deployed by the CI and happen if changes between tagged releases (`beta` or `next`) have 'deployable' commits. A deployable commit is:
@@ -61,10 +69,3 @@ We deploy the docs with [storybook deployer](https://github.com/storybookjs/stor
 
 In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secret needs to be a truthy value. This variable enables the [`deploy` action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-next.yml) to run after each successful build. When enabled, each deploy phase will run [a script](https://github.com/Esri/calcite-components/blob/master/support/deployNextFromCI.ts) that runs to determine whether there are deployable commits after the last release. If this is the case, a `calcite-components` production build will be created, tagged and committed then pushed to the repository and then deployed to NPM.
 
-
-## Output targets and JSAPI CDN
-[See this internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing)
-
-
-## Bumping the examples
-A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. While in `beta`, review/accept the PRs and test them locally every once in a while. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script incase any changes are needed.
