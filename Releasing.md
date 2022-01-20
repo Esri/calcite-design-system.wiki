@@ -2,6 +2,16 @@
 
 `beta` releases are scheduled for the end of each sprint, and occasionally between a sprint. 
 
+### Setting up an access token for release
+
+In order for the release script to work, you'll need to generate an access token with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
+
+```
+export GH_RELEASE_GITHUB_API_TOKEN=PASTE_TOKEN_HERE
+```
+
+You may need to start a new terminal window to apply the profile changes.
+
 ### Release process
 
 To release a new version of Calcite Components you must:
@@ -9,9 +19,8 @@ To release a new version of Calcite Components you must:
 1. Be a member of the [@esri](https://www.npmjs.com/org/esri) organization on npm.
 2. Be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components).
 3. Make sure you have a remote named `origin` pointing to [Esri/calcite-components](https://github.com/Esri/calcite-components).
-4. Ensure you have set up an access token (see below)
+4. Ensure you have set up an access token (see above)
 5. Run `npm run release:prepare`. This script will:
-
     - Create a build
     - Run all the tests
     - Update the package version
@@ -24,38 +33,27 @@ To release a new version of Calcite Components you must:
     - Publish to NPM
     - Publish to GitHub (including source and package)
 
-7. Run `npm run release:docs` to update the docs. This script will:
+7. The last part of the publish script will fail with an auth error. Go to the GitHub website and create a new release using the new tag. Make the release name the same as the tag. Copy and paste the changelog for the release into the notes. 
+
+8. Download the binaries from npm, e.g. to for `beta.74` go to:
+    - https://registry.npmjs.org/@esri/calcite-components/-/calcite-components-1.0.0-beta.74.tgz
+
+9. Attach the binaries to the GitHub release and press "Publish release".
+
+7. We deploy the docs with [storybook deployer](https://github.com/storybookjs/storybook-deployer). Run `npm run release:docs` to build and deploy the docs. This script will:
 
     - Create the component doc
     - Create the storybook build
     - Push all doc content to the `gh-pages` branch
 
-     **Note**: this script can be run anytime the docs need to be updated
-
-### Setting up an access token for release
-
-In order for the release script to work, you'll need to generate an access token with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
-
-```
-export GH_RELEASE_GITHUB_API_TOKEN=PASTE_TOKEN_HERE
-```
-
-You may need to start a new terminal window to apply the profile changes.
-
-### Deploying documentation
-
-We deploy the docs with [storybook deployer](https://github.com/storybookjs/storybook-deployer).
-
-1. Make sure your changes have landed in `master`
-2. Use `npm run release:docs` to build the docs and deploy to gh-pages
-
+    **Note**: this script can be run anytime the docs need to be updated
 
 ### Output targets and JSAPI CDN
-[See this internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing)
+See this See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets and deploy to the CDN.
 
 
 ### Bumping the examples
-A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. While in `beta`, review/accept the PRs and test them locally every once in a while. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script incase any changes are needed.
+A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. While in `beta`, review/accept the PRs and test them locally every once in a while. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script if any changes are needed.
 
 
 ## `next` releases
@@ -67,5 +65,5 @@ A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/maste
 
 ### Release process
 
-In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secret needs to be a truthy value. This variable enables the [`deploy` action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-next.yml) to run after each successful build. When enabled, each deploy phase will run [a script](https://github.com/Esri/calcite-components/blob/master/support/deployNextFromCI.ts) that runs to determine whether there are deployable commits after the last release. If this is the case, a `calcite-components` production build will be created, tagged and committed then pushed to the repository and then deployed to NPM.
+In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secret needs to be `true`. This variable enables the [`deploy` action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-next.yml) to run after each successful build. When enabled, each deploy phase will run [a script](https://github.com/Esri/calcite-components/blob/master/support/deployNextFromCI.ts) that runs to determine whether there are deployable commits after the last release. If this is the case, a `calcite-components` production build will be created, tagged and committed then pushed to the repository and then deployed to NPM.
 
