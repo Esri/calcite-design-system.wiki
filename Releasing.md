@@ -92,14 +92,14 @@ const getDirectories = async (repo) =>
 
     examples.forEach((example) => {
       if (example.charAt(0) !== ".") {
-        const terminal = spawn("bash");
-        terminal.on("exit", (code) => {
+        const child = spawn("bash");
+        child.on("exit", (code) => {
           console.log(`${example} bump exit code: ${code}`);
         });
 
-        terminal.stdin.write(`cd ${example}\n`);
-        terminal.stdin.write(`npm i @esri/calcite-components@latest\n`);
-        terminal.stdin.end();
+        child.stdin.write(`cd ${example}\n`);
+        child.stdin.write(`npm i @esri/calcite-components@latest\n`);
+        child.stdin.end();
       }
     });
   } catch (e) {
