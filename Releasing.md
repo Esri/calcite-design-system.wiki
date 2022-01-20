@@ -70,7 +70,7 @@ In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secre
 
 
 ## Bumping the examples
-The versions in [`calcite-components-examples](https://github.com/Esri/calcite-components-examples) should be kept up to date as possible. I wrote a script to bump all of the version to the latest. Either temporarily put the file in the repo's root directory, or change the `PATH_TO_EXAMPLES_REPO` variable. Run the examples every few releases to make sure the new versions aren't breaking anything.
+The versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) should be kept up to date as possible. I wrote a script to bump all of the them to the latest version. Either temporarily put the file in the repo's root directory, or change the `PATH_TO_EXAMPLES_REPO` variable. Run the examples every few releases to make sure the new versions aren't breaking anything.
 
 ```js
 const path = require('path');
