@@ -24,7 +24,7 @@ Body:
 
 * https://github.com/Esri/calcite-components/wiki/Property-vs-Slot
 
-# Issue Template
+# Issue Draft:
 
 Title: `Epic: consistent content/action slot approach for flexibility`
 
