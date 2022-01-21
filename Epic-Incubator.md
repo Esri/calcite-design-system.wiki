@@ -20,21 +20,120 @@ Body:
 
 ## 1.0.0 
 
-### [Existing epic] Consistent Shadow DOM usage - https://github.com/Esri/calcite-components/issues/2570 
+### Update list-item-like (need a better term) components to use action, content and default slot patterns - https://github.com/Esri/calcite-components/issues/2884
 
-* Audit components not using shadow DOM ☑ 
-* Define consistent calcite-label clicking approach 
-* Define consistent form-submitting approach 
-* Define approach for a11y between label & components 
+* https://github.com/Esri/calcite-components/wiki/Property-vs-Slot
 
-Addressed in https://github.com/Esri/calcite-components/pull/2777
+# Issue Template
 
-### Consistent form value access/patterns - ensure form/value components have consistent APIs for a better dev experience 
+Title: `Epic: consistent content/action slot approach for flexibility`
+
+Body:
+
+```
+### Background
+
+#### Goals
+
+* Reduce property bloat.
+* Standardize props.
+* Standardize slots.
+* Standardize how hit areas (hover, etc.) work.
+* Enable flexibility.*
+
+*Flexibility risks bad choices. We will need to clearly doc the dos/dont's in the SDK to avoid misusage
+
+#### Prop vs slot
+
+* Use props for simple string content, e.g. “heading”, “summary”, “title”, etc.
+* Use slots for rich content including our own components.
+* Review places where we disallow the default slot.
+
+#### Plan
+
+* Refactor components to use slots when adding external* content.
+* For now, retain existing properties, e.g. “icon-start” in Button or “icon” in Action.
+* Let those properties remain as convenience properties and consider for deprecation on a case-by-case basis.
+* Users can access the related slots.
+* Components will include styles for known ::slotted components.
+
+*”external” as in external to the particular component.
+
+#### Content props vs feature/state props
+
+Some indicate enabling a feature or activating a state and don’t explicitly indicate adding/removing content, e.g. “removable” in ValueListItem.
+These properties can also benefit from using standardized slots.
+
+#### Action slot vs content slot
+
+A “content” slot would be included inside a component's default hit area.
+
+It is intended for content that is decorative/indicative and probably doesn’t need its own hit area.
+
+Button retains its properties.
+It uses those slots to place the icon and set the proper scale.
+
+Users can opt to use the slot if they need to add something other than a CalciteIcon.
+
+Using that slot would supercede the related property.
+
+An “action” slot would be included outside the default hit area to allow it to have its own hit area. 
+
+This is intended for components that need more complex interactions.
+
+Button also has action slots that we can use internally for `SplitButton`.
+
+Again, users can use these slots as needed.
+
+### Questions
+
+* What are we naming this pattern? It'll help with documentation, utilities and tests. 
+* Can we define the approach for the proposed included styles for known slotted components? 
+* Which props are proposed for deprecation? 
+* Can we audit all components to ensure we support this across the board? 
+* Will the "content" slot always have default content? 
+* If a "content" slot has default content and a user slots in anything, the default will be overridden. What is the plan to match styling? https://github.com/Esri/calcite-components/issues/3032 
+  * Is it tailwind tokens? 
+  * Helper components? 
+  * Simplify styling to lessen impact of this case?
+* If the content area is not interactive, can we define the extent of this? It impacts issues like this https://github.com/Esri/calcite-components/issues/2878 & https://github.com/Esri/calcite-components/issues/2141 (has alternative path for issue) 
+* Can we clarify `Content props vs feature/state props`? 
+* `icon` slot is separate, but related (see https://github.com/Esri/calcite-components/issues/2884) Do we need to include in this effort? 
+* Would this approach also fit https://github.com/Esri/calcite-components/issues/1786? Namely, how does the trailing icon (interactive) in `accordion-item` factor into this structure?
+* Any guidelines to what can and cannot be slotted into the content area? For example, if we slot in interactive components, how will focusing work there?
+* Can we confirm the listed components from https://github.com/Esri/calcite-components/issues/2884 
+    - [ ] Action
+    - [ ] Avatar
+    - [ ] Button
+    - [ ] Chip
+    - [ ] FAB
+    - [ ] Radio Group Item
+    - [ ] Tab Title
+    - [ ] Notice  
+   
+### Plan of action
+
+<!-- List of key tasks with detail (subtasks are useful too) -->
+
+- [ ] provide utils to facilitate rendering of content/action slot structure
+- [ ] update the following components to kick this off:
+  - [ ] accordion-item https://github.com/Esri/calcite-components/issues/1786  
+  - [ ] alert https://github.com/Esri/calcite-components/issues/2382  
+  - [ ] list-item https://github.com/Esri/calcite-components/issues/3032 (new `content` slot per updated Figma)  
+  - [ ] pick-list-item https://github.com/Esri/calcite-components/issues/3334 (refactoring to use calcite-list would fix this) 
+  - [ ] value-list-item  (refactoring to use calcite-list would fix this)  
+  - [ ] tile https://github.com/Esri/calcite-components/issues/3462
+  - [ ] tree-item  https://github.com/Esri/calcite-components/issues/3127
+- [ ] audit additional components that need to be updated to follow this pattern
+- [ ] doc for this pattern may influence https://github.com/Esri/calcite-components/issues/3097
+```
+
+### 🚧 Consistent form value access/patterns - ensure form/value components have consistent APIs for a better dev experience 
 
 * Audit relevant components and compare APIs 
 * Propose consistent pattern/approach 
 
-Addressed in https://github.com/Esri/calcite-components/pull/2777
+First pass addressed in https://github.com/Esri/calcite-components/pull/2777, needs audit
 
 #### Issue draft:  
 
@@ -65,7 +164,7 @@ For consistency, form/value components should expose their associated value foll
 - [ ] update components <list depends on audit and pattern> 
 ``` 
 
-### a11y improvements 
+### [ongoing 🚧 – needs updated audit] a11y improvements 
 
 * Review a11y report to determine tasks/priorities 
 * Review existing issues on repository 
@@ -126,7 +225,7 @@ Missing examples, slots, and (maybe) properties need to be added. The existing d
 - [ ] Make sure the properties are up to date and consistent 
 ``` 
 
-### Full testing for components [ongoing] 
+### Full testing for components [ongoing 🚧] 
 
 * Automated testing on all components and variations (Screener) 
 
@@ -143,16 +242,17 @@ Missing examples, slots, and (maybe) properties need to be added. The existing d
 * Make repo public
 * Patch React output-target to fix Boolean bug? 
 * (post 1.0) enable all output targets from `stencil-ds-output-targets` for seamless integration story 
-
-### Update list-item-like (need a better term) components to use action, content and default slot patterns - https://github.com/Esri/calcite-components/issues/2884 
-
-* https://github.com/Esri/calcite-components/wiki/Property-vs-Slot 
  
 ### event payload typing 
 
 * Audit custom event payload (could happen before 1.0.0) 
 * Determine which ones are not needed (i.e., already have a prop on the component or should have a prop for it) and make internal (could happen before 1.0.0) 
 * Only doc and type the ones that don’t have and won’t get a custom prop 
+
+### event cancelation
+
+* Audit custom events to see which ones would be need to be made cancelable
+* Should define guidelines on when an event needs to be cancelable
 
 ## Post 1.0.0+
 
@@ -195,3 +295,14 @@ TBD (this may no longer be needed if we provide tailwind util classes)
 * Nest supporting components? 
 
 ### test speeding up - https://github.com/Esri/calcite-components/issues/2877 
+
+## Done
+
+### ✅ Consistent Shadow DOM usage - https://github.com/Esri/calcite-components/issues/2570 
+
+* Audit components not using shadow DOM ☑ 
+* Define consistent calcite-label clicking approach 
+* Define consistent form-submitting approach 
+* Define approach for a11y between label & components 
+
+Addressed in https://github.com/Esri/calcite-components/pull/2777
