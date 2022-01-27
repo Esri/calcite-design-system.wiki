@@ -84,7 +84,7 @@ The default styling should _exclusively_ consist of padding and alignment
 
 In some cases, a component may use a slot from ST internally to provide default content that should **not** be replaced when the user slots content. For these cases, the component must slot elements internally and not use default slot content.
 
-[JCF] ⚠️ Not feasible without rearranging the DOM, impacts user-provided content by adding nodes to the light DOM, which is user-controlled  
+[JCF] ⚠️ Not feasible without rearranging the DOM, impacts user-provided content by adding nodes to the light DOM, which is user-controlled - possibly could be achieved via 'internal'/'private' slots (pending design approval)
 
 ## Pending clarification/discussion/questions
 
