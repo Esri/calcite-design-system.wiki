@@ -65,7 +65,7 @@ The component design will determine whether the start/end action areas are neede
 ### Convenience content properties
 
 Components implementing ST, may have convenience content properties wherever applicable to enable users to quickly set
-content that follows design guidelines. Examples of these are, `heading`, `summary` or `icon`.
+content that follows design guidelines. Examples of these are, `heading`, `summary` or `icon`. **Note**: these convenience properties are external to the template and more of a pattern for components to apply.
 
 As we apply ST, some existing properties may surface as redundant and could be deprecated. Any instances of this should
 be marked and considered for deprecation.
