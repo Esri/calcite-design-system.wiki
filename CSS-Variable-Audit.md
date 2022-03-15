@@ -125,6 +125,7 @@ const getDirectories = async (directoryPath) =>
 
         const cssVars = [...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,\s]*/g))].sort();
         const cssVarsDocd = [...new Set(stylesheet.match(/(?<=\* \@prop )--calcite-[^\]\)\}\;\:\,\s]*/g))].sort();
+        
         stream.write(`| ${component} | ${cssVars.join("<br />")} | ${cssVarsDocd.join("<br />")} |\n`);
       } catch (err) {
         if (err.code !== "ENOENT") {
