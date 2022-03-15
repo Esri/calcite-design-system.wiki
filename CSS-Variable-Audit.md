@@ -92,3 +92,49 @@ Audit for issue [#4098](https://github.com/Esri/calcite-components/issues/4098) 
 | tree-item | --calcite-tree-padding-y<br />--calcite-ui-border-2<br />--calcite-animation-timing<br />--calcite-ui-border-1<br />--calcite-ui-brand |
 | value-list |  |
 | value-list-item | --calcite-animation-timing |
+
+<details>
+
+```js
+#!/usr/bin/env node
+/* eslint-disable @typescript-eslint/no-var-requires */
+const { resolve } = require("path");
+const {
+  createWriteStream,
+  promises: { readdir, readFile }
+} = require("fs");
+
+const COMPONENTS_PATH = resolve(__dirname, "src", "components");
+const OUTPUT_PATH = resolve("css-var-audit.md");
+
+const getDirectories = async (directoryPath) =>
+  (await readdir(directoryPath, { withFileTypes: true }))
+    .filter((dirent) => dirent.isDirectory() && dirent.name.charAt(0) !== ".")
+    .map((dirent) => dirent.name);
+
+(async () => {
+  try {
+    const componentDirectories = await getDirectories(COMPONENTS_PATH);
+    const stream = createWriteStream(OUTPUT_PATH);
+    stream.write("| Component | CSS Variables |\n| ----------- | ----------- |\n");
+
+    for (const component of componentDirectories) {
+      try {
+        const stylesheet = await readFile(resolve(COMPONENTS_PATH, component, `${component}.scss`), "utf8");
+        const cssVars = [...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,]*/g))];
+        stream.write(`| ${component} | ${cssVars.join("<br />")} |\n`);
+      } catch (err) {
+        if (err.code !== "ENOENT") {
+          throw err;
+        }
+      }
+    }
+  } catch (err) {
+    console.error(err);
+    process.exitCode = 1;
+  }
+})();
+```
+
+</details>
+
