@@ -109,29 +109,26 @@ const OUTPUT_PATH = resolve("css-var-audit.md");
 
 const getDirectories = async (directoryPath) =>
   (await readdir(directoryPath, { withFileTypes: true }))
-    .filter((dirent) => dirent.isDirectory() && dirent.name.charAt(0) !== ".")
+    .filter((dirent) => dirent.isDirectory())
     .map((dirent) => dirent.name);
 
 (async () => {
-   try {
-    const componentDirectories = await getDirectories(COMPONENTS_PATH);
+  try {
+  const componentDirectories = await getDirectories(COMPONENTS_PATH);
     const stream = createWriteStream(OUTPUT_PATH);
-
     stream.write("| Component | CSS Variables | Documented CSS Variables |\n| ----- | ----- | ----- |\n");
 
     for (const component of componentDirectories) {
-      try {
-        const stylesheet = await readFile(resolve(COMPONENTS_PATH, component, `${component}.scss`), "utf8");
+      // functional is not a component and doesn't have a scss file
+      if (component === "functional") continue;
 
-        const cssVars = [...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,\s]*/g))].sort();
-        const cssVarsDocd = [...new Set(stylesheet.match(/(?<=\* \@prop )--calcite-[^\]\)\}\;\:\,\s]*/g))].sort();
-        
-        stream.write(`| ${component} | ${cssVars.join("<br />")} | ${cssVarsDocd.join("<br />")} |\n`);
-      } catch (err) {
-        if (err.code !== "ENOENT") {
-          throw err;
-        }
-      }
+      const stylesheet = await readFile(resolve(COMPONENTS_PATH, component, `${component}.scss`), "utf8");
+      // match css vars, make unique, sort
+      const cssVars = [...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,\s]*/g))].sort();
+      // match the css vars documented at the top of the stylesheet in the comments 
+      const cssVarsDocd = [...new Set(stylesheet.match(/(?<=\* \@prop )--calcite-[^\]\)\}\;\:\,\s]*/g))].sort();
+
+      stream.write(`| ${component} | ${cssVars.join("<br />")} | ${cssVarsDocd.join("<br />")} |\n`);
     }
   } catch (err) {
     console.error(err);
