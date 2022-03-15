@@ -101,7 +101,7 @@ Audit for issue [#4098](https://github.com/Esri/calcite-components/issues/4098) 
 const { resolve } = require("path");
 const {
   createWriteStream,
-  promises: { readdir, readFile }
+  promises: { readdir, readFile },
 } = require("fs");
 
 const COMPONENTS_PATH = resolve(__dirname, "src", "components");
@@ -116,17 +116,24 @@ const getDirectories = async (directoryPath) =>
   try {
     const componentDirectories = await getDirectories(COMPONENTS_PATH);
     const stream = createWriteStream(OUTPUT_PATH);
-    stream.write("| Component | CSS Variables |\n| ----------- | ----------- |\n");
+    stream.write(
+      "| Component | CSS Variables |\n| ----------- | ----------- |\n"
+    );
 
     for (const component of componentDirectories) {
       try {
-        const stylesheet = await readFile(resolve(COMPONENTS_PATH, component, `${component}.scss`), "utf8");
-        const cssVars = [...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,]*/g))].sort();
+        const stylesheet = await readFile(
+          resolve(COMPONENTS_PATH, component, `${component}.scss`),
+          "utf8"
+        );
+
+        const cssVars = [
+          ...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,]*/g)),
+        ].sort();
+
         stream.write(`| ${component} | ${cssVars.join("<br />")} |\n`);
       } catch (err) {
-        if (err.code !== "ENOENT") {
-          throw err;
-        }
+        if (err.code !== "ENOENT") throw err;
       }
     }
   } catch (err) {
