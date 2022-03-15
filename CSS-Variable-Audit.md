@@ -3,7 +3,7 @@ Audit for issue [#4098](https://github.com/Esri/calcite-components/issues/4098) 
 | Component | CSS Variables |
 | ----------- | ----------- |
 | accordion | --calcite-accordion-icon-margin<br />--calcite-accordion-item-background<br />--calcite-accordion-item-border<br />--calcite-accordion-item-padding<br />--calcite-accordion-item-spacing-unit |
-| accordion-item | --calcite-accordion-icon-margin<br />--calcite-accordion-item-active-icon-rotation<br />--calcite-accordion-item-active-icon-rotation-rtl<br />--calcite-accordion-item-background, theme("backgroundColor.foreground.1"<br />--calcite-accordion-item-border, theme("borderColor.color.2"<br />--calcite-accordion-item-flex-direction<br />--calcite-accordion-item-icon-rotation<br />--calcite-accordion-item-icon-rotation-rtl<br />--calcite-accordion-item-icon-spacing-end<br />--calcite-accordion-item-icon-spacing-start<br />--calcite-accordion-item-padding |
+| accordion-item | --calcite-accordion-icon-margin<br />--calcite-accordion-item-active-icon-rotation<br />--calcite-accordion-item-active-icon-rotation-rtl<br />--calcite-accordion-item-background<br />--calcite-accordion-item-border<br />--calcite-accordion-item-flex-direction<br />--calcite-accordion-item-icon-rotation<br />--calcite-accordion-item-icon-rotation-rtl<br />--calcite-accordion-item-icon-spacing-end<br />--calcite-accordion-item-icon-spacing-start<br />--calcite-accordion-item-padding |
 | action |  |
 | action-bar |  |
 | action-group | --calcite-action-group-columns |
@@ -93,8 +93,6 @@ Audit for issue [#4098](https://github.com/Esri/calcite-components/issues/4098) 
 | value-list |  |
 | value-list-item | --calcite-animation-timing |
 
-
-
 <details>
 
 ```js
@@ -123,7 +121,7 @@ const getDirectories = async (directoryPath) =>
     for (const component of componentDirectories) {
       try {
         const stylesheet = await readFile(resolve(COMPONENTS_PATH, component, `${component}.scss`), "utf8");
-        const cssVars = [...new Set(stylesheet.match(/--calcite-[^\)\;\:]*/g))].sort();
+        const cssVars = [...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,]*/g))].sort();
         stream.write(`| ${component} | ${cssVars.join("<br />")} |\n`);
       } catch (err) {
         if (err.code !== "ENOENT") {
