@@ -113,20 +113,19 @@ const getDirectories = async (directoryPath) =>
     .map((dirent) => dirent.name);
 
 (async () => {
-  try {
+   try {
     const componentDirectories = await getDirectories(COMPONENTS_PATH);
     const stream = createWriteStream(OUTPUT_PATH);
-    stream.write(
-      "| Component | CSS Variables | Documented CSS Variables |\n| ----------- | ----------- | ----------- |\n"
-    );
+
+    stream.write("| Component | CSS Variables | Documented CSS Variables |\n| ----- | ----- | ----- |\n");
 
     for (const component of componentDirectories) {
       try {
         const stylesheet = await readFile(resolve(COMPONENTS_PATH, component, `${component}.scss`), "utf8");
 
-        const cssVars = [...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,]*/g))].sort();
-        const cssVarsDocd = [...new Set(stylesheet.match(/(?<=\* \@prop )--calcite-[^\]\)\}\;\:\,]*/g))].sort();
-        stream.write(`| ${component} | ${cssVars.join("<br />")} |${cssVarsDocd.join("<br />")} |\n`);
+        const cssVars = [...new Set(stylesheet.match(/--calcite-[^\]\)\}\;\:\,\s]*/g))].sort();
+        const cssVarsDocd = [...new Set(stylesheet.match(/(?<=\* \@prop )--calcite-[^\]\)\}\;\:\,\s]*/g))].sort();
+        stream.write(`| ${component} | ${cssVars.join("<br />")} | ${cssVarsDocd.join("<br />")} |\n`);
       } catch (err) {
         if (err.code !== "ENOENT") {
           throw err;
