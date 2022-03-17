@@ -14,6 +14,8 @@ You may need to start a new terminal window to apply the profile changes.
 
 ### Release process
 
+> Note: make sure not to release from a fresh clone, see issue [#4246](https://github.com/Esri/calcite-components/issues/4246)
+
 To release a new version of Calcite Components you must:
 
 1. Be a member of the [@esri](https://www.npmjs.com/org/esri) organization on npm.
