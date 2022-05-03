@@ -6,3 +6,4 @@ This list will be updated to include inconsistencies across components. Similar 
 - event handlers using `closest` need to take into consideration shadow DOM (https://github.com/Esri/calcite-components/issues/3949)
 - **`active` vs. `open`**: some components (e.g., `alert`, `dropdown`, `input-x-picker`) use `active`, while others (e.g., `popover`, `tooltip`) use `open` to indicate open state 
 - **`heading` vs. `label` vs. `itemTitle`**/**`description` vs. `summary` vs. `itemSubtitle`**: examples include (e.g., `accordion-item`, `block`, `stepper-item`, `list-item`, `tip`.
+- props vs methods for selection state (e.g., `selectedItems` vs `getSelectedItems()`) – **we should favor props to avoid forcing async code on users and to align better w/ native APIs**
