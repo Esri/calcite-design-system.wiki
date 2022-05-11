@@ -4,7 +4,7 @@
 
 ### Setting up an access token for release
 
-In order for the release script to work, you'll need to generate an access token with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
+In order for the release script to work, you'll need to generate an access token (repo scope) with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
 
 ```
 export GH_RELEASE_GITHUB_API_TOKEN=PASTE_TOKEN_HERE
@@ -14,9 +14,24 @@ You may need to start a new terminal window to apply the profile changes.
 
 ### Release process
 
-> Note: make sure not to release from a fresh clone, see issue [#4246](https://github.com/Esri/calcite-components/issues/4246)
+#### Prevent merging PRs
 
+When releasing during normal work hours, you should block people from merging PRs while you're releasing. If a PR is merged mid-release you will need to start over. To "block" PRs do the following (requires admin privilege):
+
+1. Go to the repo settings -> "Branches"
+2. Under "Branch protection rules" there should be an entry for `master`. Edit that entry
+3. Under "Require approvals" change the number from 1 to 6
+
+![image](https://user-images.githubusercontent.com/10986395/167955616-c796d1ff-5c1a-4332-a6d5-5288f9d20992.png)
+
+4. Release (steps below)
+5. Change the required approvals back to 1
+
+
+#### Release
 To release a new version of Calcite Components you must:
+
+> Note: make sure not to release from a fresh clone, see issue [#4246](https://github.com/Esri/calcite-components/issues/4246)
 
 1. Be a member of the [@esri](https://www.npmjs.com/org/esri) organization on npm.
 2. Be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components).
@@ -35,14 +50,18 @@ To release a new version of Calcite Components you must:
     - Publish to NPM
     - Publish to GitHub (including source and package)
 
+That's it if everything goes well. There are a couple extra steps if you didn't set up a PAT as [described above](#setting-up-an-access-token-for-release):
+
 7. The last part of the publish script will fail with an auth error. Go to the GitHub website and create a new release using the new tag. Make the release name the same as the tag. Copy and paste the changelog for the release into the notes. 
 
-8. Download the binaries from npm, e.g. to for `beta.74` go to:
-    - https://registry.npmjs.org/@esri/calcite-components/-/calcite-components-1.0.0-beta.74.tgz
+8. Download the binaries from npm, e.g. to for `beta._` go to:
+    - https://registry.npmjs.org/@esri/calcite-components/-/calcite-components-1.0.0-beta._.tgz
 
 9. Attach the binaries to the GitHub release and press "Publish release".
 
-7. We deploy the docs with [storybook deployer](https://github.com/storybookjs/storybook-deployer). Run `npm run release:docs` to build and deploy the docs. This script will:
+#### Storybook
+
+We deploy the docs with [storybook deployer](https://github.com/storybookjs/storybook-deployer). A [GitHub Action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-storybook.yml) does this automatically once a week. You can optionally build and deploy storybook manually by running `npm run release:docs`. This script will:
 
     - Create the component doc
     - Create the storybook build
@@ -51,10 +70,11 @@ To release a new version of Calcite Components you must:
     **Note**: this script can be run anytime the docs need to be updated
 
 ### Output targets and JSAPI CDN
+
 See this See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets and deploy to the CDN.
 
-
 ### Bumping the examples
+
 A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. While in `beta`, review/accept the PRs and test them locally every once in a while. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script if any changes are needed.
 
 
