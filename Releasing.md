@@ -1,6 +1,6 @@
 ## `beta` releases
 
-`beta` releases are scheduled for the end of each sprint, and occasionally between a sprint. 
+`beta` releases are currently scheduled for once a month (two sprints per release). If necessary, `beta` releases can happen more often for patches. 
 
 ### Setting up an access token for release
 
@@ -19,7 +19,7 @@ You may need to start a new terminal window to apply the profile changes.
 When releasing during normal work hours, you should block people from merging PRs while you're releasing. If a PR is merged mid-release you will need to start over. To "block" PRs do the following (requires admin privilege):
 
 1. Go to the repo settings -> "Branches"
-2. Under "Branch protection rules" there should be an entry for `master`. Edit that entry
+2. Under "Branch protection rules" edit the entry for `master`
 3. Under "Require approvals" change the number from 1 to 6
 
 ![image](https://user-images.githubusercontent.com/10986395/167955616-c796d1ff-5c1a-4332-a6d5-5288f9d20992.png)
@@ -31,12 +31,12 @@ When releasing during normal work hours, you should block people from merging PR
 #### Release
 To release a new version of Calcite Components you must:
 
-> Note: make sure not to release from a fresh clone, see issue [#4246](https://github.com/Esri/calcite-components/issues/4246)
+> **Note**: make sure not to release from a fresh clone, see issue [#4246](https://github.com/Esri/calcite-components/issues/4246)
 
 1. Be a member of the [@esri](https://www.npmjs.com/org/esri) organization on npm.
 2. Be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components).
 3. Make sure you have a remote named `origin` pointing to [Esri/calcite-components](https://github.com/Esri/calcite-components).
-4. Ensure you have set up an access token (see above)
+4. Ensure you have [set up an access token](#setting-up-an-access-token-for-release). Alternatively, you can skip adding an access token and manually release to GitHub following steps 7-9 below.
 5. Run `npm run release:prepare`. This script will:
     - Create a build
     - Run all the tests
@@ -54,8 +54,8 @@ That's it if everything goes well. There are a couple extra steps if you didn't 
 
 7. The last part of the publish script will fail with an auth error. Go to the GitHub website and create a new release using the new tag. Make the release name the same as the tag. Copy and paste the changelog for the release into the notes. 
 
-8. Download the binaries from npm, e.g. to for `beta._` go to:
-    - https://registry.npmjs.org/@esri/calcite-components/-/calcite-components-1.0.0-beta._.tgz
+8. Download the binaries from npm, e.g. for `beta.X` go to:
+    - https://registry.npmjs.org/@esri/calcite-components/-/calcite-components-1.0.0-beta.X.tgz
 
 9. Attach the binaries to the GitHub release and press "Publish release".
 
@@ -63,15 +63,15 @@ That's it if everything goes well. There are a couple extra steps if you didn't 
 
 We deploy the docs with [storybook deployer](https://github.com/storybookjs/storybook-deployer). A [GitHub Action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-storybook.yml) does this automatically once a week. You can optionally build and deploy storybook manually by running `npm run release:docs`. This script will:
 
-    - Create the component doc
-    - Create the storybook build
-    - Push all doc content to the `gh-pages` branch
+- Create the component doc
+- Create the storybook build
+- Push all doc content to the `gh-pages` branch
 
-    **Note**: this script can be run anytime the docs need to be updated
+> **Note**: this script can be run anytime the docs need to be updated
 
 ### Output targets and JSAPI CDN
 
-See this See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets and deploy to the CDN.
+See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets and deploy to the CDN.
 
 ### Bumping the examples
 
