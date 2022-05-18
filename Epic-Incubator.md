@@ -370,7 +370,6 @@ TBD (this may no longer be needed if we provide tailwind util classes)
  
 ### simplify project structure 
 
-* Drop calcite- prefix as it won't affect build output 
 * Nest supporting components? 
 
 ### test speeding up - https://github.com/Esri/calcite-components/issues/2877 
@@ -385,3 +384,9 @@ TBD (this may no longer be needed if we provide tailwind util classes)
 * Define approach for a11y between label & components 
 
 Addressed in https://github.com/Esri/calcite-components/pull/2777
+
+### simplify project structure 
+
+* ✅ Drop calcite- prefix as it won't affect build output 
+
+Addressed in https://github.com/Esri/calcite-components/pull/3804
