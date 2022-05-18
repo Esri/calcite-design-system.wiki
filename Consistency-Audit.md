@@ -9,7 +9,7 @@ This list will be updated to include inconsistencies across components. Similar 
 - props vs methods for selection state (e.g., `selectedItems` vs `getSelectedItems()`) – **we should favor props to avoid forcing async code on users and to align better w/ native APIs**
 - **`expanded`  vs `open`** - components like `action-bar` , `action-group` uses expanded prop and other component like dropdown, alert uses open to indicate open stat. 
 - **`menuOpen` vs `open`** - `action-group` component uses `menuOpen` prop where as `action-menu` uses `open` prop .
-- **`position` vs `placement`** -  components such as `action-bar`, `action-pad`, `shell-panel` use `position` to place the component like while others (`input-date-picker`, `dropdown` etc.) use `placement`.
+- **`position` vs `placement`** -  components such as `action-bar`, `action-pad`, `shell-panel` use `position` to place the componentwhile others (`input-date-picker`, `dropdown` etc.) use `placement`.
 - Most of the component uses placement prop for positioning popper . Should we normalize the `placement` just for `popper` positioning  and use `position` in other places?
 - **`position`** prop in tab accepts value `above` and `below`. There is no other component which has this spec and we can replace it with `top | bottom` which aligns with `placement` prop values. 
 - **`iconEnd | iconStart` vs `iconPosition`** - components such as `link`, `button`, `dropdown-item` uses `iconEnd` to specify icon position where as  `accordion` uses `iconPosition` prop. 
