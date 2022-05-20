@@ -15,5 +15,5 @@ This list will be updated to include inconsistencies across components. Similar 
 - **`iconEnd | iconStart` vs `iconPosition`** - components such as `link`, `button`, `dropdown-item` uses `iconEnd` to specify icon position where as  `accordion` uses `iconPosition` prop. 
 - **`constant`** prop is being used in `combo-box-item`. Could we use something like `disableFilter` which is self explanatory compared to constant. 
 - **`activated` vs `active`** prop - `handle` component uses `activated` prop where as other components such as (`alert`, `dropdown`, `input-x-picker`) uses active to indicate the status of the component. 
-- **`closed`** prop is used in tip-manager component to reflect the closed state of the tool tip. Can we replace it with prop's such as `active set` to `true| false ` and make it a pattern to indicate  open state for component for dropdown, popper, tooltip etc.
+- **`closed`** prop is used in tip-manager component to reflect the closed state of the tool tip. Can we replace it with prop's such as `active` set to `true| false ` or use `open` prop and make it a pattern to indicate open state for components such as dropdown, popper, tooltip etc.
 
