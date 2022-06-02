@@ -25,5 +25,5 @@ This list will be updated to include inconsistencies across components. Similar 
 - **`date-picker-day`** emits `calciteDateSelect` event when the user clicks on date. This could be a duplicate event considering it emits for every click even when there is no change of date . We can refactor this to `calciteDateChange` and emit only when there is a change in date or we can drop this as external event while `date-picker-month` component emits both change and select events.
 - **`modal`**: the current version emits `open` & `close` events after  the animation is finished. While most of the design systems prefer having `willOpen` ,`willClose` events which will be emitted as soon the user initiates it . These events might be helpful in differentiating the time between start  and end of the transition. Applies for `popover` , `alert` & `panel` components .May be worth looking into .
 - **`pick-list-item`** emits `calciteListItemRemove` when an item is removed and it won't specify the item where as `calciteListItemChange` EventEmitter has type defined with item & value. 
-- **`select`** component emits `change` event without a type. We can emit `optionComponent` type to keep it consistent.
+- **`select`** component emits `change` event without a type. We can emit `optionComponent` type to keep it consistent with components such as `calcite-tree`
 
