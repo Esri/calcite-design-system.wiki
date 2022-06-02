@@ -17,4 +17,4 @@ This list will be updated to include inconsistencies across components. Similar 
 - **`activated` vs `active`** prop - `handle` component uses `activated` prop where as other components such as (`alert`, `dropdown`, `input-x-picker`) uses active to indicate the status of the component. 
 - **`closed`** prop is used in tip-manager component to reflect the closed state of the tool tip. Can we replace it with prop's such as `active` set to `true| false ` or use `open` prop and make it a pattern to indicate open state for components such as dropdown, popper, tooltip etc.
 - **`scale` prop**: ensure `scale` prop is cascading from parent to nested children for children with no specified scale. Children only fall back on the parent unless `scale` is specified on the child. In this case, both parent and child retain their user-defined scales. 
-
+-  `Accordion` currently doesn’t emit any events indicating open / close state. Can we add the spec as other collapsable components such as `action`, `combobox` emits events (`calciteActionMenuOpenChange`) when there is a visible change. 
