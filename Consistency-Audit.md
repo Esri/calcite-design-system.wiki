@@ -24,5 +24,7 @@ This list will be updated to include inconsistencies across components. Similar 
 - **`date-picker-day`** emits `calciteDateSelect` event when the user clicks on date. This could be a duplicate event considering it emits for every click even when there is no change of date . We can refactor this to `calciteDateChange` and emit only when there is a change in date or we can drop this as external event while `date-picker-month` component emits both change and select events. **@internal**
 - **`modal`**: the current version emits `open` & `close` events after  the animation is finished. While most of the design systems prefer having `willOpen` ,`willClose` events which will be emitted as soon the user initiates it . These events might be helpful in differentiating the time between start  and end of the transition. Applies for `popover` , `alert` & `panel` components .May be worth looking into .
 - **`input-date-picker` & `input-time-picker`** currently emits `changeEvent` when the value is changed and the `inputEvent` isn't emitted to indicate that user is interacting with the `input` element of the component.
+- **Focus UX** Perform an audit on all components that support keyboard focus and determine where there is misalignment with focus ring styling.
+- **focused** prop: Also decide if places where a `focused` prop is used should use `active` to be consistent with other components.  Currently only `tile` and `radio-button` use `focused` prop, `tile-select` manages a private `focused` state variable.
 
 
