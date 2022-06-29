@@ -16,7 +16,7 @@ List of native input attributes that are not provided in `calcite-input`. We hav
 - `dirname` (we have RTL)
 - `checked` (we have separate components for radio/checkbox)
 
-## Possible?
+## Possibly?
 - `capture`
 - `form`
 - `formaction`
