@@ -31,13 +31,13 @@ The most notable changes with high contrast mode are that box-shadow and backgro
 ### Severity of high contrast issues ###
 
 #### Severity 4 - Most severe / Essentially broken ####
-[Progress](#progress), [Datepicker](#datepicker), [Slider - line](#slider-line) without labeled hash marks
+~~[Progress](#progress)~~, ~~[Datepicker](#datepicker)~~, ~~[Slider - line](#slider-line)~~ without labeled hash marks
 
 #### Severity 3 - Missing critical information ####
-[Switch](#switch), [Radio Group](#radiogroup), [Stepper](#stepper), [Tabs - normal](#tabs-normal), [Tabs - bordered](#tabs-bordered)
+~~[Switch](#switch)~~, [Radio Group](#radiogroup), ~~[Stepper](#stepper)~~, ~~[Tabs - normal](#tabs-normal)~~, [Tabs - bordered](#tabs-bordered)
 
 #### Severity 2 - Needs some improvement / Significant issues on one browser type but not the other ####
-SVG rendering methods and colors, [Checkbox](#checkbox), [Inputs - error states](#inputs-error-states), [Accordion - minimal](#accordion-minimal), [Action - general](#action-general), [Action bar](#actionbar), [Alerts](#alerts), [Avatar](#avatar), [Combobox](#combobox), [Dropdown](#dropdown), [List](#list), [Modal](#modal), [Notice](#notice), [Picklist](#picklist), [Rating - read only](#rating-read-only), [Slider - histogram](#slider-histogram), [Tile - basic](#tile-basic), [Tile - input](#tile-input), [Value list](#valuelist)
+SVG rendering methods and colors, ~~[Checkbox](#checkbox)~~, [Inputs - error states](#inputs-error-states), [Accordion - minimal](#accordion-minimal), [Action - general](#action-general), [Action bar](#actionbar), [Alerts](#alerts), [Avatar](#avatar), [Combobox](#combobox), [Dropdown](#dropdown), [List](#list), [Modal](#modal), [Notice](#notice), [Picklist](#picklist), [Rating - read only](#rating-read-only), [Slider - histogram](#slider-histogram), [Tile - basic](#tile-basic), [Tile - input](#tile-input), [Value list](#valuelist)
 
 #### Severity 1 - Least severe / Little to no obvious issues ####
 [Input - text](#input-text), [Input - numeric](#input-numeric), [Inputs - misc](#inputs-misc), [Inputs - states](#inputs-states), [Inputs - messages](#inputs-messages), [Accordion - basic](#accordion-basic), [Accordion - transparent](#accordion-transparent), [Buttons - solid](#buttons-solid), [Buttons - transparent](#buttons-transparent), [Chips](#chips), [Colorpicker](#colorpicker), [Fab](#fab), [Icons](#icons), [Inline edit](#inlineedit), [Label](#label), [Link](#link), [Loader](#loader), [Pagination](#pagination), [Popover](#popover), [Radio button](#radiobutton), [Rating - active](#rating-active), [Rating - disabled](#rating-disabled), [Scrim](#scrim), [Sortable](#sortable), [Time picker](#timepicker), [Tooltip](#tooltip), [Tree](#tree)
