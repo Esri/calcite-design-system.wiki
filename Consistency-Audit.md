@@ -24,5 +24,6 @@ This list will be updated to include inconsistencies across components. Similar 
 - **`input-date-picker` & `input-time-picker`** currently emits `changeEvent` when the value is changed and the `inputEvent` isn't emitted to indicate that user is interacting with the `input` element of the component.
 - **Focus UX** Perform an audit on all components that support keyboard focus and determine where there is misalignment with focus ring styling.
 - **focused** prop: Also decide if places where a `focused` prop is used should use `active` to be consistent with other components.  Currently only `tile` and `radio-button` use `focused` prop, `tile-select` manages a private `focused` state variable.
+- **resultant changes needed to events** - for example - we've changed Chip "dismissible" to "closable" - we should update the event to match.
 
 
