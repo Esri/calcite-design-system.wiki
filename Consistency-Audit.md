@@ -31,7 +31,7 @@ This list will be updated to include inconsistencies across components. Similar 
 1. **`closed`** prop is used in tip-manager component to reflect the closed state of the tool tip. Can we replace it with prop's such as `active` set to `true| false ` or use `open` prop and make it a pattern to indicate open state for components such as dropdown, popper, tooltip etc.
     - *It is agreed in discussion that we use `closed` prop for component which are `open` by default*
 1. `dismissible`, `dismissed` prop is used in `panel`, `notice`, `popover` component where as other components are following pattern of `open` & `close`. [#4789](https://github.com/Esri/calcite-components/pull/4789).
-    - These props need to be changed to `closabled` and `closed` respectively. 
+    - These props need to be changed to `closable` and `closed` respectively. 
 1. `chip` component is lacking `closed` prop which lets the user hide and display the chip. [#4836](https://github.com/Esri/calcite-components/pull/4836)
 1. Let user's specify spacing with the help of CSS variables rather than props such as `noPadding`, `disableSpacing` & `disableSpacing` etc.[#4939](https://github.com/Esri/calcite-components/pull/4939) 
 1.  `Accordion` currently doesn’t emit any events indicating open / close state. Can we add the spec as other collapsable components such as `action`, `combobox` emits events (`calciteActionMenuOpenChange`) when there is a visible change.
