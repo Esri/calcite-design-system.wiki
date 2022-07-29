@@ -9,7 +9,7 @@ This list will be updated to include inconsistencies across components. Similar 
     - *Names should be descriptive and `default` as a value should be avoided.*
 1. **`color` prop**: the union types for this prop are also inconsistent across components. [#1220](https://github.com/Esri/calcite-components/issues/1220), [#3374](https://github.com/Esri/calcite-components/issues/3374)
 1. event handlers using `closest` need to take into consideration shadow DOM (https://github.com/Esri/calcite-components/issues/3949)
-    - *Need a way to automatically catch or test. As a first step, let's go over all event handlers comparing `target`/`currentTarget` with the actual element.*
+    - *Need a way to automatically catch or test. As a first step, let's go over all event handlers comparing `target`/`currentTarget` with the actual element. 🚧*
 1. **`active` vs. `open`**: some components (e.g., `alert`, `dropdown`, `input-x-picker`) use `active`, while others (e.g., `popover`, `tooltip`) use `open` to indicate open state [#4775](https://github.com/Esri/calcite-components/pull/4775),[#4972](https://github.com/Esri/calcite-components/pull/4972), [#4973](https://github.com/Esri/calcite-components/pull/4973), [#5029](https://github.com/Esri/calcite-components/pull/5029)
     - *Any open state will use `open` regardless of component visibility*
     - *Any props used to indicate selection should use `selected` instead.*
