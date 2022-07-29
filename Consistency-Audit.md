@@ -26,6 +26,7 @@ This list will be updated to include inconsistencies across components. Similar 
 1. **`iconEnd | iconStart` vs `iconPosition`** - components such as `link`, `button`, `dropdown-item` uses `iconEnd` to specify icon position where as  `accordion` uses `iconPosition` prop. [#4807](https://github.com/Esri/calcite-components/pull/4807)
 1. **`constant`** prop is being used in `combobox-item`. Could we use something like `disableFilter` which is self explanatory compared to constant.  [#4709](https://github.com/Esri/calcite-components/pull/4709)
     - *Prop name should indicate item exclusion from filter*
+    - *Proposed name conflicts with context of `filterEnabled`🚧*
 1. **`activated` vs `active`** prop - `handle` component uses `activated` prop where as other components such as (`alert`, `dropdown`, `input-x-picker`) uses active to indicate the status of the component. 
     - *Prop names should use a concise noun/adjective whenever possible. In this case, `active` is the preferred term.*
 1. **`closed`** prop is used in tip-manager component to reflect the closed state of the tool tip. Can we replace it with prop's such as `active` set to `true| false ` or use `open` prop and make it a pattern to indicate open state for components such as dropdown, popper, tooltip etc.
