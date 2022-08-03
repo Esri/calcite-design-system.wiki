@@ -17,7 +17,7 @@ This list will be updated to include inconsistencies across components. Similar 
     - *We will use `heading` and `description`*
 1. props vs methods for selection state (e.g., `selectedItems` vs `getSelectedItems()`) – **we should favor props to avoid forcing async code on users and to align better w/ native APIs** 
 1. **`expanded`  vs `open`** - components like `action-bar` , `action-group` uses expanded prop and other component like dropdown uses open to indicate open state.  
-    - *See 4*
+    - *expanded is used here as the trigger el and the expanded el is the same.*
 1. **`position` vs `placement`** -  components such as `action-bar`, `action-pad`, `shell-panel` use `position` to place the component while others (`input-date-picker`, `dropdown`) use `placement`.
 1. Most of the component uses placement prop for positioning `floating-ui` . Should we normalize the `placement` just for `floating-ui` positioning  and use `position` in other places?
     - *🚧*
