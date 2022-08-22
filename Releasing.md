@@ -89,3 +89,12 @@ A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/maste
 
 In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secret needs to be `true`. This variable enables the [`deploy` action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-next.yml) to run after each successful build. When enabled, each deploy phase will run [a script](https://github.com/Esri/calcite-components/blob/master/support/deployNextFromCI.ts) that runs to determine whether there are deployable commits after the last release. If this is the case, a `calcite-components` production build will be created, tagged and committed then pushed to the repository and then deployed to NPM.
 
+## Release patches and Regressions
+* Notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about known issues and plans for incoming patch.
+* When installing big items, author(s) should post in the internal channel (Core - Releases 🔒) and public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about changes and to keep an eye out once released.
+* Daily check in with team about known, or reported regressions and fix status.
+* Hold off on risky installs, or revert if any landed and plan for reinstall.
+* Set a minimum timeline to wait for internal and external teams to report regressions.
+
+
+
