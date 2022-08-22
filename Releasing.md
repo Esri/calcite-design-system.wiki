@@ -97,9 +97,9 @@ The following are best practices for limiting regressions and releasing patches 
 
 ### Patching
 * The soonest a patch can occur after a release is one week. This is to allow enough time for users to find any other regressions so that we don't need to release multiple patches.
-* Once we decide a patch is needed, notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about known issues and plans for incoming patch.
-* Inform the team in the internal channel to hold off on risky installs, revert if any landed, and plan to (re)install after the patch.
-* Daily check in with team in the internal channel (Core - Releases 🔒) about known issues, reported regressions, and fix statuses.
+* Once we decide a patch is needed, notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about the known issues and plans for an incoming patch.
+* Inform the team in the internal release channel to hold off on risky installs, revert any that landed, and to (re)install after the patch.
+* Check-in daily with the team in the internal release channel about known issues, reported regressions, and fix statuses.
 * Remind the team two days before and the day of the scheduled patch to make sure everything is included.
 
 
