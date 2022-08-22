@@ -89,12 +89,18 @@ A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/maste
 
 In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secret needs to be `true`. This variable enables the [`deploy` action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-next.yml) to run after each successful build. When enabled, each deploy phase will run [a script](https://github.com/Esri/calcite-components/blob/master/support/deployNextFromCI.ts) that runs to determine whether there are deployable commits after the last release. If this is the case, a `calcite-components` production build will be created, tagged and committed then pushed to the repository and then deployed to NPM.
 
-## Release patches and Regressions
-* Notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about known issues and plans for incoming patch.
-* When installing big items, author(s) should post in the internal channel (Core - Releases 🔒) and public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about changes and to keep an eye out once released.
-* Daily check in with team about known, or reported regressions and fix status.
-* Hold off on risky installs, or revert if any landed and plan for reinstall.
-* Set a minimum timeline to wait for internal and external teams to report regressions.
+## Release patches and regressions
+The following are best practices for limiting regressions and releasing patches when necessary.
+
+### Prior to release
+* When installing big items, author(s) should post in the internal channel (Core - Releases 🔒) and public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) to keep an eye out for issues related to the changes. This should happen after the item's PR is merged and `next` is deployed so users can start testing early.
+
+### Patching
+* The soonest a patch can occur after a release is one week. This is to allow enough time for users to find any other regressions so that we don't need to release multiple patches.
+* Once we decide a patch is needed, notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about known issues and plans for incoming patch.
+* Inform the team in the internal channel to hold off on risky installs, revert if any landed, and plan to (re)install after the patch.
+* Daily check in with team in the internal channel (Core - Releases 🔒) about known issues, reported regressions, and fix statuses.
+* Remind the team two days before and the day of the scheduled patch to make sure everything is included.
 
 
 
