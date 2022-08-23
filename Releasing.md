@@ -18,14 +18,15 @@ You may need to start a new terminal window to apply the profile changes.
 
 When releasing during normal work hours, you should block people from merging PRs while you're releasing. If a PR is merged mid-release you will need to start over. To "block" PRs do the following (requires admin privilege):
 
-1. Go to the repo settings -> "Branches"
-2. Under "Branch protection rules" edit the entry for `master`
-3. Under "Require approvals" change the number from 1 to 6
+1. Let the team know via Teams in the `Core - Releases` 🔒 channel  (@ the channel for visibility)
+2. Go to the repo settings -> "Branches"
+3. Under "Branch protection rules" edit the entry for `master`
+4. Under "Require approvals" change the number from 1 to 6
 
 ![image](https://user-images.githubusercontent.com/10986395/167955616-c796d1ff-5c1a-4332-a6d5-5288f9d20992.png)
 
-4. Release (steps below)
-5. Change the required approvals back to 1
+5. Release (steps below)
+6. Change the required approvals back to 1
 
 
 #### Release
@@ -50,7 +51,7 @@ To release a new version of Calcite Components you must:
     - Publish to NPM
     - Publish to GitHub (including source and package)
 
-That's it if everything goes well. There are a couple extra steps if you didn't set up a PAT as [described above](#setting-up-an-access-token-for-release):
+That's it if everything goes well. Make sure to change the required approvals back to 1 and let the team know via Teams. There are a couple extra steps if you didn't set up a PAT as [described above](#setting-up-an-access-token-for-release):
 
 7. The last part of the publish script will fail with an auth error. Go to the GitHub website and create a new release using the new tag. Make the release name the same as the tag. Copy and paste the changelog for the release into the notes. 
 
