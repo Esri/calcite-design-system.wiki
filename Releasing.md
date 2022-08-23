@@ -2,6 +2,8 @@
 
 `beta` releases are currently scheduled for once a month (two sprints per release). If necessary, `beta` releases can happen more often for patches. 
 
+## First time setup
+
 ### Setting up an access token for release
 
 In order for the release script to work, you'll need to generate an access token (repo scope) with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
@@ -11,6 +13,9 @@ export GH_RELEASE_GITHUB_API_TOKEN=PASTE_TOKEN_HERE
 ```
 
 You may need to start a new terminal window to apply the profile changes.
+
+### npm Setup
+Setup your npm locally by running `npm login`. Have your username, password, and 2FA app handy. You will only need to set this up once on your machine.
 
 ### Release process
 
