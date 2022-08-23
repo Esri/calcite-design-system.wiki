@@ -56,7 +56,9 @@ To release a new version of Calcite Components you must:
     - Publish to NPM
     - Publish to GitHub (including source and package)
 
-That's it if everything goes well. Make sure to change the required approvals back to 1 and let the team know via Teams. There are a couple extra steps if you didn't set up a PAT as [described above](#setting-up-an-access-token-for-release):
+You can verify the npm version with `npm view @esri/calcite-components version`. If it's on the current release - that's it if everything goes well. 
+
+Make sure to change the required approvals back to 1 and let the team know via Teams. There are a couple extra steps if you didn't set up a PAT as [described above](#setting-up-an-access-token-for-release):
 
 7. The last part of the publish script will fail with an auth error. Go to the GitHub website and create a new release using the new tag. Make the release name the same as the tag. Copy and paste the changelog for the release into the notes. 
 
