@@ -17,9 +17,9 @@ You may need to start a new terminal window to apply the profile changes.
 ### npm Setup
 Setup your npm locally by running `npm login`. Have your username, password, and 2FA app handy. You will only need to set this up once on your machine.
 
-### Release process
+## Release process
 
-#### Prevent merging PRs
+### Prevent merging PRs
 
 When releasing during normal work hours, you should block people from merging PRs while you're releasing. If a PR is merged mid-release you will need to start over. To "block" PRs do the following (requires admin privilege):
 
@@ -34,7 +34,7 @@ When releasing during normal work hours, you should block people from merging PR
 6. Change the required approvals back to 1
 
 
-#### Release
+### Release
 To release a new version of Calcite Components you must:
 
 > **Note**: make sure not to release from a fresh clone, see issue [#4246](https://github.com/Esri/calcite-components/issues/4246)
