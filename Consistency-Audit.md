@@ -53,5 +53,5 @@ This list will be updated to include inconsistencies across components. Similar 
 1. **focused** prop: Also decide if places where a `focused` prop is used should use `active` to be consistent with other components.  Currently only `tile` and `radio-button` use `focused` prop, `tile-select` manages a private `focused` state variable.
     - *We will audit these, but should avoid duplicating browser states 🚧*
 1. **resultant changes needed to events** - for example - we've changed Chip "dismissible" to "closable" - we should update the event to match.
-1. `multi` -> `multiple`
+1. **`multi` -> `multiple`**
 
