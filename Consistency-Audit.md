@@ -36,7 +36,7 @@ This list will be updated to include inconsistencies across components. Similar 
 1. `chip` component is lacking `closed` prop which lets the user hide and display the chip. [#4836](https://github.com/Esri/calcite-components/pull/4836)
 1. Let user's specify spacing with the help of CSS variables rather than props such as `noPadding`, `disableSpacing` & `disableSpacing` etc.[#4939](https://github.com/Esri/calcite-components/pull/4939) 
 1.  `Accordion` currently doesn’t emit any events indicating open / close state. Can we add the spec as other collapsable components such as `action`, `combobox` emits events (`calciteActionMenuOpenChange`) when there is a visible change.
-    - *We will add open/close events to components that share that UX*
+    - *We will add open/close events to components that share that UX 🚧*
 1. Emitting two different events for `Open/close` vs Having one event emitter which indicates change in open status in collapsable components such as `dropdown` , `action-menu` etc. If we are going with one event which indicates the status it is better to have the type defined for EventEmitter and use it across collapsible components(refer to point above).
     - *We will use separate open/close events; this will allow us to introduce `before(Open|Close)` events without confusing dev ergonomics*
 1. combobox component emits `calciteComboboxChange` when there is a change in selection and it contains `selectedItems` as payload unlike dropdown which doesn't emit `selectedItems`. Do we need to parse selectedItems with the Event ? ( devs can always look up `selectedItems` prop to get the list of selectedItems)
