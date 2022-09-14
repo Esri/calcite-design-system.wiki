@@ -2,9 +2,9 @@
 
 `beta` releases are currently scheduled for once a month (two sprints per release). If necessary, `beta` releases can happen more often for patches. 
 
-## First time setup
+### First time setup
 
-### Setting up an access token for release
+#### Setting up an access token for release
 
 In order for the release script to work, you'll need to generate an access token (repo scope) with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
 
@@ -14,12 +14,16 @@ export GH_RELEASE_GITHUB_API_TOKEN=PASTE_TOKEN_HERE
 
 You may need to start a new terminal window to apply the profile changes.
 
-### npm Setup
+### NPM setup
 Setup your npm locally by running `npm login`. Have your username, password, and 2FA app handy. You will only need to set this up once on your machine.
 
-## Release process
+### Release process
 
-### Prevent merging PRs
+#### Getting approval
+
+When performing a scheduled `beta` release, first check in with Franco (or Matt if Franco isn't available) and Ben to see if there are any pull requests that need to be merged before releasing. Once they say we are ready for release, follow the steps below. If you run into errors or other issues during the release steps, you can reach out to Ben for help (or Franco if Ben isn't available). If the release issues aren't resolved until the following day, you can release without asking for approval again. Franco or Ben will reach out if the release needs to be delayed until additional pull request(s) are merged.
+
+#### Prevent merging PRs
 
 When releasing during normal work hours, you should block people from merging PRs while you're releasing. If a PR is merged mid-release you will need to start over. To "block" PRs do the following (requires admin privilege):
 
@@ -34,10 +38,9 @@ When releasing during normal work hours, you should block people from merging PR
 6. Change the required approvals back to 1
 
 
-### Release
-To release a new version of Calcite Components you must:
+#### Release
 
-> **Note**: make sure not to release from a fresh clone, see issue [#4246](https://github.com/Esri/calcite-components/issues/4246)
+To release a new version of Calcite Components you must:
 
 1. Be a member of the [@esri](https://www.npmjs.com/org/esri) organization on npm.
 2. Be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components).
@@ -67,21 +70,11 @@ Make sure to change the required approvals back to 1 and let the team know via T
 
 9. Attach the binaries to the GitHub release and press "Publish release".
 
-#### Storybook
-
-We deploy the docs with [storybook deployer](https://github.com/storybookjs/storybook-deployer). A [GitHub Action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-storybook.yml) does this automatically once a week. You can optionally build and deploy storybook manually by running `npm run release:docs`. This script will:
-
-- Create the component doc
-- Create the storybook build
-- Push all doc content to the `gh-pages` branch
-
-> **Note**: this script can be run anytime the docs need to be updated
-
-### Output targets and JSAPI CDN
+#### Output targets and JSAPI CDN
 
 See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets and deploy to the CDN.
 
-### Bumping the examples
+#### Bumping the examples
 
 A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. While in `beta`, review/accept the PRs and test them locally every once in a while. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script if any changes are needed.
 
