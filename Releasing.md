@@ -70,9 +70,9 @@ Make sure to change the required approvals back to 1 and let the team know via T
 
 9. Attach the binaries to the GitHub release and press "Publish release".
 
-#### Output targets and JSAPI CDN
+#### Output targets, JSAPI CDN, and Developer documentation
 
-See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets and deploy to the CDN.
+See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets, deploy to the CDN, and bump the calcite versions in the [Developer documentation](https://developers.arcgis.com/calcite-design-system/).
 
 #### Bumping the examples
 
