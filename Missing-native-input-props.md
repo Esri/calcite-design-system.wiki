@@ -2,10 +2,9 @@ List of native input attributes that are not provided in `calcite-input`. We hav
 
 ## Requested
 - `multiple` (Matt Priour)
-- `autofill` (Matt Priour)
 - `pattern` (Matt Priour)
 - `accept` (Matt Priour and Noah Mulfinger)
-- `autocomplete` (Daniel Lewis)
+- `autocomplete` (Daniel Lewis, Matt Priour)
 
 
 ## Won't add
