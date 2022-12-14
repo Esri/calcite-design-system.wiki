@@ -52,6 +52,6 @@ This list will be updated to include inconsistencies across components. Similar 
 1. **Focus UX** Perform an audit on all components that support keyboard focus and determine where there is misalignment with focus ring styling. https://github.com/Esri/calcite-components/issues/4633 https://github.com/Esri/calcite-components/issues/3345 
 1. **focused** prop: Also decide if places where a `focused` prop is used should use `active` to be consistent with other components.  Currently only `tile` and `radio-button` use `focused` prop, `tile-select` manages a private `focused` state variable.
     - *We will audit these, but should avoid duplicating browser states 🚧*
-1. **resultant changes needed to events** - for example - we've changed Chip "dismissible" to "closable" - we should update the event to match.
+1. **resultant changes needed to events** - for example - we've changed Chip "dismissible" to "closable" - we should update the event to match. [#6025](https://github.com/Esri/calcite-components/pull/6025)
 1. **`multi` -> `multiple`** Props names should be abbreviated to make sure it is easy to read and short forms are encouraged when the abbreviated name is long. [#5251](https://github.com/Esri/calcite-components/pull/5251)
 
