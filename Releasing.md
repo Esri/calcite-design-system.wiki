@@ -1,6 +1,4 @@
-## `beta` releases
-
-`beta` releases are currently scheduled for once a month (two sprints per release). If necessary, `beta` releases can happen more often for patches. 
+## Releases (major/minor/patch)
 
 ### First time setup
 
@@ -21,7 +19,7 @@ Setup your npm locally by running `npm login`. Have your username, password, and
 
 #### Getting approval
 
-When performing a scheduled `beta` release, first check in with Franco (or Matt if Franco isn't available) and Ben to see if there are any pull requests that need to be merged before releasing. Once they say we are ready for release, follow the steps below. If you run into errors or other issues during the release steps, you can reach out to Ben for help (or Franco if Ben isn't available). If the release issues aren't resolved until the following day, you can release without asking for approval again. Franco or Ben will reach out if the release needs to be delayed until additional pull request(s) are merged.
+When performing a scheduled release, first check in with Franco (or Matt if Franco isn't available) and Ben to see if there are any pull requests that need to be merged before releasing. Once they say we are ready for release, follow the steps below. If you run into errors or other issues during the release steps, you can reach out to Ben for help (or Franco if Ben isn't available). If the release issues aren't resolved until the following day, you can release without asking for approval again. Franco or Ben will reach out if the release needs to be delayed until additional pull request(s) are merged.
 
 #### Prevent merging PRs
 
@@ -76,12 +74,12 @@ See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targ
 
 #### Bumping the examples
 
-A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. While in `beta`, review/accept the PRs and test them locally every once in a while. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script if any changes are needed.
+A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. Make sure to test the samples when there are major changes. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script if any changes are needed.
 
 
 ## `next` releases
 
-`next` releases are useful for testing incoming changes between releases. They are deployed by the CI and happen if changes between tagged releases (`beta` or `next`) have 'deployable' commits. A deployable commit is:
+`next` releases are useful for testing incoming changes between releases. They are deployed by the CI and happen if changes between releases have 'deployable' commits. A deployable commit is:
 
 1. a commit of type `feat` or `fix`
 2. a commit type that introduces a breaking change
