@@ -65,7 +65,7 @@ Make sure to change the required approvals back to 1 and let the team know via T
 
 7. The last part of the publish script will fail with an auth error. Go to the GitHub website and create a new release using the new tag. Make the release name the same as the tag. Copy and paste the changelog for the release into the notes. 
 
-8. Download the binaries from npm, e.g. for `beta.X` go to:
+8. Download the binaries from npm, (change it to the correct version):
     - https://registry.npmjs.org/@esri/calcite-components/-/calcite-components-1.0.9.tgz
 
 9. Attach the binaries to the GitHub release and press "Publish release".
