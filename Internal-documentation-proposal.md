@@ -9,7 +9,7 @@ Here is some further reading on the topic for now or later:
 - I highly recommend [Roam's whitepaper](https://roamresearch.com/#/app/help/page/dZ72V0Ig6) if you want the technical information about why the Zettelkasten method works so well and how we can take full advantage of it.
 - [This article](https://zettelkasten.de/posts/search-alone-is-not-enough/) explains why linking is important when we have text search available. The same site has a decent [introduction to Zettelkasten](https://zettelkasten.de/introduction/), which gives a good breakdown of the method's history, concepts, and terminology.
 
-Note both sites try to shill their paid app, but otherwise the concepts transfer to this proposal. I found alternative, [open source developer tooling discussed below](#developer-tooling).
+Note both sites try to shill their paid app, but otherwise the concepts transfer to this proposal. I found alternative, open source developer tooling [discussed below](#developer-tooling).
 
 ## File format
 
