@@ -7,13 +7,13 @@ The idea behind Zettelkasten is that notes should be atomic, meaning a single co
 Here is some further reading on the topic for now or later:
 
 - I highly recommend [Roam's whitepaper](https://roamresearch.com/#/app/help/page/dZ72V0Ig6) if you want the technical information about why the Zettelkasten method works so well and how we can take full advantage of it.
-- [This article](https://zettelkasten.de/posts/search-alone-is-not-enough/) explains why linking is important when we have text search available. The same site has a decent [introduction to Zettelkasten](https://zettelkasten.de/introduction/), which gives a good breakdown of the method's history, concepts, and terminology.
+- [This article](https://zettelkasten.de/posts/search-alone-is-not-enough/) explains why linking is important when we have text search available. The same site has a decent [introduction to Zettelkasten](https://zettelkasten.de/introduction/), which gives a breakdown of the method's history, concepts, and terminology.
 
 Note both sites try to shill their paid app, but otherwise the concepts transfer to this proposal. I found alternative, open source developer tooling [discussed below](#developer-tooling).
 
 ## File format
 
-I'd hate dealing with vendor lock-in (like Confluence). And since our existing doc is in markdown and everyone is familiar with it, that's what we need to use. However, I couldn't find much tooling for pure-markdown Zettelkastens, so there will be a couple differences:
+I hate dealing with vendor lock-in (like Confluence), so we need to have control of the file And since our existing doc is in markdown and everyone is familiar with it, that's what we need to use. However, I couldn't find much tooling for pure-markdown Zettelkastens, so there will be a couple differences:
 
 - the links between notes are [wikilinks](https://en.wikipedia.org/wiki/Help:Introduction_to_editing_with_Wiki_Markup/3), where the content inside the brackets is the filename without the extension. It looks like most of the tooling supports the `|` character for the rendered text (e.g. `[a-file-name|the rendered text]`) and `#` for specific headings (e.g. `[another-file#some-heading]`). I'll need to do a bit more testing on the compatibility between tools if the proposal is approved. External URLs will still be in the markdown format.
 - There are also tags, which use the `#` character (e.g. `#testing`)
