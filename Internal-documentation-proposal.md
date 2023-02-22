@@ -2,7 +2,7 @@
 
 Our current internal documentation setup is confusing and unergonomic. We have content in the `conventions` directory and Wikis in three separate repos, making it unclear where documentation needs to go. I did a lot of research and found a method called [Zettelkasten](https://en.wikipedia.org/wiki/Zettelkasten) for managing knowledge bases, which I propose we use instead.
 
-The idea behind Zettelkasten is that notes should be atomic, meaning a single concept per file. Files are then linked to each other, which is how readers find related content. The goal is to replace the tree-like hierarchy of most knowledge bases with an interconnected web. This is how information and our brains actually work, which explains why I always wonder "should I put Storybook in the documentation or testing convention file?". The answer is it belongs to both, but we have to pick one so we don't repeat ourself. In a Zettelkesten, Storybook documentation would be in its own file and linked to in the general testing and documentation files.
+The idea behind Zettelkasten is that notes should be atomic, meaning a single concept per file. Files are then linked to each other, which is how readers find related content. The goal is to replace the tree-like hierarchy of most knowledge bases with an interconnected web. This is how information and our brains actually work, which explains why I always wonder "should I put Storybook in the documentation or testing convention file?". The answer is it belongs to both, but we have to pick one so we don't repeat ourself. In a Zettelkasten, Storybook documentation would be in its own file and linked to in the general testing and documentation files.
 
 Here is some further reading on the topic for now or later:
 
@@ -50,7 +50,7 @@ I also found a couple NeoVim plugins for myself which will handle the autocomple
 - <https://github.com/renerocksai/telekasten.nvim>
 - <https://github.com/mickael-menu/zk-nvim>
 
-#### GUI
+### GUI
 
 I found GUI note editors that have varying levels of Zettelkasten support, the best one being [Zettlr](https://github.com/Zettlr/Zettlr). It's an Electron app so it's cross platform. Zettlr is a WYSIWYG markdown editor with a fancy graph and link following/creation utilities. Here is their [Zettelkasten doc section](https://docs.zettlr.com/en/academic/zkn-method/). Engineers probably won't use this one, but it's nice to know it exists in case Brittney or designers ever need to spend a non-trivial amount of time contributing to the doc.
 
@@ -86,7 +86,7 @@ The foam VSCode plugin also generates static content. It looks barebones compare
 
 [Logseq](https://logseq.com/) ([code](https://github.com/logseq/logseq)) is an all-encompassing Zettelkasten knowledge base. It has desktop/mobile apps and static site generation. It works with the proposed file format and adds a lot of enhanced features. I don't think we need to get this complicated right off the bat, but it's worth looking into if we ever need more functionality.
 
-### Tiddlywiki
+#### Tiddlywiki
 
 [Tiddlywiki](https://tiddlywiki.com/#Philosophy%20of%20Tiddlers) is a Zettelkasten-style wiki framework. It has it's own syntax, but there is a [markdown plugin](https://tiddlywiki.com/plugins/tiddlywiki/markdown/) that should work with the proposed format. Unfortunately they call notes "tiddlers", so this option is out of the question.
 
@@ -103,3 +103,4 @@ The foam VSCode plugin also generates static content. It looks barebones compare
 - I'll clean up and flesh out this info and convert it into a Zettelkasten while testing the different tools.
 - Once all that's done, I'll probably create an initial outline of the knowledge base. It may only be a few sentences per file, but it would be available to link or add content to once everyone gets started. I think it will be easier for people to wrap their head around the concepts once it's not a blank canvas.
 - At that point I can present the new internal doc method during an Engineering Discussion meeting.
+
