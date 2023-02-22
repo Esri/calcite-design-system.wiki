@@ -4,7 +4,7 @@ Our current internal documentation setup is confusing and unergonomic. We have c
 
 The idea behind Zettelkasten is that notes should be atomic, meaning a single concept per file. Files are then linked to each other, which is how readers find related content. The goal is to replace the tree-like hierarchy of most knowledge bases with an interconnected web. This is how information and our brains actually work, which explains why I always wonder "should I put Storybook in the documentation or testing convention file?". The answer is it belongs to both, but we have to pick one so we don't repeat ourself. In a Zettelkesten, Storybook documentation would be in its own file and linked to in the general testing and documentation files.
 
-Here is some further reading on the topic:
+Here is some further reading on the topic for now or later:
 
 - I highly recommend [Roam's whitepaper](https://roamresearch.com/#/app/help/page/dZ72V0Ig6) if you want the technical information about why the Zettelkasten method works so well and how we can take full advantage of it.
 - [This article](https://zettelkasten.de/posts/search-alone-is-not-enough/) explains why linking is important when we have text search available. The same site has a decent [introduction to Zettelkasten](https://zettelkasten.de/introduction/), which gives a good breakdown of the method's history, concepts, and terminology.
