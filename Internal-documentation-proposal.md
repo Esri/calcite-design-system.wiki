@@ -15,7 +15,7 @@ Note both sites try to shill their paid app, but otherwise the concepts transfer
 
 I hate dealing with vendor lock-in (like Confluence), so a main requirement was having control of the files. And since our existing doc is in markdown and everyone is familiar with it, that's what we need to use. However, I couldn't find much tooling for pure markdown Zettelkastens, so there would be a couple differences:
 
-- the links between notes are [wikilinks](https://en.wikipedia.org/wiki/Help:Introduction_to_editing_with_Wiki_Markup/3), where the content inside the brackets is the filename without the extension. It looks like most of the tooling supports the `|` character for the rendered text (e.g. `[a-file-name|the rendered text]`) and `#` for specific headings (e.g. `[another-file#some-heading]`). I'll need to do a bit more testing on the compatibility between tools if the proposal is approved. External URLs will still be in the markdown format.
+- the links between notes are [wikilinks](https://en.wikipedia.org/wiki/Help:Introduction_to_editing_with_Wiki_Markup/3), where the content inside the brackets is the filename without the extension. It looks like most of the tooling supports the `|` character for the rendered text (e.g. `[[a-file-name|the rendered text]]`) and `#` for specific headings (e.g. `[[another-file#some-heading]]`). I'll need to do a bit more testing on the compatibility between tools if the proposal is approved. External URLs will still be in the markdown format.
 - There are also tags for searching/filtering, which use the `#` character (e.g. `#testing`)
 - It looks like there is support for some frontmatter metadata, which I'll look into if approved.
 
