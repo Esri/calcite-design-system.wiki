@@ -46,7 +46,7 @@ I also found a couple NeoVim plugins for myself which will handle the autocomple
 
 ### GUI
 
-I found GUI markdown editors that have varying levels of Zettelkasten support, the best one being [Zettlr](https://github.com/Zettlr/Zettlr). It's a WYSIWYG markdown editor created with Electron, so cross platform. Here is their [Zettelkasten doc section](https://docs.zettlr.com/en/academic/zkn-method/), they the link following/creation utilities and a fancy graph for browsing. Engineers probably won't use this one, but it's nice to know it exists in case Brittney or designers ever need to spend a non-trivial amount of time contributing to the doc.
+I found GUI markdown editors that have varying levels of Zettelkasten support, the best one being [Zettlr](https://github.com/Zettlr/Zettlr). It's a WYSIWYG markdown editor created with Electron, so cross platform. Here is their [Zettelkasten doc section](https://docs.zettlr.com/en/academic/zkn-method/), they have link following/creation utilities and a fancy graph for browsing. Engineers probably won't use this one, but it's nice to know it exists in case Brittney or designers ever need to spend a non-trivial amount of time contributing to the doc.
 
 ### Command-line tools
 
