@@ -1,3 +1,5 @@
+![status: archived](https://img.shields.io/badge/status-archived-lightgrey)
+
 All `calcite-app-components` will now be shipping as part of `calcite-components`. There were a few changes that went into some calcite-app-components when moved, so this guide is meant to help existing users move to the latest `calcite-components` version and avoid any conflicts. 
 
 ## Steps
