@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "foam.foam-vscode",
+    "streetsidesoftware.code-spell-checker",
+    "DavidAnson.vscode-markdownlint",
+    "yzhang.markdown-all-in-one",
+  ]
+}
