@@ -7,7 +7,9 @@ A set of React components that wrap Calcite Components.
 - Calcite Components React (CCR) is available on NPM as [`@esri/calcite-components-react`](https://www.npmjs.com/package/@esri/calcite-components-react)
  
 - There is CCR section on the [`Framework integration` documentation page](https://developers.arcgis.com/calcite-design-system/resources/frameworks/#calcite-components-react)
- 
+
+- Stencil has [documentation about the react output target](https://stenciljs.com/docs/react)
+
 - To avoid confusion - [calcite-react](https://github.com/Esri/calcite-react) is a separate, deprecated project
  
 - Log CCR issues in the [`calcite-components`](https://github.com/Esri/calcite-components) repo
@@ -73,9 +75,9 @@ import {​ CalciteInputDatPicker }​ from "@esri/calcite-components-react";
 ### From Calcite React
 
 - Calcite Components React uses custom elements under the hood
- 
+
 - Use properties and CSS variables to customize Calcite Components React styles
- 
+
 - Subscribe to existing issues or log new ones for Calcite React components that aren't available yet in Calcite Design System
    
     - Data Grid [#1574](https://github.com/Esri/calcite-components/issues/1574)
