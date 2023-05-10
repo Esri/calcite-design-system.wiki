@@ -3,7 +3,7 @@
 A set of React components that wrap Calcite Components.
  
 ## Resources
- 
+
 - Calcite Components React (CCR) is available on NPM as [`@esri/calcite-components-react`](https://www.npmjs.com/package/@esri/calcite-components-react)
  
 - There is CCR section on the [`Framework integration` documentation page](https://developers.arcgis.com/calcite-design-system/resources/frameworks/#calcite-components-react)
@@ -46,38 +46,39 @@ const [sliderValue, setSliderValue] = useState(50);
 If you're using TypeScript, you'll also get increased type safety for your event listeners, props, etc.
  
 ## Migrating
- 
+
 ### From Calcite Components
- 
-- The compatible version of Calcite Components is included in the React wrapper
+
+The compatible version of Calcite Components is included in the React wrapper
  
 ```sh
 npm install @esri/calcite-components-react
 npm uninstall @esri/calcite-components
 ```
  
-- Sam Matenaer created a helpful [component syntax migration tool](https://esrips.github.io/calcite-theme-editor/#code)
+Sam Matenaer created a helpful [component syntax migration tool](https://esrips.github.io/calcite-theme-editor/#code)
  
 ```html
 <!-- calcite-components -->
 <calcite-input-date-picker numbering-system="ar"></calcite-input-date-picker>
 ```
- 
+
 ```ts
 // calcite-components-react
 import {​ CalciteInputDatPicker }​ from "@esri/calcite-components-react";
  
 <CalciteInputDatPicker numberingSystem="ar" />;
 ```
- 
+
 ### From Calcite React
- 
+
 - Calcite Components React uses custom elements under the hood
  
 - Use properties and CSS variables to customize Calcite Components React styles
  
 - Subscribe to existing issues or log new ones for Calcite React components that aren't available yet in Calcite Design System
-    - Data Grid [#1574](https://github.com/Esri/calcite-components/issues/1574)
-    - Navigation [#6531](https://github.com/Esri/calcite-components/issues/6531)
-    - Layout [#6743](https://github.com/Esri/calcite-components/issues/6743)
+   
+    - Data Grid [#1574](https://github.com/Esri/calcite-components/issues/1574)
+    - Navigation [#6531](https://github.com/Esri/calcite-components/issues/6531)
+    - Layout [#6743](https://github.com/Esri/calcite-components/issues/6743)
  
