@@ -52,14 +52,14 @@ If you're using TypeScript, you'll also get increased type safety for your event
 ### From Calcite Components
 
 The compatible version of Calcite Components is included in the React wrapper
- 
+
 ```sh
 npm install @esri/calcite-components-react
 npm uninstall @esri/calcite-components
 ```
- 
+
 Sam Matenaer created a helpful [component syntax migration tool](https://esrips.github.io/calcite-theme-editor/#code)
- 
+
 ```html
 <!-- calcite-components -->
 <calcite-input-date-picker numbering-system="ar"></calcite-input-date-picker>
