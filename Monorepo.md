@@ -64,14 +64,27 @@ Use the following rules to determine where the dependency should be installed:
 
 ### Adding new packages
 
-Complete the following steps when adding a new package to the monorepo:
+Make the following changes when submitting a PR that adds a new package to the monorepo:
 
-1. Move all devDependencies to the root directory (besides local packages)
-2. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable
-3. Create a [git tag](#git-tags) and [GitHub release](#github-releases) in the documented format so the release CI generates changelog entries starting at the correct commit
-4. Add the current version number to `.release-please-manifest.json`
-5. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in `support/syncLinkedPackageVersions.ts`
-6. Potentially rename or add NPM scripts to the package so they match the pipeline names in `turbo.json`
+1. Move devDependencies to the root directory (besides local packages). You will need to regenerate the `package-lock.json` if you copy and paste to/from the `package.json` files.
+1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable.
+1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-components/blob/master/.release-please-manifest.json).
+1. In [`release-please-config.json`](https://github.com/Esri/calcite-components/blob/master/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. The package's name, taken from the `name` field in its `package.json`, is required.
+1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.ts`](https://github.com/Esri/calcite-components/blob/master/support/syncLinkedPackageVersions.ts).
+1. Potentially rename the new package's NPM scripts so they match the pipeline names in `turbo.json` (build, test, clean, etc.). Note: having all of the NPM scripts specified in `turbo.json` is not required.
+1. If present and when possible, the `test` NPM script should not build first. Turbo will make sure the `build` script runs first and will cache the results.
+1. Potentially rename directories for consistency with other packages (e.g. the build directory should be called `dist` and the package-specific scripts should live in `packages/<package name>/support`).
+
+Make the following changes once the PR is installed so the release CI generates changelog entries starting at the correct commit:
+
+1. Create a [git tag](#git-tags) on the commit that adds the package.
+
+    ```sh
+    git tag -a "<package name>@<current version>" "<git sha>" -m "<package name>@<current version>"
+    npm run util:push-tags
+    ```
+1. Create a [GitHub release](#github-releases) using the git tag you created. The title should be the same as the git tag. The body can say:
+    > Move package to the Calcite Design System monorepo
 
 ## Releasing
 
