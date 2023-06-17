@@ -1,10 +1,10 @@
 # Monorepo
 
-Calcite development occurs in a monorepo to simplify the continuous integration and issue management workflows. We are using [`turbo`](https://turbo.build/repo) to manage our packages, [`lerna` for versioning](https://lerna.js.org/docs/features/version-and-publish), and [`release-please`](https://github.com/googleapis/release-please) for releasing.
+Calcite development occurs in a monorepo to simplify the continuous integration and issue management workflows. Calcite uses [`turbo`](https://turbo.build/repo) to manage packages, [`lerna` for versioning and `next` releases](https://lerna.js.org/docs/features/version-and-publish), and [`release-please`](https://github.com/googleapis/release-please) for `latest` releases.
 
 ### NPM scripts
 
-The monorepo now uses [NPM workspaces](https://docs.npmjs.com/cli/v8/using-npm/workspaces?v=true). You can run NPM scripts for specific packages from anywhere in the repo using the `--workspace` flag. Workspace names are specified in the "name" field in `package.json`. For example, to watch Calcite Component tests from the repo's root directory, run:
+The monorepo uses [NPM workspaces](https://docs.npmjs.com/cli/v8/using-npm/workspaces?v=true). You can run NPM scripts for specific packages from anywhere in the repo using the `--workspace` flag. Workspace names are specified in the "name" field in `package.json`. For example, to watch Calcite Component tests from the repo's root directory, run:
 
 ```sh
 npm run --workspace=@esri/calcite-components test:watch
@@ -20,7 +20,7 @@ Many of the NPM scripts in the root `package.json` run turbo pipelines. See the 
 
 ## Monorepo management
 
-Monorepos are difficult to manage manually, especially at scale. Management tools help coordinate complex, local dependency graphs so everything runs smoothly. Monorepo tools can also provide build caching and package version functionality.
+Monorepos are difficult to manage manually, especially at scale. Management tools help coordinate complex local dependency graphs so everything runs smoothly. Monorepo tools can also provide build caching and package versioning functionality.
 
 ### Tools
 
@@ -30,7 +30,7 @@ Turbo is a package-based monorepo tool that simplifies workspace dependency mana
 
 #### Lerna
 
-[Lerna](https://lerna.js.org/) is the O.G. monorepo management tool for Node, and is now maintained by the creators of [Nx](https://nx.dev/). Nx provides the build caching and task execution, while Lerna helps with versioning and publishing packages. Nx and Lerna are often used side-by side. Calcite uses Lerna as a dependency of [`release-please`'s node-workspace plugin](https://github.com/googleapis/release-please/blob/main/src/plugins/node-workspace.ts) and for [prereleases](#prereleases)) However, Calcite uses Turbo instead of Nx for the caching and task execution.
+[Lerna](https://lerna.js.org/) is the O.G. monorepo management tool for Node, and is now maintained by the creators of [Nx](https://nx.dev/). Nx provides the build caching and task execution, while Lerna helps with versioning and publishing packages. Nx and Lerna are often used side-by side. Calcite uses Lerna as a dependency of [`release-please`'s node-workspace plugin](https://github.com/googleapis/release-please/blob/main/src/plugins/node-workspace.ts) and for [prereleases](#prereleases). However, Calcite uses Turbo instead of Nx for the caching and task execution.
 
 If Turbo adds the ability to generate a dependency graph between workspaces in Node, [a custom `release-please` plugin](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md#plugin-implementation) can be created to replace Lerna. This looks like [Turbo's only Node API](https://github.com/vercel/turbo/tree/main/packages/turbo-workspaces) for now. `release-please` would also need to add better support for [prereleases](#prereleases) to fully remove Lerna from the repo.
 
@@ -42,11 +42,15 @@ If Turbo adds the ability to generate a dependency graph between workspaces in N
 
 ### Structure
 
-All packages published to NPM are in the `packages` directory. Once added, unpublished packages will live in a different directory (name TBD).
+All packages published to NPM are in the `packages` directory. Once added, unpublished packages will live in a different directories, such as `documentation`.
 
 ### Task execution
 
 Turbo Repo pipelines, such as build/test/lint, are specified in `turbo.json` and have their outputs cached to improve performance. Turbo uses a hash to determine if a package changed since storing the cached output. By default, Turbo will rerun the task when any file in a package changes. Glob patterns for files that should cause a cache miss when changed are specified in a task's "inputs" field in `turbo.json`. Calcite has not set inputs yet to prevent caching issues. If things run smoothly for a while inputs can be specified to improve performance.
+
+#### Remote caching
+
+Turbo supports [remote caching](https://turbo.build/repo/docs/core-concepts/remote-caching#a-single-shared-cache) which can improve performance in GitHub Actions and other CI that runs in containers or has an ephemeral fileystem. Calcite is not using remote caching right now since it appears to be a paid service. There is [internal documentation for self hosted remote caching](https://confluencewikidev.esri.com/display/~rene8209@esri.com/TurboRepo+Remote+Cache), which may be implemented for Calcite in the future.
 
 ### Dependencies
 
@@ -58,9 +62,11 @@ npm install --workspace=@esri/calcite-components @stencil/core
 
 Use the following rules to determine where the dependency should be installed:
 
-1. Install devDependencies in the root `package.json`, except when installing packages local to the monorepo. For example, if `@esri/calcite-components` uses `@esri/calcite-design-tokens` as a devDependency, it should be installed in `packages/calcite-components/package.json`. Local dependencies need to be in the individual packages so task execution order and versioning work correctly.
+1. Install devDependencies in the root `package.json`, except when installing packages local to the monorepo. For example, if `@esri/calcite-components` uses `@esri/calcite-design-tokens` as a devDependency, it should be installed in `packages/calcite-components/package.json`. Local dependencies need to be in the package's worskpace so task execution order and versioning work correctly.
 
-2. Install dependencies in the individual packages, remembering to use the `--workspace` flag.
+1. Install dependencies to the package's workspace, remembering to use the `--workspace` flag.
+
+There can be exceptions to the rule when build issues arise. For example, there were build errors because two Stencil versions were being installed. `@stencil/core` is a dependency of `@esri/calcite-components` so it was installed in the workspace's `package.json`. However, some Stencil devDependencies (which were installed in the root) had `@stencil/core` as a dependency too, which resulted in multiple installations. The issue was resolved by moving the Stencil devDeps to the `@esri/calcite-components` workspace's `package.json`.
 
 ### Adding new packages
 
@@ -79,13 +85,14 @@ Make the following changes and submit a PR:
     - `src/` - source code
     - `dist/` - directory created when building
     - `support/` - package-specific scripts such as build patches
+1. If there is an existing changelog, make sure its heading matches the changelogs of the other packages in the monorepo.
 
 Make the following changes once the PR is installed, which will ensure the release CI generates changelog entries starting at the correct commit:
 
 1. Create a [git tag](#git-tags) on the commit that adds the package.
 
     ```sh
-    git tag -a "<package name>@<current version>" "<git sha>" -m "<package name>@<current version>"
+    git tag -a "<package_name>@<current_version>" "<git_sha>" -m "<package_name>@<current_version>"
     npm run util:push-tags
     ```
 1. Create a [GitHub release](#github-releases) using the git tag you created. The title should be the same as the git tag. The body can say: "Move package to the Calcite Design System monorepo"
@@ -110,7 +117,7 @@ Using `linked-versions` means a bug fix in CCR will also bump CC a patch version
 
 ### Git tags
 
-The git tags will contain the package name and version in the format of `<package-name>@<package-version>` to prevent collision between tags for different packages. The `<package-name>` is the `name` field in its `package.json` file, e.g. `@esri/calcite-components`. Each bumped package will have their own tag on the release commit. The tag format is Lerna's default, and how Lerna determines which commit to end at when generating changelog entries. The default tag format for `release-please` is different, but configurable. `release-please` looks for GitHub releases when determining the commit where the changelog entries should end.
+The git tags will contain the package name and version in the format of `<package_name>@<package_version>` to prevent collision between tags for different packages. The `<package_name>` is the `name` field in its `package.json` file, e.g. `@esri/calcite-components`. Each bumped package will have their own tag on the release commit. The tag format is Lerna's default, and how Lerna determines which commit to end at when generating changelog entries. The default tag format for `release-please` is different, but configurable. `release-please` looks for GitHub releases when determining the commit where the changelog entries should end.
 
 ### GitHub releases
 
