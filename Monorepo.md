@@ -64,6 +64,8 @@ Use the following rules to determine where the dependency should be installed:
 
 ### Adding new packages
 
+A new package should not be aded to the monorepo if the new package has deployable changes. This ensures the changelog for the package's next release isn't missing entries that were committed in the previous repo. If the package has deployable changes, create a release before continuing.
+
 Make the following changes when submitting a PR that adds a new package to the monorepo:
 
 1. Move devDependencies to the root directory (besides local packages). You will need to regenerate the `package-lock.json` if you copy and paste to/from the `package.json` files.
