@@ -75,7 +75,7 @@ Make the following changes when submitting a PR that adds a new package to the m
 1. If present and when possible, the `test` NPM script should not build first. Turbo will make sure the `build` script runs first and will cache the results.
 1. Potentially rename directories for consistency with other packages (e.g. the build directory should be called `dist` and the package-specific scripts should live in `packages/<package name>/support`).
 
-Make the following changes once the PR is installed so the release CI generates changelog entries starting at the correct commit:
+Make the following changes once the PR is installed, which will ensure the release CI generates changelog entries starting at the correct commit:
 
 1. Create a [git tag](#git-tags) on the commit that adds the package.
 
