@@ -12,7 +12,7 @@ npm run --workspace=@esri/calcite-components test:watch
 
 If your PWD is within a package's directory, e.g. `packages/calcite-components`, you can run NPM scripts for that package without the `--workspace` flag.
 
-However, make sure to always use the workspace flag when installing dependencies. This may not be necessary, but dependency hell is a scary place so better safe than sorry. Read the [dependencies](#dependenies) section for more info.
+However, make sure to always use the workspace flag when installing dependencies. This may not be necessary, but dependency hell is a scary place so better safe than sorry. Read the [dependencies](#dependencies) section for more info.
 
 Many of the NPM scripts in the root `package.json` run turbo pipelines. See the [task execution](#task-execution) section for more info.
 
@@ -50,7 +50,7 @@ Turbo Repo pipelines, such as build/test/lint, are specified in `turbo.json` and
 
 #### Remote caching
 
-Turbo supports [remote caching](https://turbo.build/repo/docs/core-concepts/remote-caching#a-single-shared-cache) which can improve performance in GitHub Actions and other CI that runs in containers or has an ephemeral fileystem. Calcite is not using remote caching right now since it appears to be a paid service. There is [internal documentation for self hosted remote caching](https://confluencewikidev.esri.com/display/~rene8209@esri.com/TurboRepo+Remote+Cache), which may be implemented for Calcite in the future.
+Turbo supports [remote caching](https://turbo.build/repo/docs/core-concepts/remote-caching#a-single-shared-cache) which can improve performance in GitHub Actions and other CI that runs in containers or has an ephemeral filesystem. Calcite is not using remote caching right now since it appears to be a paid service. There is [internal documentation for self hosted remote caching](https://confluencewikidev.esri.com/display/~rene8209@esri.com/TurboRepo+Remote+Cache), which may be implemented for Calcite in the future.
 
 ### Dependencies
 
@@ -62,7 +62,7 @@ npm install --workspace=@esri/calcite-components @stencil/core
 
 Use the following rules to determine where the dependency should be installed:
 
-1. Install devDependencies in the root `package.json`, except when installing packages local to the monorepo. For example, if `@esri/calcite-components` uses `@esri/calcite-design-tokens` as a devDependency, it should be installed in `packages/calcite-components/package.json`. Local dependencies need to be in the package's worskpace so task execution order and versioning work correctly.
+1. Install devDependencies in the root `package.json`, except when installing packages local to the monorepo. For example, if `@esri/calcite-components` uses `@esri/calcite-design-tokens` as a devDependency, it should be installed in `packages/calcite-components/package.json`. Local dependencies need to be in the package's workspace so task execution order and versioning work correctly.
 
 1. Install dependencies to the package's workspace, remembering to use the `--workspace` flag.
 
@@ -70,7 +70,7 @@ There can be exceptions to the rule when build issues arise. For example, there 
 
 ### Adding new packages
 
-A new package should not be aded to the monorepo if the new package has deployable changes. This ensures the changelog for the package's next release isn't missing entries that were committed in the previous repo. If the package has deployable changes, create a release before continuing.
+A new package should not be added to the monorepo if the new package has deployable changes. This ensures the changelog for the package's next release isn't missing entries that were committed in the previous repo. If the package has deployable changes, create a release before continuing.
 
 Make the following changes and submit a PR:
 
@@ -82,9 +82,9 @@ Make the following changes and submit a PR:
 1. Potentially rename the new package's NPM scripts so they match the pipeline names in `turbo.json` (build, test, clean, etc.). Note: having all of the NPM scripts that are specified in `turbo.json` is not required.
 1. If present and when possible, the `test` NPM script should _not_ build first. Turbo will make sure the `build` script runs first and will cache the results.
 1. Potentially rename directories for consistency with the other packages:
-    - `src/` - source code
-    - `dist/` - directory created when building
-    - `support/` - package-specific scripts such as build patches
+  - `src/` - source code
+  - `dist/` - directory created when building
+  - `support/` - package-specific scripts such as build patches
 1. If there is an existing changelog, make sure its heading matches the changelogs of the other packages in the monorepo.
 
 Make the following changes once the PR is installed, which will ensure the release CI generates changelog entries starting at the correct commit:
