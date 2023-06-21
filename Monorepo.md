@@ -75,7 +75,7 @@ A new package should not be added to the monorepo if the new package has deploya
 Make the following changes and submit a PR:
 
 1. Move devDependencies to the root directory (besides local packages). You will need to regenerate the `package-lock.json` if you copy and paste from `package.json` files.
-1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable.
+1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable. GitHub Actions should follow the the naming convention of `what-it-does_scope.yml`, e.g. `pr-tests_eslint-plugin-calcite-components.yml`
 1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-components/blob/master/.release-please-manifest.json).
 1. In [`release-please-config.json`](https://github.com/Esri/calcite-components/blob/master/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. The only required field is the package's name, taken from the `name` field in its `package.json`.
 1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.ts`](https://github.com/Esri/calcite-components/blob/master/support/syncLinkedPackageVersions.ts).
