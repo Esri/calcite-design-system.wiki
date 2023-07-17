@@ -1,6 +1,6 @@
 ## Component Storybook
-A live playground of our components
-> https://esri.github.io/calcite-components
+A live playground of our components on the `next` version.
+> https://esri.github.io/calcite-design-system
 
 ## Calcite Components Examples
 Example applications for consuming Calcite Components in `Angular`, `Ember`, `React`, `Preact`, and `Vue`.
