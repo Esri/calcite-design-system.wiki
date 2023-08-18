@@ -1,72 +1,31 @@
 # major/minor/patch releases
 
-## First time setup
-
-Before releasing, you will need to create an NPM account and login on the command line. Setup your npm locally by running `npm login`. Have your username, password, and 2FA app handy. You will only need to set this up once on your machine. You will also need ask Jeremy or Franco to be given permission to publish to the Esri NPM Organization packages.
-
-In order for the release to be fully automated, you'll need to generate an access token (repo scope) with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
-
-```sh
-export GH_RELEASE_GITHUB_API_TOKEN=PASTE_TOKEN_HERE
-```
-
-You may need to start a new terminal window to apply the profile changes. Alternatively, there are manual steps below for publishing the GitHub release if you aren't comfortable saving a GitHub token in plaintext.
-
 ## Release process
 
 When performing a scheduled release, first check in with Franco (or Matt if Franco isn't available) and Ben to see if there are any pull requests that need to be merged before releasing. Once they say we are ready for release, follow the steps below. If you run into errors or other issues during the release steps, you can reach out to Ben for help (or Franco if Ben isn't available). If the release issues aren't resolved until the following day, you can release without asking for approval again. Franco or Ben will reach out if the release needs to be delayed until additional pull request(s) are merged.
 
 ### Prevent merging PRs
 
-When releasing during normal work hours, you should block people from merging PRs while you're releasing. If a PR is merged mid-release you will need to start over. To "block" PRs do the following (requires admin privilege):
+When releasing during normal work hours, you should block people from merging PRs while you're releasing. To "block" PRs do the following (requires admin privilege):
 
 1. Let the team know via Teams in the `Core - Releases` 🔒 channel (@ the channel for visibility)
 1. Go to the repo settings -> "Branches"
 1. Under "Branch protection rules" edit the entry for `master`
-1. Under "Require approvals" change the number from 1 to 6
+1. Under "Require approvals" change the number from 1 to 6 and save the changes.
 
    ![image](https://user-images.githubusercontent.com/10986395/167955616-c796d1ff-5c1a-4332-a6d5-5288f9d20992.png)
 
 1. Release (steps below)
-1. Change the required approvals back to 1
+1. Change the required approvals back to 1 and save the changes
 
 ### Release
 
-To release a new version of Calcite Components you must:
+To release a new version of Calcite Components you must be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components). Then follow these steps
 
-1. Be a member of the [@esri](https://www.npmjs.com/org/esri) organization on npm.
-2. Be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components).
-3. Make sure you have a remote named `origin` pointing to [Esri/calcite-components](https://github.com/Esri/calcite-components).
-4. Added your [GitHub PAT to a local enivorment variable](#first-time-setup). Alternatively, you can skip adding an access token and manually release to GitHub following steps 7-9 below.
-5. Run `npm run release:prepare`. This script will:
-
-   - Create a build
-   - Run all the tests
-   - Update the package version
-   - Create a changelog entry for the current release
-   - Create a commit and tag it - ⚠️ **Note** if you need to make changes after this step, make sure to amend the commit (`git commit --amend`) and recreate the tag (`git tag --force <version>`)
-
-6. Run `npm run release:publish`. This script will:
-
-   - Push the release tag to the repo
-   - Publish to NPM
-   - Publish to GitHub (including source and package)
-
-   You can verify the npm version with `npm view @esri/calcite-components version`. If it's on the current release - that's it if everything goes well.
-
-   Make sure to change the required approvals back to 1 and let the team know via Teams. There are a couple extra steps if you didn't set up a PAT as [described above](#first-time-setup):
-
-7. The last part of the publish script will fail with an auth error. Go to the GitHub website and create a new release using the new tag. Make the release name the same as the tag. Copy and paste the changelog for the release into the notes.
-
-8. Download the binaries from npm, (change it to the correct version):
-
-   - <https://registry.npmjs.org/@esri/calcite-components/-/calcite-components-1.0.9.tgz>
-
-9. Attach the binaries to the GitHub release and press "Publish release".
-
-### Output targets, JSAPI CDN, and Developer documentation
-
-See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets, deploy to the CDN, and bump the calcite versions in the [Developer documentation](https://developers.arcgis.com/calcite-design-system/).
+1. Review the PR created by `release-please` (titled "chore: release main") to make sure the changelog(s) and package versioning looks correct
+1. add the `skip visual snapshots` label
+1. Make sure the PR checks are passing, specifically e2e tests
+1. Approve and install the PR
 
 ### Bumping the examples
 

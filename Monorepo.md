@@ -167,9 +167,10 @@ For the most part the releases are automated in the CI (see the sections above).
 
 #### Latest
 
-1. Review the PR created by `release-please` to make sure the changelog(s) and package versioning looks correct
-2. Make sure the PR checks are passing, specifically e2e tests
-3. Approve and install the PR
+1. Review the PR created by `release-please` (titled "chore: release main") to make sure the changelog(s) and package versioning looks correct
+1. add the `skip visual snapshots` label
+1. Make sure the PR checks are passing, specifically e2e tests
+1. Approve and install the PR
 
 #### Next
 
