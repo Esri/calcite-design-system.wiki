@@ -12,7 +12,7 @@ A set of React components that wrap Calcite Components.
 
 - To avoid confusion - [calcite-react](https://github.com/Esri/calcite-react) is a separate, deprecated project
  
-- Log CCR issues in the [`calcite-components`](https://github.com/Esri/calcite-components) repo
+- Log CCR issues in the [`calcite-design-system`](https://github.com/Esri/calcite-design-system) repo
  
 - There is a [codesandbox template](https://codesandbox.io/s/calcite-template-p95kp?) for bug reports
  
@@ -80,7 +80,7 @@ import {​ CalciteInputDatPicker }​ from "@esri/calcite-components-react";
 
 - Subscribe to existing issues or log new ones for Calcite React components that aren't available yet in Calcite Design System
    
-    - Data Grid [#1574](https://github.com/Esri/calcite-components/issues/1574)
-    - Navigation [#6531](https://github.com/Esri/calcite-components/issues/6531)
-    - Layout [#6743](https://github.com/Esri/calcite-components/issues/6743)
+    - Data Grid [#1574](https://github.com/Esri/calcite-design-system/issues/1574)
+    - Navigation [#6531](https://github.com/Esri/calcite-design-system/issues/6531)
+    - Layout [#6743](https://github.com/Esri/calcite-design-system/issues/6743)
  

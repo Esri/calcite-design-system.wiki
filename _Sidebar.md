@@ -1,1 +1,1 @@
-[Home](https://github.com/Esri/calcite-components/wiki)
+[Home](https://github.com/Esri/calcite-design-system/wiki)

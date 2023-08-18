@@ -76,25 +76,28 @@ Make the following changes and submit a PR:
 
 1. Move devDependencies to the root directory (besides local packages). You will need to regenerate the `package-lock.json` if you copy and paste from `package.json` files.
 1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable. GitHub Actions should follow the the naming convention of `what-it-does_scope.yml`, e.g. `pr-tests_eslint-plugin-calcite-components.yml`
-1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-components/blob/master/.release-please-manifest.json).
-1. In [`release-please-config.json`](https://github.com/Esri/calcite-components/blob/master/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. The only required field is the package's name, taken from the `name` field in its `package.json`.
-1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.ts`](https://github.com/Esri/calcite-components/blob/master/support/syncLinkedPackageVersions.ts).
+1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-design-system/blob/main/.release-please-manifest.json).
+1. In [`release-please-config.json`](https://github.com/Esri/calcite-design-system/blob/main/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. The only required field is the package's name, taken from the `name` field in its `package.json`.
+1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.ts`](https://github.com/Esri/calcite-design-system/blob/main/support/syncLinkedPackageVersions.ts).
 1. Potentially rename the new package's NPM scripts so they match the pipeline names in `turbo.json` (build, test, clean, etc.). Note: having all of the NPM scripts that are specified in `turbo.json` is not required.
 1. If present and when possible, the `test` NPM script should _not_ build first. Turbo will make sure the `build` script runs first and will cache the results.
 1. Potentially rename directories for consistency with the other packages:
-  - `src/` - source code
-  - `dist/` - directory created when building
-  - `support/` - package-specific scripts such as build patches
+
+- `src/` - source code
+- `dist/` - directory created when building
+- `support/` - package-specific scripts such as build patches
+
 1. If there is an existing changelog, make sure its heading matches the changelogs of the other packages in the monorepo.
 
 Make the following changes once the PR is installed, which will ensure the release CI generates changelog entries starting at the correct commit:
 
 1. Create a [git tag](#git-tags) on the commit that adds the package.
 
-    ```sh
-    git tag -a "<package_name>@<current_version>" "<git_sha>" -m "<package_name>@<current_version>"
-    npm run util:push-tags
-    ```
+   ```sh
+   git tag -a "<package_name>@<current_version>" "<git_sha>" -m "<package_name>@<current_version>"
+   npm run util:push-tags
+   ```
+
 1. Create a [GitHub release](#github-releases) using the git tag you created. The title should be the same as the git tag. The body can say: "Move package to the Calcite Design System monorepo"
 
 ## Releasing
@@ -163,27 +166,4 @@ A `remove-next-changelog-entries.yml` GitHub Action runs the `removeNextChangelo
 
 ### Steps to release
 
-For the most part the releases are automated in the CI (see the sections above). However, there are a few manual steps.
-
-#### Latest
-
-1. Review the PR created by `release-please` (titled "chore: release main") to make sure the changelog(s) and package versioning looks correct
-1. add the `skip visual snapshots` label
-1. Make sure the PR checks are passing, specifically e2e tests
-1. Approve and install the PR
-
-#### Next
-
-`next` releases should be fully [automated by CI](#ci-for-next-releases). If you need to disable `next` releases, you can do so by setting the `NEXT_RELEASE_ENABLED` GitHub Secret to anything but `true`. If you need to manually release `next`, you can run the following commands from the root directory:
-
-```sh
-npm run clean
-npm install
-npm test
-npm run version:next
-# verify the changelog and package versions look correct
-npm run publish:next
-npm run util:push-tags
-```
-
-> NOTE: If need to change anything after running `version:next`, make sure to amend the previous commit and recreate all of the tags before continuing
+For the most part the releases are automated in the CI (see the sections above). However, there are a few manual steps, which are described in the [releasing documentation](/Releasing.md).
