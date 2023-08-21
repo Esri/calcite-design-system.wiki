@@ -74,18 +74,21 @@ git tag -a "@esri/calcite-components-react@1.2.3" -m "@esri/calcite-components-r
 # now you can publish and push tags
 ```
 
-## Release patches and regressions
+## Maintenance releases for regressions and low risk PRs
 
-The following are best practices for limiting regressions and releasing patches when necessary.
+The following are best practices for limiting regressions and releasing maintenance patches when necessary.
 
 ### Prior to release
 
-- When installing big items, author(s) should post in the internal channel (Core - Releases 🔒) and public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) to keep an eye out for issues related to the changes. This should happen after the item's PR is merged and `next` is deployed so users can start testing early.
+- When installing big items, author(s) should:
+  - Let either Kitty, Brittney, and/or Franco know of the proposed changes in advance so they can keep [key stakeholders](https://confluencewikidev.esri.com/display/Calcite/Calcite+Stakeholders) in the loop of the changes.
+  - Post in the internal channel (Core - Releases 🔒) and public channel ([Announcements and Releases](https://teams.microsoft.com/l/channel/19%3aa47484dba35c4e4e859b0857f4d103db%40thread.skype/Announcements%2520and%2520Releases?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) to keep an eye out for issues related to the changes. This should happen after the item's PR is merged and `next` is deployed so users can start testing early.
 
-### Patching
+### Scheduling
 
-- The soonest a patch can occur after a release is one week. This is to allow enough time for users to find any other regressions so that we don't need to release multiple patches.
-- Once we decide a patch is needed, notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about the known issues and plans for an incoming patch.
+- The soonest a maintenance release can occur after a release should be coordinated with Kitty, Brittney, and Franco. A timeline and coordination helps to ensure stability, while also allowing enough time for users to find any other regressions so that we don't need to release multiple maintenance releases.
+- Once we decide a maintenance release is needed, notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about the known issues and plans for an incoming maintenance release.
 - Inform the team in the internal release channel to hold off on risky installs, revert any that landed, and to (re)install after the patch.
+  - After a maintenance release we should hold off on risky installs 24 hours to ensure stability if another maintenance release is necessary.
 - Check-in daily with the team in the internal release channel about known issues, reported regressions, and fix statuses.
-- Remind the team two days before and the day of the scheduled patch to make sure everything is included.
+- Remind the team two days before and the day of the scheduled maintenance release to make sure everything is included.
