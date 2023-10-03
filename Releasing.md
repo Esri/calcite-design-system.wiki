@@ -39,6 +39,7 @@ The `latest` release process is mostly automated, but a few manual steps are req
 
 9. Reach out to Ben for investigation if something went wrong (this is unlikely now that everything is automated)
 10. Change the `main` branch's required approvals back to 1 and save the changes (see the [Prevent merging PRs](#prevent-merging-pull-requests) section)
+11. Let the team know via Teams merging is now unblocked in the initial `Core - Releases` message from earlier.
 
 ### Bumping the examples
 
