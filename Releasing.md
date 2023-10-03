@@ -21,20 +21,24 @@ When releasing during normal work hours, you should block people from merging PR
 
 The `latest` release process is mostly automated, but a few manual steps are required:
 
-1. Review the PR created by `release-please` (titled "chore: release main") to make sure the changelog(s) and package versioning looks correct.
-2. Add the `skip visual snapshots` label. <!-- TODO: automate this in the release-please config -->
-3. Make sure the rest of the PR checks are passing.
-4. Approve and install the PR once all checks are passing. You will need to use Admin privilege to override the 6 approval rule [added above](#prevent-merging-pull-requests).
-5. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
-6. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
+1. Follow the steps above to [prevent merging pull requests](#prevent-merging-pull-requests).
+2. Make sure all of the workflows for the [most recent commit on `main`](https://github.com/Esri/calcite-design-system/commits/main) are completed.
+   1. If time is short, you can cancel the `Build` workflow, which releases `next` and deploys storybook. We just want to make sure it doesn't deploy the `next` version after `latest` is released.
+3. Review the PR created by `release-please` (titled `chore: release main`) to make sure the changelog(s) and package versioning looks correct.
+   1. There should be a commit named `docs: remove prerelease changelog entries` that occurred **after** the most recent commit on `main`.
+4. Add the `skip visual snapshots` label. <!-- TODO: automate this in the release-please config -->
+5. Make sure the rest of the PR checks are passing.
+6. Approve and install the PR once all checks are passing. You will need to use Admin privilege to override the 6 approval rule [added above](#prevent-merging-pull-requests).
+7. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
+8. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
 
    - You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
      ```sh
      npm view @esri/calcite-components version
      ```
 
-7. Reach out to Ben for investigation if something went wrong (this is unlikely now that everything is automated)
-8. Change the `main` branch's required approvals back to 1 and save the changes (see the [Prevent merging PRs](#prevent-merging-pull-requests) section)
+9. Reach out to Ben for investigation if something went wrong (this is unlikely now that everything is automated)
+10. Change the `main` branch's required approvals back to 1 and save the changes (see the [Prevent merging PRs](#prevent-merging-pull-requests) section)
 
 ### Bumping the examples
 
