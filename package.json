@@ -1,0 +1,11 @@
+{
+  "name": "calcite-design-system.wiki",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Calcite Design System's internal documentation",
+  "homepage": "https://github.com/Esri/calcite-design-system/wiki",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Esri/calcite-design-system.wiki.git"
+  }
+}

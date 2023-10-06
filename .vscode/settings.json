@@ -18,5 +18,5 @@
   "foam.edit.linkReferenceDefinitions": "off",
   "foam.orphans.exclude":["archive/**", ".foam/**", "assets/**"],
   "markdown.preview.breaks": true,
-  "prettier.singleQuote": false,
+  "markdownlint.focusMode": 2
 }
