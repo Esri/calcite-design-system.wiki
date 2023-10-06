@@ -1,4 +1,4 @@
-More info in issue [#2972](https://github.com/Esri/calcite-components/issues/2972)
+More info in issue [#2972](https://github.com/Esri/calcite-design-system/issues/2972)
 
 ## Goals
 ### 1. Improve developer experience

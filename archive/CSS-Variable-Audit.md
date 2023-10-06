@@ -1,4 +1,4 @@
-Audit for issue [#4098](https://github.com/Esri/calcite-components/issues/4098) containing the CSS variables used by each component.
+Audit for issue [#4098](https://github.com/Esri/calcite-design-system/issues/4098) containing the CSS variables used by each component.
 
 | Component | CSS Variables | Documented CSS Variables |
 | ----------- | ----------- | ----------- |

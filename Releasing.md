@@ -1,72 +1,45 @@
-# major/minor/patch releases
+# Releasing
 
-## First time setup
+To release, you must have Admin privilege for the [Calcite Design System](https://github.com/Esri/calcite-design-system) repository.
 
-Before releasing, you will need to create an NPM account and login on the command line. Setup your npm locally by running `npm login`. Have your username, password, and 2FA app handy. You will only need to set this up once on your machine. You will also need ask Jeremy or Franco to be given permission to publish to the Esri NPM Organization packages.
+## major/minor/patch releases
 
-In order for the release to be fully automated, you'll need to generate an access token (repo scope) with GitHub and export it into your shell environment as `GH_RELEASE_GITHUB_API_TOKEN`. First, [generate a token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token), then copy that token and add it to your `bash_profile` (`~/.bash_profile` on Mac):
+When performing a scheduled release, first check in with Franco (or Matt if Franco isn't available) and Kitty to see if there are any pull requests that need to be merged before releasing. Once they say we are ready for release, follow the steps below. If you run into errors or other issues during the release steps, you can reach out to Ben for help (or Franco if Ben isn't available).
 
-```sh
-export GH_RELEASE_GITHUB_API_TOKEN=PASTE_TOKEN_HERE
-```
+### Prevent merging pull requests
 
-You may need to start a new terminal window to apply the profile changes. Alternatively, there are manual steps below for publishing the GitHub release if you aren't comfortable saving a GitHub token in plaintext.
-
-## Release process
-
-When performing a scheduled release, first check in with Franco (or Matt if Franco isn't available) and Ben to see if there are any pull requests that need to be merged before releasing. Once they say we are ready for release, follow the steps below. If you run into errors or other issues during the release steps, you can reach out to Ben for help (or Franco if Ben isn't available). If the release issues aren't resolved until the following day, you can release without asking for approval again. Franco or Ben will reach out if the release needs to be delayed until additional pull request(s) are merged.
-
-### Prevent merging PRs
-
-When releasing during normal work hours, you should block people from merging PRs while you're releasing. If a PR is merged mid-release you will need to start over. To "block" PRs do the following (requires admin privilege):
+When releasing during normal work hours, you should block people from merging PRs while you're releasing. To "block" PRs do the following (requires admin privilege):
 
 1. Let the team know via Teams in the `Core - Releases` 🔒 channel (@ the channel for visibility)
 1. Go to the repo settings -> "Branches"
-1. Under "Branch protection rules" edit the entry for `master`
-1. Under "Require approvals" change the number from 1 to 6
+1. Under "Branch protection rules" edit the entry for `main`
+1. Under "Require approvals" change the number from 1 to 6 and save the changes.
 
    ![image](https://user-images.githubusercontent.com/10986395/167955616-c796d1ff-5c1a-4332-a6d5-5288f9d20992.png)
 
-1. Release (steps below)
-1. Change the required approvals back to 1
+### Release steps
 
-### Release
+The `latest` release process is mostly automated, but a few manual steps are required:
 
-To release a new version of Calcite Components you must:
+1. Follow the steps above to [prevent merging pull requests](#prevent-merging-pull-requests).
+2. Make sure all of the workflows for the [most recent commit on `main`](https://github.com/Esri/calcite-design-system/commits/main) are completed.
+   1. If time is short, you can cancel the `Build` workflow, which releases `next` and deploys storybook. We just want to make sure it doesn't deploy the `next` version after `latest` is released. If the most recent commit is a next release (titled `chore: release next`) then you can definitely cancel the `Build` workflow since it will be intentionally cancelled by the CI anyway.
+3. Review the PR created by `release-please` (titled `chore: release main`) to make sure the changelog(s) and package versioning looks correct.
+   1. There should be a commit on the PR's branch named `docs: remove prerelease changelog entries` that occurred **after** the most recent commit on `main`.
+4. Add the `skip visual snapshots` label. <!-- TODO: automate this in the release-please config -->
+5. Make sure the rest of the PR checks are passing.
+6. Approve and install the PR once all checks are passing. You will need to use Admin privilege to override the 6 approval rule [added above](#prevent-merging-pull-requests).
+7. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
+8. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
 
-1. Be a member of the [@esri](https://www.npmjs.com/org/esri) organization on npm.
-2. Be a member of the admin team for [Calcite Components](https://github.com/Esri/calcite-components).
-3. Make sure you have a remote named `origin` pointing to [Esri/calcite-components](https://github.com/Esri/calcite-components).
-4. Added your [GitHub PAT to a local enivorment variable](#first-time-setup). Alternatively, you can skip adding an access token and manually release to GitHub following steps 7-9 below.
-5. Run `npm run release:prepare`. This script will:
+   - You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
+     ```sh
+     npm view @esri/calcite-components version
+     ```
 
-   - Create a build
-   - Run all the tests
-   - Update the package version
-   - Create a changelog entry for the current release
-   - Create a commit and tag it - ⚠️ **Note** if you need to make changes after this step, make sure to amend the commit (`git commit --amend`) and recreate the tag (`git tag --force <version>`)
-
-6. Run `npm run release:publish`. This script will:
-
-   - Push the release tag to the repo
-   - Publish to NPM
-   - Publish to GitHub (including source and package)
-
-   You can verify the npm version with `npm view @esri/calcite-components version`. If it's on the current release - that's it if everything goes well.
-
-   Make sure to change the required approvals back to 1 and let the team know via Teams. There are a couple extra steps if you didn't set up a PAT as [described above](#first-time-setup):
-
-7. The last part of the publish script will fail with an auth error. Go to the GitHub website and create a new release using the new tag. Make the release name the same as the tag. Copy and paste the changelog for the release into the notes.
-
-8. Download the binaries from npm, (change it to the correct version):
-
-   - <https://registry.npmjs.org/@esri/calcite-components/-/calcite-components-1.0.9.tgz>
-
-9. Attach the binaries to the GitHub release and press "Publish release".
-
-### Output targets, JSAPI CDN, and Developer documentation
-
-See this [internal doc](https://github.com/ArcGIS/calcite-components-output-targets/wiki/Releasing) to release the output targets, deploy to the CDN, and bump the calcite versions in the [Developer documentation](https://developers.arcgis.com/calcite-design-system/).
+9. Reach out to Ben for investigation if something went wrong (this is unlikely now that everything is automated)
+10. Change the `main` branch's required approvals back to 1 and save the changes (see the [Prevent merging PRs](#prevent-merging-pull-requests) section)
+11. Let the team know via Teams merging is now unblocked in the initial `Core - Releases` message from earlier.
 
 ### Bumping the examples
 
@@ -74,25 +47,53 @@ A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/maste
 
 ## next releases
 
-`next` releases are useful for testing incoming changes between releases. They are deployed by the CI and happen if changes between releases have 'deployable' commits. A deployable commit is:
+`next` releases are useful for testing incoming changes between releases. They are [released by the CI](/Monorepo.md#ci-for-next-releases) after 'deployable' commits are installed to `main`. A deployable commit is:
 
 1. a commit of type `feat` or `fix`
-2. a commit type that introduces a breaking change
+2. a commit that introduces a breaking change
 
-In order to enable next releases, the `NEXT_RELEASE_ENABLED` GitHub Action secret needs to be `true`. This variable enables the [`deploy` action](https://github.com/Esri/calcite-components/blob/master/.github/workflows/deploy-next.yml) to run after each successful build. When enabled, each deploy phase will run [a script](https://github.com/Esri/calcite-components/blob/master/support/deployNextFromCI.ts) that runs to determine whether there are deployable commits after the last release. If this is the case, a `calcite-components` production build will be created, tagged and committed then pushed to the repository and then deployed to NPM.
+If you need to disable `next` releases, you can do so by setting the `NEXT_RELEASE_ENABLED` GitHub Secret to anything but `true`. If you need to manually release `next`, you can run the following commands from the monorepo's root directory:
 
-## Release patches and regressions
+```sh
+# make sure you don't have any unsaved work
+git checkout main
+npm run clean
+npm install
+npm test
+npm run version:next
+# verify the changelog and package versions look correct
+npm run publish:next
+npm run util:push-tags
+```
 
-The following are best practices for limiting regressions and releasing patches when necessary.
+**IMPORTANT:** If you need to change anything after running `version:next` (e.g., a changelog entry), make sure to amend the previous commit and recreate all of the tags using the new SHA (or `HEAD`) before continuing. For example:
+
+```sh
+# manual changelog entry updates were required after versioning...
+git add packages/*/CHANGELOG.md
+git commit amend --no-edit
+git tag -d "@esri/calcite-components@1.2.3"
+git tag -d "@esri/calcite-components-react@1.2.3"
+git tag -a "@esri/calcite-components@1.2.3" -m "@esri/calcite-components@1.2.3" HEAD
+git tag -a "@esri/calcite-components-react@1.2.3" -m "@esri/calcite-components-react@1.2.3" HEAD
+# now you can publish and push tags
+```
+
+## Maintenance releases for regressions and low risk PRs
+
+The following are best practices for limiting regressions and releasing maintenance patches when necessary.
 
 ### Prior to release
 
-- When installing big items, author(s) should post in the internal channel (Core - Releases 🔒) and public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) to keep an eye out for issues related to the changes. This should happen after the item's PR is merged and `next` is deployed so users can start testing early.
+- When installing big items, author(s) should:
+  - Let either Kitty, Brittney, and/or Franco know of the proposed changes in advance so they can keep [key stakeholders](https://confluencewikidev.esri.com/display/Calcite/Calcite+Stakeholders) in the loop of the changes.
+  - Post in the internal channel (Core - Releases 🔒) and public channel ([Announcements and Releases](https://teams.microsoft.com/l/channel/19%3aa47484dba35c4e4e859b0857f4d103db%40thread.skype/Announcements%2520and%2520Releases?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) to keep an eye out for issues related to the changes. This should happen after the item's PR is merged and `next` is deployed so users can start testing early.
 
-### Patching
+### Scheduling
 
-- The soonest a patch can occur after a release is one week. This is to allow enough time for users to find any other regressions so that we don't need to release multiple patches.
-- Once we decide a patch is needed, notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about the known issues and plans for an incoming patch.
+- The soonest a maintenance release can occur after a release should be coordinated with Kitty, Brittney, and Franco. A timeline and coordination helps to ensure stability, while also allowing enough time for users to find any other regressions so that we don't need to release multiple maintenance releases.
+- Once we decide a maintenance release is needed, notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about the known issues and plans for an incoming maintenance release.
 - Inform the team in the internal release channel to hold off on risky installs, revert any that landed, and to (re)install after the patch.
+  - After a maintenance release we should hold off on risky installs 24 hours to ensure stability if another maintenance release is necessary.
 - Check-in daily with the team in the internal release channel about known issues, reported regressions, and fix statuses.
-- Remind the team two days before and the day of the scheduled patch to make sure everything is included.
+- Remind the team two days before and the day of the scheduled maintenance release to make sure everything is included.
