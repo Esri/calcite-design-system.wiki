@@ -1,0 +1,24 @@
+[note]
+
+# Language used when writing notes.
+# This is used to generate slugs or with date formats.
+language = "en"
+
+# The default title used for new note, if no `--title` flag is provided.
+default-title = "Untitled"
+
+# Template used to generate a note's filename, without extension.
+filename = "{{slug title}}"
+
+# The file extension used for the notes.
+extension = "md"
+
+# Path globs ignored while indexing existing notes.
+ignore = [".archive/", ".foam", ".git/", ".obsidian/", ".vscode", "_layouts/"]
+
+[format.markdown]
+link-format = "wiki"
+hashtags = false
+colon-tags = false
+multiword-tags = false
+

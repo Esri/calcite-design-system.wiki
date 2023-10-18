@@ -33,6 +33,7 @@ The `latest` release process is mostly automated, but a few manual steps are req
 8. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
 
    - You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
+
      ```sh
      npm view @esri/calcite-components version
      ```
@@ -47,7 +48,7 @@ A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/maste
 
 ## next releases
 
-`next` releases are useful for testing incoming changes between releases. They are [released by the CI](/Monorepo.md#ci-for-next-releases) after 'deployable' commits are installed to `main`. A deployable commit is:
+`next` releases are useful for testing incoming changes between releases. They are [[Monorepo#CI for next releases|released by the CI]] after 'deployable' commits are installed to `main`. A deployable commit is:
 
 1. a commit of type `feat` or `fix`
 2. a commit that introduces a breaking change

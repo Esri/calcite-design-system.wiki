@@ -1,4 +1,7 @@
-# Monorepo
+---
+title: Monorepo
+tags: [ci, tooling]
+---
 
 Calcite development occurs in a monorepo to simplify the continuous integration and issue management workflows. Calcite uses [`turbo`](https://turbo.build/repo) to manage packages, [`lerna` for versioning and `next` releases](https://lerna.js.org/docs/features/version-and-publish), and [`release-please`](https://github.com/googleapis/release-please) for `latest` releases.
 
@@ -166,4 +169,4 @@ A `remove-next-changelog-entries.yml` GitHub Action runs the `removeNextChangelo
 
 ### Steps to release
 
-For the most part the releases are automated in the CI (see the sections above). However, there are a few manual steps, which are described in the [releasing documentation](/Releasing.md).
+For the most part the releases are automated in the CI (see the sections above). However, there are a few manual steps, which are described in the [[Releasing|releasing documentation]].
