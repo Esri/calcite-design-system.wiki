@@ -5,7 +5,7 @@ tags: [ci, tooling]
 
 Calcite development occurs in a monorepo to simplify the continuous integration and issue management workflows. Calcite uses [`turbo`](https://turbo.build/repo) to manage packages, [`lerna` for versioning and `next` releases](https://lerna.js.org/docs/features/version-and-publish), and [`release-please`](https://github.com/googleapis/release-please) for `latest` releases.
 
-### NPM scripts
+## NPM scripts
 
 The monorepo uses [NPM workspaces](https://docs.npmjs.com/cli/v8/using-npm/workspaces?v=true). You can run NPM scripts for specific packages from anywhere in the repo using the `--workspace` flag. Workspace names are specified in the "name" field in `package.json`. For example, to watch Calcite Component tests from the repo's root directory, run:
 
@@ -140,7 +140,7 @@ Lerna generates a changelog section for each `next` version. Before `latest` rel
 To update a changelog entry, you must:
 
 1. Edit the entry in the `CHANGELOG.md` file and create a PR
-2. If the entry was in a `next` version section, edit the `release-please` PR following their [documented steps](https://github.com/googleapis/release-please#how-can-i-fix-release-notes)
+2. If the entry was in a `next` version section, edit the merged PR's body following the [steps documented by `release-please`](https://github.com/googleapis/release-please#how-can-i-fix-release-notes)
 
 ### CI
 
@@ -165,8 +165,8 @@ A `deploy-latest.yml` GitHub Action runs `release-please`, which creates the rel
 
 After installing the PR, the Action creates [git tags](#git-tags) and [GitHub releases](#github-releases) for each bumped package, and then deploys to NPM.
 
-A `remove-next-changelog-entries.yml` GitHub Action runs the `removeNextChangelogEntries.ts` script every time `release-please` pushes changes to its branch. This ensures all `next` changelog sections created by Lerna are removed before a dev installs the PR.
+A `remove-prerelease-changelog-entries.yml` GitHub Action runs the `removePrereleaseChangelogEntries.ts` script every time `release-please` pushes changes to its branch. This ensures all `next`, `hotfix`, and `rc` changelog sections created by Lerna are removed before a dev installs the PR.
 
 ### Steps to release
 
-For the most part the releases are automated in the CI (see the sections above). However, there are a few manual steps, which are described in the [[Releasing|releasing documentation]].
+For the most part the releases are automated in the CI (see the sections above). However, there are a few manual steps, which are described in the [releasing documentation](/Releasing.md).
