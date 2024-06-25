@@ -1,31 +1,40 @@
+# General Resources
+
 This is a list of conceptual resources that may be helpful in the development of Calcite Components. Please feel free to add to this list!
 
 ## General
+
 - https://javascript.info/
 - https://www.30secondsofcode.org/
 - https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Concepts
 
 ## Web Components
+
 - https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements
 - https://javascript.info/web-components
 
 ## Events
+
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop
 - https://javascript.info/events
 - https://pm.dartus.fr/blog/a-complete-guide-on-shadow-dom-and-event-propagation/
 
 ## Forms
+
 - https://javascript.info/forms-controls
 
 ## A11y
+
 - https://developer.mozilla.org/en-US/docs/Web/Accessibility
 
 ## Styling
+
 - https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Positioning/Understanding_z_index/The_stacking_context
 
 ## GitHub Repos
 
 ### JS Concepts
+
 - https://github.com/getify/You-Dont-Know-JS
 - https://github.com/denysdovhan/wtfjs
 - https://github.com/leonardomso/33-js-concepts
@@ -42,8 +51,8 @@ This is a list of conceptual resources that may be helpful in the development of
 - https://github.com/raganwald/javascript-allonge
 - https://github.com/thedaviddias/Front-End-Checklist
 
-
 ### General CS
+
 - https://github.com/sindresorhus/awesome
 - https://github.com/LeCoupa/awesome-cheatsheets
 - https://github.com/impressivewebs/frontend-feeds

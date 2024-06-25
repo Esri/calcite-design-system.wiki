@@ -2,9 +2,5 @@
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
   "language": "en",
   "version": "0.2",
-  "words": [
-    "Esri",
-    "ArcGIS",
-    "githubusercontent"
-  ]
+  "words": ["Esri", "ArcGIS", "githubusercontent"]
 }

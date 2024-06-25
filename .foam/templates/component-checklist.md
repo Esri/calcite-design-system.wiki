@@ -3,6 +3,7 @@ foam_template:
   name: Component Checklist
   description: Create a new note containing a checklist of all Calcite Components
 ---
+
 # ${FOAM_TITLE}
 
 ${1:}

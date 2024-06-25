@@ -13,4 +13,3 @@
 | Shift + Arrows   | expand/close dialog divider                                                |
 | Shift + F10      | open a context menu (pop-up menu)                                          |
 | Alt + Down arrow | opens a combo box                                                          |
-

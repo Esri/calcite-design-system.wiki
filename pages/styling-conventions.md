@@ -1,4 +1,8 @@
-# Styling
+---
+tags: [conventions]
+---
+
+# Styling Conventions
 
 Be sure to set `shadow: true` in Stencil's `@Component` options to make sure styles are encapsulated in our Calcite design system. This helps keep our components consistent across applications.
 

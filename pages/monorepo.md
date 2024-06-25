@@ -1,7 +1,8 @@
 ---
-title: Monorepo
 tags: [ci, tooling]
 ---
+
+# Monorepo
 
 Calcite development occurs in a monorepo to simplify the continuous integration and issue management workflows. Calcite uses [`turbo`](https://turbo.build/repo) to manage packages, [`lerna` for versioning and `next` releases](https://lerna.js.org/docs/features/version-and-publish), and [`release-please`](https://github.com/googleapis/release-please) for `latest` releases.
 

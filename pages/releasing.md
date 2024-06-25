@@ -1,7 +1,8 @@
 ---
-title: Releasing
 tags: [ci, tooling]
 ---
+
+# Releasing
 
 To release, you must have Admin privilege for the [Calcite Design System](https://github.com/Esri/calcite-design-system) repository.
 

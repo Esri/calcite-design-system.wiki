@@ -1,7 +1,8 @@
 ---
-title: Accessibility Design Conventions
 tags: [design, a11y, conventions]
 ---
+
+# Accessibility Design Conventions
 
 <details>
     <summary>Table of Contents</summary>

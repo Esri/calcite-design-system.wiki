@@ -1,4 +1,8 @@
-# Component Guidelines
+---
+tags: [conventions]
+---
+
+# Coding Conventions
 
 This is a living document defining our best practices and reasoning for authoring Calcite Components.
 
@@ -332,7 +336,9 @@ if (Build.isBrowser) {
 Checking if the necessary APIs are present is also acceptable:
 
 ```ts
-const elements = this.el.shadowRoot ? this.el.shadowRoot.querySelector("slot").assignedElements() : [];
+const elements = this.el.shadowRoot
+  ? this.el.shadowRoot.querySelector("slot").assignedElements()
+  : [];
 ```
 
 To ensure that all components are compatible for prerendering a prerender build is done as part of `npm test`.
@@ -373,7 +379,11 @@ The [`globalAttributes`](https://github.com/Esri/calcite-design-system/blob/main
 1. Import the interface and watch/unwatch methods
 
    ```js
-   import { GlobalAttrComponent, watchGlobalAttributes, unwatchGlobalAttributes } from "../../utils/globalAttributes";
+   import {
+     GlobalAttrComponent,
+     watchGlobalAttributes,
+     unwatchGlobalAttributes,
+   } from "../../utils/globalAttributes";
    ```
 
 2. Implement the interface
@@ -403,7 +413,8 @@ The [`globalAttributes`](https://github.com/Esri/calcite-design-system/blob/main
 5. Use the state to access `lang` (or another global attribute that may be allowed in the future).
 
    ```js
-   const lang = this.globalAttributes["lang"] || document.documentElement.lang || "en";
+   const lang =
+     this.globalAttributes["lang"] || document.documentElement.lang || "en";
    ```
 
 ### BigDecimal
@@ -426,7 +437,10 @@ For such cases, the following pattern will enable developers to create custom ch
 ###### `parent/interfaces.d.ts`
 
 ```ts
-type ChildComponentLike = Pick<Components.CalciteChild, "required" | "props" | "from" | "parent">;
+type ChildComponentLike = Pick<
+  Components.CalciteChild,
+  "required" | "props" | "from" | "parent"
+>;
 type ChildComponentLikeElement = ChilcComponentLike & HTMLElement;
 ```
 

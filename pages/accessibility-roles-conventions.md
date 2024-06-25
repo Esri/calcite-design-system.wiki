@@ -1,4 +1,8 @@
-# Roles
+---
+tags: [a11y, conventions]
+---
+
+# Accessibility Roles Conventions
 
 <details>
     <summary>Table of Contents</summary>
@@ -308,7 +312,11 @@ Learn more about the menu role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#menu
   <ul role="menu">
     Create
     <li><a role="menuitemradio" class="dropdown-item">Event</a></li>
-    <li><a role="menuitemradio" class="dropdown-item" aria-checked="true">Survey</a></li>
+    <li>
+      <a role="menuitemradio" class="dropdown-item" aria-checked="true"
+        >Survey</a
+      >
+    </li>
     <li><a role="menuitemradio" class="dropdown-item">Poll</a></li>
   </ul>
   <ul class="dropdown-separator" role="separator"></ul>
@@ -415,7 +423,9 @@ Learn more about the radiogroup role on [W3C](https://www.w3.org/TR/wai-aria-1.1
 
 ```html
 <!-- Radiogroup role example -->
-<span id="segmented-control-label">What is the study of physical features on Earth?</span>
+<span id="segmented-control-label"
+  >What is the study of physical features on Earth?</span
+>
 <ul
   id="segmented-control"
   class="radiogroup"
@@ -482,14 +492,41 @@ Learn more about the tablist role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#t
 <!-- Tablist role example -->
 <!-- tablist > tab roles -->
 <ul role="tablist">
-  <li role="tab" aria-selected="false" aria-setsize="3" aria-posinset="2" tabindex="0">Maps</li>
-  <li class="active" role="tab" aria-selected="true" aria-setsize="3" aria-posinset="1" tabindex="0">Layers</li>
-  <li role="tab" aria-selected="false" aria-setsize="3" aria-posinset="3" tabindex="0">Data</li>
+  <li
+    role="tab"
+    aria-selected="false"
+    aria-setsize="3"
+    aria-posinset="2"
+    tabindex="0"
+  >
+    Maps
+  </li>
+  <li
+    class="active"
+    role="tab"
+    aria-selected="true"
+    aria-setsize="3"
+    aria-posinset="1"
+    tabindex="0"
+  >
+    Layers
+  </li>
+  <li
+    role="tab"
+    aria-selected="false"
+    aria-setsize="3"
+    aria-posinset="3"
+    tabindex="0"
+  >
+    Data
+  </li>
 </ul>
 <!-- Tabpanel roles -->
 <div class="panels">
   <article role="tabpanel" aria-hidden="true">..Maps panel content..</article>
-  <article class="active-panel" role="tabpanel" aria-hidden="false">..Layers panel content..</article>
+  <article class="active-panel" role="tabpanel" aria-hidden="false">
+    ..Layers panel content..
+  </article>
   <article role="tabpanel" aria-hidden="true">..Data panel content..</article>
 </div>
 ```
@@ -642,23 +679,53 @@ Learn more about the treegrid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#
     </tr>
   </thead>
   <tbody>
-    <tr role="row" aria-level="1" aria-posinset="1" aria-setsize="1" aria-expanded="true">
+    <tr
+      role="row"
+      aria-level="1"
+      aria-posinset="1"
+      aria-setsize="1"
+      aria-expanded="true"
+    >
       <td role="gridcell">All Projects</td>
       <td role="gridcell">360</td>
     </tr>
-    <tr role="row" aria-level="2" aria-posinset="1" aria-setsize="3" aria-expanded="false">
+    <tr
+      role="row"
+      aria-level="2"
+      aria-posinset="1"
+      aria-setsize="3"
+      aria-expanded="false"
+    >
       <td role="gridcell">Year 2010</td>
       <td role="gridcell">56</td>
     </tr>
-    <tr role="row" aria-level="2" aria-posinset="1" aria-setsize="3" aria-expanded="true">
+    <tr
+      role="row"
+      aria-level="2"
+      aria-posinset="1"
+      aria-setsize="3"
+      aria-expanded="true"
+    >
       <td role="gridcell">Year 2011</td>
       <td role="gridcell">188</td>
     </tr>
-    <tr role="row" aria-level="3" aria-posinset="1" aria-setsize="3" aria-expanded="false">
+    <tr
+      role="row"
+      aria-level="3"
+      aria-posinset="1"
+      aria-setsize="3"
+      aria-expanded="false"
+    >
       <td role="gridcell">Q1</td>
       <td role="gridcell">30</td>
     </tr>
-    <tr role="row" aria-level="3" aria-posinset="1" aria-setsize="3" aria-expanded="true">
+    <tr
+      role="row"
+      aria-level="3"
+      aria-posinset="1"
+      aria-setsize="3"
+      aria-expanded="true"
+    >
       <td role="gridcell">Q2</td>
       <td role="gridcell">95</td>
     </tr>
@@ -666,7 +733,13 @@ Learn more about the treegrid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#
       <td role="gridcell">Website Re-brand</td>
       <td role="gridcell">95</td>
     </tr>
-    <tr role="row" aria-level="3" aria-posinset="1" aria-setsize="3" aria-expanded="false">
+    <tr
+      role="row"
+      aria-level="3"
+      aria-posinset="1"
+      aria-setsize="3"
+      aria-expanded="false"
+    >
       <td role="gridcell">Q3</td>
       <td role="gridcell">42</td>
     </tr>

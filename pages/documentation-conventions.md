@@ -1,4 +1,8 @@
-# Documentation
+---
+tags: [conventions]
+---
+
+# Documentation Conventions
 
 ## Stencil API reference
 
@@ -54,10 +58,15 @@ export default {
   ...storyFilters(),
 };
 
-export const simple = (): string => html`<my-component demo-prop="${boolean("demo-prop", true)}"></my-component>`;
+export const simple = (): string =>
+  html`<my-component demo-prop="${boolean("demo-prop", true)}"></my-component>`;
 
 export const darkModeRTL_TestOnly = (): string =>
-  html`<my-component demo-prop dir="rtl" class="calcite-mode-dark"></my-component>`;
+  html`<my-component
+    demo-prop
+    dir="rtl"
+    class="calcite-mode-dark"
+  ></my-component>`;
 
 darkModeRTL_TestOnly.parameters = { modes: modesDarkDefault };
 ```

@@ -1,4 +1,8 @@
-# Tests
+---
+tags: [conventions]
+---
+
+# Testing Conventions
 
 Components should have an automated test for any incoming features or bug fixes. Make sure all tests pass as PRs will not be allowed to merge if there is a single test failure.
 
@@ -29,7 +33,8 @@ There are helpers and utilities to make testing common workflows easier. [`commo
 ```js
 import { accessible } from "../../tests/commonTests";
 
-it("is accessible", async () => accessible(`<calcite-example>${content}</calcite-example>`));
+it("is accessible", async () =>
+  accessible(`<calcite-example>${content}</calcite-example>`));
 ```
 
 Here is an example of the helper test usage in [`accordion.e2e.ts`](https://github.com/Esri/calcite-design-system/blob/35f5aaf165b54d3f139e1ff2978a7c0246a0bf69/src/components/accordion/accordion.e2e.ts#L16).

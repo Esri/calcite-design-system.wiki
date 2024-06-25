@@ -3,9 +3,9 @@
   "editor.lineHeight": 24,
   "[markdown]": {
     "editor.quickSuggestions": {
-        "comments": "on",
-        "strings": "on",
-        "other": "on"
+      "comments": "on",
+      "strings": "on",
+      "other": "on"
     }
   },
   "files.defaultLanguage": "markdown",
@@ -16,7 +16,7 @@
     "**/node_modules": true
   },
   "foam.edit.linkReferenceDefinitions": "off",
-  "foam.orphans.exclude":["archive/**", ".foam/**", "assets/**"],
+  "foam.orphans.exclude": ["archive/**", ".foam/**", "assets/**"],
   "markdown.preview.breaks": true,
   "markdownlint.focusMode": 2
 }

@@ -1,18 +1,19 @@
 ---
-title: Accessibility Developer Conventions
 tags: [a11y, conventions]
 ---
+
+# Accessibility Developer Conventions
 
 <details>
     <summary>Table of Contents</summary>
 
-  - [1. Shadow DOM](#1-shadow-dom)
-  - [2. Tests](#2-tests)
-    - [Adding a test](#adding-a-test)
-      - [Failed test example](#failed-test-example)
-    - [How to test](#how-to-test)
-  - [3. Storybook](#3-storybook)
-    - [Adding a new story](#adding-a-new-story)
+- [1. Shadow DOM](#1-shadow-dom)
+- [2. Tests](#2-tests)
+  - [Adding a test](#adding-a-test)
+    - [Failed test example](#failed-test-example)
+  - [How to test](#how-to-test)
+- [3. Storybook](#3-storybook)
+  - [Adding a new story](#adding-a-new-story)
 
 </details>
 
@@ -164,11 +165,14 @@ To add a story, use the `<component>.stories.ts` file. For example:
 
 ```ts
 // Accessible example
-export const accessibleExample = (): string => html`<button>Accessible button</button>`;
+export const accessibleExample = (): string =>
+  html`<button>Accessible button</button>`;
 
 // Inaccessible example due to contrast issues
 export const inaccessibleExample = (): string => html`
-  <button style="background-color:red;color:darkred">Inaccessible button</button>
+  <button style="background-color:red;color:darkred">
+    Inaccessible button
+  </button>
 `;
 ```
 
