@@ -1,3 +1,1 @@
 # Calcite Internal Documentation
-
-@astump
