@@ -11,6 +11,8 @@ Developers are encouraged to make any required changes to the current version an
 
 Todo Tasks: 
 - [ ] Responsive layout.
+- [ ] Active day in non current month & year should not be similar to current day. Refer to the third point here https://github.com/Esri/calcite-design-system/pull/8402#issuecomment-2206975323 
+
 
 _Will itemize and add all the pending tasks once I receive feedback from design & Code._
 
