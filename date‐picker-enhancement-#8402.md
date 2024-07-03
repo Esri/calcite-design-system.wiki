@@ -24,9 +24,9 @@ _Will itemize and add all the pending tasks once I receive feedback from design 
 > _Note:_ If creating multiple branches specific to each task out of anveshmekala/3455-add-month-and-year-picker to tackle individual items helps, devs are encouraged to use that approach to install one PR at a time into the base anveshmekala/3455-add-month-and-year-picker branch.   
 
 #### Resources:  
-code, component architecture related queries please reach out to Franco 
-design and UX related questions please reach out to Skye 
-accessibility related questions please reach out to Kitty.   
+* code, component architecture related queries please reach out to Franco.
+* design and UX related questions please reach out to Skye.
+* accessibility related questions please reach out to Kitty.   
 
 ----------------------------------------------------------------------------------------------------------------------------------------------
 
