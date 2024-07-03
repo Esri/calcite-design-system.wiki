@@ -1,7 +1,7 @@
 ### Date-picker Enhancement  
 * Issue: https://github.com/Esri/calcite-design-system/issues/3455 (_Though issue mentions about month-picker and year picker, PR 8402 focuses on date-picker experience only_) 
 * PR https://github.com/Esri/calcite-design-system/pull/8402 
-* Figma : https://www.figma.com/design/eP9IJjZV95HVKRCbNmW6eX/Input-Date-Picker-Redesign-[3455]?node-id=898-42232&t=Mw0IfMsfO5ejjwqD-0  
+* Figma : [Spec](https://www.figma.com/design/eP9IJjZV95HVKRCbNmW6eX/Input-Date-Picker-Redesign-[3455]?node-id=898-42232&t=Mw0IfMsfO5ejjwqD-0 ) 
 
 **I will be out on vacation starting July-05 and this notes will help navigate & contribute to the date-picker enhancement PR. **
 
