@@ -1,0 +1,78 @@
+# Calcite Tokens
+
+## Testing
+
+### E2E
+
+Automated testing of component tokens may be done via the themed helper in commonTests.
+
+```ts
+desribe("theme", () => {
+    themed(`calcite-button`, {
+        "--calcite-button-background-color": {
+            shadowSelector: `.${CSS.button}`,
+            targetProp: "backgroundColor",
+        },
+        "--calcite-button-border-color": {
+            shadowSelector: `.${CSS.button}`,
+            targetProp: "borderColor",
+        }});
+});
+```
+
+The themed helper accepts an object of tokens to test with the token name as the `key` and accepts an object or array of objects as a value with the following properties...
+
+```ts
+/**
+ * The selector of the target element. When not provided, the component tag is used.
+ */
+selector?: string;
+
+/**
+ * This selector will be used to find the target element within the shadow DOM of the component.
+ */
+shadowSelector?: string;
+
+/**
+ * The CSSStyleDeclaration property to assert on.
+ */
+targetProp: CSSProp | MappedCalciteCSSCustomProp;
+
+/**
+ * The state to apply to the target element. 
+ */
+state?: State | RequireExactlyOne<Record<State, ContextSelectByAttr>, "focus" | "hover" | "press">;
+```
+
+### Demo pages
+
+Manual testing of component tokens should still be conducted when potential breaking changes are introduced.
+
+1. open the component's html demo page.
+1. add a new "theme-ing" section if one doesn't already exist.
+1. add a `<demo-theme>` component around the component(s) to test.
+1. add all relevant component tokens to the `tokens` prop in a list. This will automatically generate some token values based on the name.
+1. or add a `style` prop to either `demo-theme` or a specific component with the variable you want to test and a value.
+
+#### Example - set tokens with demo-theme    
+```html
+<demo-theme tokens="
+    --calcite-button-background-color, 
+    --calcite-button-border-color, 
+    --calcite-button-corner-radius, 
+    --calcite-button-corner-radius-start-start, 
+    --calcite-button-corner-radius-start-end, 
+    --calcite-button-corner-radius-end-start, 
+    --calcite-button-corner-radius-end-end, 
+    --calcite-button-loader-color, 
+    --calcite-button-shadow, 
+    --calcite-button-text-color, 
+    --calcite-button-icon-color"
+><calcite-button kind="inverse" scale="l"> Button </calcite-button></demo-theme>
+```
+
+#### Example - set tokens with style
+
+```html
+<calcite-button kind="inverse" scale="l" style="--calcite-button-background-color: var(--calcite-color-info); --calcite-button-border-color: green; "> Button </calcite-button>
+```
