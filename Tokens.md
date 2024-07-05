@@ -52,9 +52,16 @@ Manual testing of component tokens should still be conducted when potential brea
 1. add a new "theme-ing" section if one doesn't already exist.
 1. add a `<demo-theme>` component around the component(s) to test.
 1. add all relevant component tokens to the `tokens` prop in a list. This will automatically generate some token values based on the name.
-1. or add a `style` prop to either `demo-theme` or a specific component with the variable you want to test and a value.
+    OR add a `style` prop to either `demo-theme` or a specific component with the variable you want to test and a value.
+1. check the component in the demo page.
+    1. Open the component in the dev-tools
+    1. Do the applied token names make sense?
+        1. Do the names give customers a good representation of how they can update the component?
+        1. Are names consistent with the Calcite Tokens naming schema?
+    1. Do applied tokens make the expected changes? *Example:* Does `-background-color` change the background color of the component? Does `-indicator` change the color of selection indicator visual elements in the component?
 
-#### Example - set tokens with demo-theme    
+#### Example - set tokens with demo-theme
+
 ```html
 <demo-theme tokens="
     --calcite-button-background-color, 
