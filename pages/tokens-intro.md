@@ -4,7 +4,7 @@ tags: [tokens]
 
 # Calcite Design Tokens
 
-Why are you reading this introduction? You're likely on this page because you are trying to solve an immediate problem. You need to [use](/tokens-getting-started), [update](/tokens-contributing#update-tokens), or [add](/tokens-contributing#add-tokens) Calcite tokens or need to understand how to [use tokens within your project](/tokens-getting-started#import). It likely feels overwhelming. You want to do this one little thing with tokens and get back to building hugely impactful apps for your geo-information system. But Design Tokens are more than a variable, they are a methodology for storing and sharing distinct design decisions in an enterprise design system.
+Why are you reading this introduction? You're likely on this page because you are trying to solve an immediate problem. You need to [use](tokens-getting-started), [update](tokens-contributing#update-tokens), or [add](tokens-contributing#add-tokens) Calcite tokens or need to understand how to [use tokens within your project](tokens-getting-started#import). It likely feels overwhelming. You want to do this one little thing with tokens and get back to building hugely impactful apps for your geo-information system. But Design Tokens are more than a variable, they are a methodology for storing and sharing distinct design decisions in an enterprise design system.
 
 ## What are Design Tokens?
 
@@ -26,9 +26,9 @@ In the ever-expanding global digital ecosystem, designing and maintaining user i
 
 ## Naming tokens
 
-In Calcite’s Design Token names must be unique, meaningful, easy-to understand, modular, and consistent. We have simple rules that allows the team to keep creating design tokens consistently and we provide template token sets to move work forward ensuring consistency and scalability. [Read more about the Calcite Design Tokens naming schema.](/tokens-naming-schema).
+In Calcite’s Design Token names must be unique, meaningful, easy-to understand, modular, and consistent. We have simple rules that allows the team to keep creating design tokens consistently and we provide template token sets to move work forward ensuring consistency and scalability. [Read more about the Calcite Design Tokens naming schema.](tokens-naming-schema).
 
-When the TokenTransformer is run, each token's unique identifier in the naming schema is parsed and converted to a variable name for the appropriate platform context. [Read more about platform output](/tokens-platforms).
+When the TokenTransformer is run, each token's unique identifier in the naming schema is parsed and converted to a variable name for the appropriate platform context. [Read more about platform output](tokens-platforms).
 Component tokens currently only exist in Calcite Components because that was the domain they were built for but will be moved to the Calcite Design Tokens package in a future update.
 
 ```mermaid
@@ -96,4 +96,4 @@ A composite token is a map of string values representing a complex token like `S
 
 ## Token documentation
 
-Global and core token documentation is generated automatically via the TokenTransformer in for the [Esri Developer Docs](https://next.sites.afd.arcgis.com/calcite-design-system/foundations/tokens/reference). Component tokens documented via JSDocs in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](/tokens-documentation)
+Global and core token documentation is generated automatically via the TokenTransformer in for the [Esri Developer Docs](https://next.sites.afd.arcgis.com/calcite-design-system/foundations/tokens/reference). Component tokens documented via JSDocs in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](tokens-documentation)

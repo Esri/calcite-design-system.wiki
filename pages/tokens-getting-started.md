@@ -32,12 +32,12 @@ In the following section you will see the words `CSS variables` and `Calcite tok
 ### Best practices
 
 1. Consider the theming experience for our customers.
-    1. Follow a [CSS variable fallback pattern](/tokens-platforms#css-variable-fallback-pattern).
-    1. [Do not set the Calcite Component Token CSS variables within the web-component code](/tokens-platforms#css-variable-fallback-pattern).
+    1. Follow a [CSS variable fallback pattern](tokens-platforms#css-variable-fallback-pattern).
+    1. [Do not set the Calcite Component Token CSS variables within the web-component code](tokens-platforms#css-variable-fallback-pattern).
 1. only set CSS style properties once.
     1. use `-internal-` domain CSS variables to set CSS properties in Calcite Components that change across modifiers. This allows easier tracking of visual patterns.
 1. try to limit the creation of new tokens.
-1. [document component tokens](/tokens-documentation#component-tokens) in the relevant Calcite Component SCSS file using the JSDocs syntax under `CSS Custom Properties`.
+1. [document component tokens](tokens-documentation#component-tokens) in the relevant Calcite Component SCSS file using the JSDocs syntax under `CSS Custom Properties`.
 1. old variables should be tagged with `[Deprecated]` and the new preferred token indicated in the documentation.
 
 ### Calcite Component Token Example
@@ -144,4 +144,4 @@ If you want to use core tokens in a Calcite Component you should import them via
 :root {   --my-custom-token: $coreColorNeutralBlk000; }
 ```
 
-[Learn more about the supported platforms here.](/tokens-platforms)
+[Learn more about the supported platforms here.](tokens-platforms)
