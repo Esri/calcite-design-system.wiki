@@ -4,15 +4,15 @@ tags: [tokens]
 
 # Contributing
 
-If you've already cloned the calcite-design-system locally then you can find raw core and global tokens in `/packages/calcite-design-tokens/src`.
+If you want to create and use tokens with Calcite Components you should start in [Getting Started](tokens-getting-started#using-tokens-in-calcite-components). If you want to work on global or core tokens, clone the calcite-design-system locally and find tokens in `<calcite-design-system>/packages/calcite-design-tokens/src`.
 
-Questions to ask when considering contributions to Calcite Design Tokens
+General questions to ask when considering contributions to Calcite Design Tokens
 
-1. Asses the context
-1. Ask What visual pattern are you trying to describe?
-1. Are there existing tokens that meet the use-case?
+1. Has the context been reviewed by design?
 1. Are there similar existing visual patterns?
-1. What tier should the token be applied to?
+1. What visual pattern are you trying to describe?
+1. Why don't existing tokens meet the use-case?
+1. Which tier should the token be applied to?
 
 ## Changes to tokens
 

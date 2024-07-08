@@ -4,7 +4,7 @@ tags: [tokens]
 
 # Calcite Design Tokens
 
-Why are you reading this introduction? You're likely on this page because you are trying to solve an immediate problem. You need to [use](tokens-getting-started), [update](tokens-contributing#update-tokens), or [add](tokens-contributing#add-tokens) Calcite tokens or need to understand how to [use tokens within your project](tokens-getting-started#import). It likely feels overwhelming. You want to do this one little thing with tokens and get back to building hugely impactful apps for your geo-information system. But Design Tokens are more than a variable, they are a methodology for storing and sharing distinct design decisions in an enterprise design system.
+Why are you reading this introduction? You're likely on this page because you are trying to solve an immediate problem. You need to [use](tokens-getting-started), [update](tokens-contributing#update-tokens), or [add](tokens-contributing#add-tokens) Calcite tokens or need to understand how to [use tokens in your project](tokens-getting-started#import). It likely feels overwhelming. You want to do this one little thing and get back to what you were doing. However, Design Tokens are more than a variable, they are a methodology for storing and sharing distinct design decisions in an enterprise design system.
 
 ## What are Design Tokens?
 
@@ -33,27 +33,33 @@ Component tokens currently only exist in Calcite Components because that was the
 
 ```mermaid
 flowchart TD
-    note("This is a reference to a core variable")-.->token
+    coreToken-->value2
+    globalToken-->transformer
 
-    subgraph one
-        system('calcite') --> token
-        tier('global') --> token
-        type('color') --> token
-        group('foreground') --> token
-        scale('1') --> token
+    subgraph coreToken[Core]
+        value1("value: #FFFFFF")
+        system1(system: calcite)
+        tier1(tier: core)
+        type1(type: color)
+        group1(group: neutral)
+        variant1(variant: blk)
+        scale1(scale: 000)
     end
-    subgraph two
-        token["`{calcite.core.color.neutral.blk.000}`"]
+
+    subgraph globalToken[Global]
+        value2("value: {calcite.core.color.neutral.blk.000}")
+        system2(system: calcite)
+        tier2(tier: global)
+        type2(type: color)
+        group2(group: foreground)
+        scale2(scale: 1)
+    end
+
+    subgraph transformer
         tokenTransformer{{ Token Transformer }}
-        cssToken("--calcite-color-foreground-1: #ffffff;")
-        token-->tokenTransformer-- global.css -->cssToken
+        cssToken("--calcite-color-foreground-1: ffffff;")
+        tokenTransformer-- global.css -->cssToken
     end
-
-    style system fill:#beb
-    style tier fill:#bbf
-    style type fill:#bff
-    style group fill:#ccc
-    style scale fill:#000
 ```
 
 ```mermaid
@@ -66,34 +72,18 @@ flowchart LR
     componentToken --> globalToken
     globalToken --> coreToken
     coreToken --> raw
-
-    style componentToken fill:#beb
-    style globalToken fill:#bbf
-    style coreToken fill:#bff
-    style raw fill:#ccc
 ```
 
 ## Token values
 
-When the TokenTransformer is run token values are calculated based on a token's type and the platform they are being built for. All token values for the web platform are exported as a single string value.
+### Basic values
 
-```mermaid
-flowchart LR
-    id1(CALCITE COMPONENT TOKEN)-->id2(GLOBAL TOKEN)-->id3(CORE TOKEN)-->id4(RAW VALUE)
-    style id1 fill:#beb
-    style id2 fill:#bbf
-    style id3 fill:#bff
-    style id3 fill:#ccc,stroke-dasharray: 5 5
-```
-
-### String values
-
-Most tokens are strings. Core tier tokens are always strings representing a raw value and all other token tiers should be string references to higher tier tokens.
+Core tier tokens are always strings representing a raw value. All other token tiers should be string references to higher tier tokens.
 
 ### Composite values
 
-A composite token is a map of string values representing a complex token like `Shadow`.  [read more about composite tokens from the W3C Community Group](https://design-tokens.github.io/community-group/format/#composite-design-token).
+A composite token is a map of string values representing a complex token like `Shadow`.  [read more about composite tokens from the W3C Community Group](https://design-tokens.github.io/community-group/format/#composite-design-token). These are currently used by tokens in the core tier and are converted to a string by the TokenTransformer when generating CSS output. [Learn more about web-platform support](tokens-platforms).
 
 ## Token documentation
 
-Global and core token documentation is generated automatically via the TokenTransformer in for the [Esri Developer Docs](https://next.sites.afd.arcgis.com/calcite-design-system/foundations/tokens/reference). Component tokens documented via JSDocs in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](tokens-documentation)
+Global and core token documentation is generated via the TokenTransformer for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens documented via JSDocs in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](tokens-documentation)

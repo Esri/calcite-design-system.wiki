@@ -34,12 +34,6 @@ flowchart TD
         cssToken("--calcite-color-foreground-1: #ffffff;")
         token-->tokenTransformer-- global.css -->cssToken
     end
-
-    style system fill:#beb
-    style tier fill:#bbf
-    style type fill:#bff
-    style group fill:#ccc
-    style scale fill:#000
 ```
 
 ### CSS variable fallback pattern
