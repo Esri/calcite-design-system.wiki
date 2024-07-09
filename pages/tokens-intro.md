@@ -4,7 +4,7 @@ tags: [tokens]
 
 # Calcite Design Tokens
 
-Why are you reading this introduction? You're likely on this page because you are trying to solve an immediate problem. You need to [use](tokens-getting-started), [update](tokens-contributing#update-tokens), or [add](tokens-contributing#add-tokens) Calcite tokens or need to understand how to [use tokens in your project](tokens-getting-started#import). It likely feels overwhelming. You want to do this one little thing and get back to what you were doing. However, Design Tokens are more than a variable, they are a methodology for storing and sharing distinct design decisions in an enterprise design system.
+Why are you reading this introduction? You're likely on this page because you are trying to solve an immediate problem. You need to [use](tokens-getting-started), [update](tokens-contributing#update-tokens), or [add](tokens-contributing#add-tokens) Calcite tokens or need to understand how to [use tokens in your project](tokens-getting-started#importing-tokens-in-other-contexts). It likely feels overwhelming. You want to do this one little thing and get back to what you were doing. However, Design Tokens are more than a variable, they are a methodology for storing and sharing distinct design decisions in an enterprise design system.
 
 ## What are Design Tokens?
 
@@ -32,9 +32,17 @@ When the TokenTransformer is run, each token's unique identifier in the naming s
 Component tokens currently only exist in Calcite Components because that was the domain they were built for but will be moved to the Calcite Design Tokens package in a future update.
 
 ```mermaid
-flowchart TD
-    coreToken-->value2
+flowchart LR
+    value2-->coreToken
+    cssToken1-->cssToken2
     globalToken-->transformer
+
+    subgraph transformer
+        tokenTransformer{{ Token Transformer }}
+        cssToken1("--calcite-color-foreground-1: ffffff;")
+        cssToken2("--calcite-button-background-color: var(--calcite-color-foreground-1);")
+        tokenTransformer -- global.css --> cssToken1
+    end
 
     subgraph coreToken[Core]
         value1("value: #FFFFFF")
@@ -53,12 +61,6 @@ flowchart TD
         type2(type: color)
         group2(group: foreground)
         scale2(scale: 1)
-    end
-
-    subgraph transformer
-        tokenTransformer{{ Token Transformer }}
-        cssToken("--calcite-color-foreground-1: ffffff;")
-        tokenTransformer-- global.css -->cssToken
     end
 ```
 
@@ -86,4 +88,4 @@ A composite token is a map of string values representing a complex token like `S
 
 ## Token documentation
 
-Global and core token documentation is generated via the TokenTransformer for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens documented via JSDocs in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](tokens-documentation)
+Global and core token documentation is generated via the TokenTransformer for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens are documented via JSDocs style comments in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](tokens-documentation)
