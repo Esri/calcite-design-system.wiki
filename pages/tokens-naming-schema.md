@@ -149,17 +149,25 @@ A variant of tokens belonging to s specific visual group.
 
 Regarding scales, we can use numeric, ordinal (especially helpful for small scales with around five items), or customized scales according to the needs.
 
-Below are some examples:
+#### Enumerated:
 
-**Enumerated**: Use for scales with a large number of tokens. Example -0, 1, 2, 3 ... [list tokens where scale is numerical]
+Use for scales with a large number of tokens. Example -0, 1, 2, 3 ... [list tokens where scale is numerical]
 
-**Ordinal**: Used for scales of five tokens or less. Example - lg, md, sm, ... [list tokens where scale is ordinal]
+#### Ordinal
 
-**Ordered**: 50, 60, 70, 100, ... 900
+Used for scales of five tokens or less. Example - lg, md, sm, ... [list tokens where scale is ordinal]
 
-**Bounded**: level-1, level-2, level-3
+#### Ordered
 
-**Force**: thin, light, regular ... snug, tight
+50, 60, 70, 100, ... 900
+
+#### Bounded
+
+level-1, level-2, level-3
+
+#### Force
+
+thin, light, regular ... snug, tight
 
 ### State
 
