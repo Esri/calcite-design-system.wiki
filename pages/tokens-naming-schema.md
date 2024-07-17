@@ -11,6 +11,28 @@ Calcite tokens extend the <a href="https://design-tokens.github.io/community-gro
 [tier](#tier)
 [type](#type)
 
+```mermaid
+timeline
+    title Naming Shcmea
+    section Namespace
+        System : calcite
+        Tier : core : global : web-platform
+        Domain : internal
+    section Object
+        Component : button : action : dropdown
+        Element : heading : description : content
+        Type : color : corner-radius : space : size
+    section Base
+        Group : brand : status
+        Kind : info : success : danger
+        Appearance : transparent : outline : round
+    section Modifier
+        Scale : lg : md : sm : 1 : 2 : 3
+        State : hover : focus : active : selected
+        Context : color
+        Mode : light : dark
+```
+
 ## Namespace
 
 ### System
