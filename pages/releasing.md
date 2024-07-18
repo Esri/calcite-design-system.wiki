@@ -25,14 +25,14 @@ When releasing during normal work hours, you should block people from merging PR
 
 The `latest` release process is mostly automated, but a few manual steps are required:
 
-1. Follow the steps above to [prevent merging pull requests](#prevent-merging-pull-requests).
+1. Follow the steps above to [[#prevent-merging-pull-requests|prevent merging pull requests]].
 2. Make sure all of the workflows for the [most recent commit on `main`](https://github.com/Esri/calcite-design-system/commits/main) are completed.
    1. If time is short, you can cancel the `Build` workflow, which releases `next` and deploys storybook. We just want to make sure it doesn't deploy the `next` version after `latest` is released. If the most recent commit is a next release (titled `chore: release next`) then you can definitely cancel the `Build` workflow since it will be intentionally cancelled by the CI anyway.
 3. Review the PR created by `release-please` (titled `chore: release main`) to make sure the changelog(s) and package versioning looks correct.
    1. There should be a commit on the PR's branch named `docs: remove prerelease changelog entries` that occurred **after** the most recent commit on `main`.
 4. Add the `skip visual snapshots` label. <!-- TODO: automate this in the release-please config -->
 5. Make sure the rest of the PR checks are passing.
-6. Approve and install the PR once all checks are passing. You will need to use Admin privilege to override the 6 approval rule [added above](#prevent-merging-pull-requests).
+6. Approve and install the PR once all checks are passing. You will need to use Admin privilege to override the 6 approval rule [[#prevent-merging-pull-requests|added above]].
 7. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
 8. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
 
@@ -42,8 +42,8 @@ The `latest` release process is mostly automated, but a few manual steps are req
      npm view @esri/calcite-components version
      ```
 
-9. See the [troubleshooting](#troubleshooting) section if something went wrong, or reach out to Ben or Franco for help.
-10. Change the `main` branch's required approvals back to 1 and save the changes (see the [Prevent merging PRs](#prevent-merging-pull-requests) section)
+9. See the [[#troubleshooting|troubleshooting]] section if something went wrong, or reach out to Ben or Franco for help.
+10. Change the `main` branch's required approvals back to 1 and save the changes (see the [[#prevent-merging-pull-requests|Prevent merging PRs]] section)
 11. Let the team know via Teams merging is now unblocked in the initial `Core - Releases` message from earlier.
 
 ### Troubleshooting

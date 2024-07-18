@@ -3,11 +3,9 @@
   "first-line-heading": false,
   "no-inline-html": false,
   "line-length": false,
-  "code-block-style": { "style": "fenced" },
-  "code-fence-style": { "style": "backtick" },
-  "heading-style": { "style": "atx" },
-  "no-duplicate-heading": { "siblings_only": true },
-  "emphasis-style": { "style": "asterisk" },
-  "strong-style": { "style": "asterisk" },
-  "ul-style": { "style": "dash" }
+  "blanks-around-fences": false,
+  "no-emphasis-as-heading": false,
+  "no-duplicate-heading": {
+    "siblings_only": true
+  }
 }
