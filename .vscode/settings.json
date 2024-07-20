@@ -14,5 +14,5 @@
   "files.watcherExclude": {
     "**/node_modules": true
   },
-  "markdown.preview.breaks": true,
+  "markdown.preview.breaks": true
 }

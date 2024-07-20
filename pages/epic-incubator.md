@@ -4,7 +4,7 @@ Title: `Epic: <description>`
 
 Body:
 
-```
+```md
 ### Background
 
 <!-- details -->
@@ -20,9 +20,9 @@ Body:
 
 ## 1.0.0
 
-### Update list-item-like (need a better term) components to use action, content and default slot patterns - https://github.com/Esri/calcite-design-system/issues/2884
+### Update list-item-like (need a better term) components to use action, content and default slot patterns - <https://github.com/Esri/calcite-design-system/issues/2884>
 
-- https://github.com/Esri/calcite-design-system/wiki/Property-vs-Slot
+- <https://github.com/Esri/calcite-design-system/wiki/Property-vs-Slot>
 
 Until we officially name this pattern, this draft will refer to it as the SangmaTemplate™ (ST)
 
@@ -97,21 +97,21 @@ In some cases, a component may use a slot from ST internally to provide default 
   - proposal: use leading, selection indicator instead of an outline on the item
 - confirm whether start/end content slots need to be preserved when user slots into "content", if so, we can't support this workflow
 
-* What are we officially naming this pattern? It'll help with documentation, utilities and tests.
-* Can we define the approach for the proposed included styles for known slotted components? **updated in draft** ✅
-* Which props are proposed for deprecation? **will need to keep track of anything that sticks out** ✅
-* Can we audit all components to ensure we support this across the board?
-* Will the "content" slot always have default content?
-* If a "content" slot has default content and a user slots in anything, the default will be overridden. What is the plan to match styling? https://github.com/Esri/calcite-design-system/issues/3032
+- What are we officially naming this pattern? It'll help with documentation, utilities and tests.
+- Can we define the approach for the proposed included styles for known slotted components? **updated in draft** ✅
+- Which props are proposed for deprecation? **will need to keep track of anything that sticks out** ✅
+- Can we audit all components to ensure we support this across the board?
+- Will the "content" slot always have default content?
+- If a "content" slot has default content and a user slots in anything, the default will be overridden. What is the plan to match styling? <https://github.com/Esri/calcite-design-system/issues/3032>
   - Is it tailwind tokens?
   - Helper components? **the common pattern seems to be for headers (header/summary), so a helper component may be useful and will allow us to bundle functionality (a11y, etc)**✅
   - Simplify styling to lessen impact of this case?
-* If the content area is not interactive, can we define the extent of this? It impacts issues like this https://github.com/Esri/calcite-design-system/issues/2878 & https://github.com/Esri/calcite-design-system/issues/2141 (has alternative path for issue)
-* Can we clarify `Content props vs feature/state props`?
-* `icon` slot is separate, but related (see https://github.com/Esri/calcite-design-system/issues/2884) Do we need to include in this effort? **let's tackle this separately as not all icons are placed within STs**
-* Would this approach also fit https://github.com/Esri/calcite-design-system/issues/1786? Namely, how does the trailing icon (interactive) in `accordion-item` factor into this structure?
-* Any guidelines to what can and cannot be slotted into the content area? For example, if we slot in interactive components, how will focusing work there? **slotting into the "content" slot means the user will determine how the component handles focus (if applicable)** ✅
-* Can we confirm the listed components from https://github.com/Esri/calcite-design-system/issues/2884
+- If the content area is not interactive, can we define the extent of this? It impacts issues like this <https://github.com/Esri/calcite-design-system/issues/2878> & <https://github.com/Esri/calcite-design-system/issues/2141> (has alternative path for issue)
+- Can we clarify `Content props vs feature/state props`?
+- `icon` slot is separate, but related (see <https://github.com/Esri/calcite-design-system/issues/2884>) Do we need to include in this effort? **let's tackle this separately as not all icons are placed within STs**
+- Would this approach also fit <https://github.com/Esri/calcite-design-system/issues/1786>? Namely, how does the trailing icon (interactive) in `accordion-item` factor into this structure?
+- Any guidelines to what can and cannot be slotted into the content area? For example, if we slot in interactive components, how will focusing work there? **slotting into the "content" slot means the user will determine how the component handles focus (if applicable)** ✅
+- Can we confirm the listed components from <https://github.com/Esri/calcite-design-system/issues/2884>
   - [ ] Action
   - [ ] Avatar
   - [ ] Button
@@ -213,9 +213,9 @@ Again, users can use these slots as needed.
 - Audit relevant components and compare APIs
 - Propose consistent pattern/approach
 
-First pass addressed in https://github.com/Esri/calcite-design-system/pull/2777, needs audit
+First pass addressed in <https://github.com/Esri/calcite-design-system/pull/2777>, needs audit
 
-#### Issue draft:
+#### Issue draft
 
 Title: `Epic: Consistent form value access/patterns`
 
@@ -249,7 +249,7 @@ For consistency, form/value components should expose their associated value foll
 - Review a11y report to determine tasks/priorities
 - Review existing issues on repository
 
-#### Issue draft:
+#### Issue draft
 
 Title: `Epic: a11y improvements`
 
@@ -343,7 +343,7 @@ Missing examples, slots, and (maybe) properties need to be added. The existing d
 - Ensure we don't lose any leveraged feature in the process
 - Ensure dependencies are updated first
 
-### Consistent boolean naming - https://github.com/Esri/calcite-design-system/issues/2115
+### Consistent boolean naming - <https://github.com/Esri/calcite-design-system/issues/2115>
 
 - Define rule on how to name booleans (could extend to methods, others?)
 - Update components to comply with rule
@@ -373,21 +373,21 @@ TBD (this may no longer be needed if we provide tailwind util classes)
 
 - Nest supporting components?
 
-### test speeding up - https://github.com/Esri/calcite-design-system/issues/2877
+### test speeding up - <https://github.com/Esri/calcite-design-system/issues/2877>
 
 ## Done
 
-### ✅ Consistent Shadow DOM usage - https://github.com/Esri/calcite-design-system/issues/2570
+### ✅ Consistent Shadow DOM usage - <https://github.com/Esri/calcite-design-system/issues/2570>
 
 - Audit components not using shadow DOM ☑
 - Define consistent calcite-label clicking approach
 - Define consistent form-submitting approach
 - Define approach for a11y between label & components
 
-Addressed in https://github.com/Esri/calcite-design-system/pull/2777
+Addressed in <https://github.com/Esri/calcite-design-system/pull/2777>
 
 ### simplify project structure
 
 - ✅ Drop calcite- prefix as it won't affect build output
 
-Addressed in https://github.com/Esri/calcite-design-system/pull/3804
+Addressed in <https://github.com/Esri/calcite-design-system/pull/3804>

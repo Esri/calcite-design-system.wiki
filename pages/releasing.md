@@ -1,5 +1,5 @@
 ---
-tags: [ci, tooling]
+tags: [ci, release]
 ---
 
 # Releasing
