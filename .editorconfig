@@ -11,5 +11,5 @@ root = true
 [COMMIT_EDITMSG]
   max_line_length = 72
 
-[*.{md}]
+[*.md]
   max_line_length = 0

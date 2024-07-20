@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+      "name": "Wiki",
+			"path": ".."
+		},
+		{
+      "name": "Code",
+			"path": "../../calcite-design-system"
+		}
+	],
+  "settings": {
+    "foam.files.ignore": [
+      "**/.vscode/**/*",
+      "**/_layouts/**/*",
+      "**/_site/**/*",
+      "**/node_modules/**/*",
+      "Code/**/*",
+    ],
+    "foam.edit.linkReferenceDefinitions": "off",
+  }
+}

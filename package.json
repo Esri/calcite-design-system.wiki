@@ -8,7 +8,8 @@
     "url": "git+https://github.com/Esri/calcite-design-system.wiki.git"
   },
   "scripts": {
-    "lint": "prettier --write \"**/*.{md,json}\" >/dev/null && markdownlint \"*/*.md\" --fix --dot --ignore-path .gitignore"
+    "format": "prettier --write \"**/*.{md,json}\" >/dev/null",
+    "lint": "markdownlint \"*/*.md\" --fix --dot --ignore-path .gitignore"
   },
   "dependencies": {
     "markdownlint-cli": "^0.41.0",

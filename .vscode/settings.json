@@ -1,6 +1,6 @@
 {
   "editor.wrappingIndent": "indent",
-  "editor.lineHeight": 24,
+  "editor.lineHeight": 0,
   "[markdown]": {
     "editor.quickSuggestions": {
       "comments": "on",
@@ -8,15 +8,11 @@
       "other": "on"
     }
   },
-  "files.defaultLanguage": "markdown",
   "files.exclude": {
     "**/node_modules": true
   },
   "files.watcherExclude": {
     "**/node_modules": true
   },
-  "foam.edit.linkReferenceDefinitions": "off",
-  "foam.orphans.exclude": ["archive/**", ".foam/**", "assets/**"],
   "markdown.preview.breaks": true,
-  "markdownlint.focusMode": 2
 }

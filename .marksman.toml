@@ -1,4 +1,4 @@
 # https://github.com/artempyanykh/marksman/blob/main/docs/configuration.md
 
 [completion]
-wiki.style = "title-slug"
+wiki.style = "file-path-stem"
