@@ -1,11 +1,11 @@
 {
   "editor.wrappingIndent": "indent",
-  "editor.lineHeight": 0,
+  "editor.lineHeight": 24,
   "[markdown]": {
     "editor.quickSuggestions": {
-      "comments": "on",
-      "strings": "on",
-      "other": "on"
+      "other": true,
+      "comments": false,
+      "strings": false
     }
   },
   "files.exclude": {
@@ -14,5 +14,6 @@
   "files.watcherExclude": {
     "**/node_modules": true
   },
+  "files.insertFinalNewline": true,
   "markdown.preview.breaks": true
 }

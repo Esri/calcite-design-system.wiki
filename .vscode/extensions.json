@@ -1,7 +1,6 @@
 {
   "recommendations": [
     "foam.foam-vscode",
-    "streetsidesoftware.code-spell-checker",
-    "yzhang.markdown-all-in-one"
+    "esbenp.prettier-vscode"
   ]
 }
