@@ -1,3 +1,7 @@
+---
+tags: [developer, conventions]
+---
+
 # Global config
 
 The `calciteConfig` global [was introduced](https://github.com/Esri/calcite-design-system/pull/7334) to allow for runtime configuration of `calcite-components`.
