@@ -5,3 +5,5 @@
 [Getting Started](tokens-getting-started)
 
 [Naming Schema](tokens-naming-schema)
+
+[Component Tokens](component-tokens)
