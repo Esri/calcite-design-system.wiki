@@ -104,7 +104,7 @@ import { setCSSVariables } from "../../tests/utils/cssTokenValues";
 Add theming test
 
 ```ts
-export const theming_TestOnly = (): string => html`
+export const theming = (): string => html`
   <style>
     .container {
       ${setCSSVariables([
