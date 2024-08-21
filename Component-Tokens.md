@@ -95,27 +95,78 @@ describe("theme", () => {
 
 ##### Storybook
 
-Import helpers
+1. Find or create a component file in `packages/calcite-components/src/custom-theme/[component]`;
+1. Use named exports and tagged template literals with `html` formatting to define the test component templates.
+1. Export an object of component tokens with the token name in camelCase as the key and an empty string as the value.
+1. Make sure the component templates are imported into `packages/calcite-components/src/custom-theme.stories.ts` and included in the `kitchenSink` template and the default exported `args`.
 
-```ts
-import { setCSSVariables } from "../../tests/utils/cssTokenValues";
+
+```ts custom-theme/action.ts
+export const actionTokens = {
+  calciteActionIndicatorColor: "",
+  calciteActionBackgroundColor: "",
+  calciteActionBackgroundColorHover: "",
+  calciteActionBackgroundColorPressed: "",
+  calciteActionTextColor: "",
+  calciteActionTextColorPressed: "",
+};
+
+export const actionBarTokens = {
+  calciteActionBarExpandedMaxWidth: "",
+  calciteActionBarItemsSpace: "",
+};
+
+export const actionBar = html`<calcite-action-bar layout="horizontal" style="width:100%">
+  <calcite-action-group>
+    <calcite-action text="Add" icon="plus"> </calcite-action>
+    <calcite-action text="Save" icon="save"> </calcite-action>
+    <calcite-action text="Layers" icon="layers"> </calcite-action>
+  </calcite-action-group>
+  <calcite-action-group>
+    <calcite-action text="Add" icon="plus"> </calcite-action>
+    <calcite-action text="Save" active icon="save"> </calcite-action>
+    <calcite-action text="Layers" icon="layers"> </calcite-action>
+  </calcite-action-group>
+  <calcite-action slot="actions-end" text="hello world" icon="layers"> </calcite-action>
+  <!-- The "bottom-actions" slot is deprecated -->
+  <calcite-action slot="bottom-actions" text="hello world 2" icon="information"> </calcite-action>
+</calcite-action-bar>`;
 ```
 
-Add theming test
+```ts custom-theme.stories.ts
+import {
+  actionBar,
+  actionTokens,
+  actionBarTokens,
+} from "./custom-theme/actions";
 
-```ts
-export const theming = (): string => html`
-  <style>
-    .container {
-      ${setCSSVariables([
-        /* --calcite-tokens-to-test */
-      ])}
-    }
-  </style>
-  <div class="container">
-    ${/* Component(s) HTML */}
+// ...
+const kitchenSink = (args: Record<string, string>, useTestValues = false) =>
+  html`<div style="${customTheme(args, useTestValues)}">
+    <div class="demo">
+      <div>${actionBar}</div>
+    </div>
   </div>
-`;
+</div>`;
+
+export default {
+  title: "Theming/Custom Theme",
+  args: {
+    ...actionTokens,
+    ...actionBarTokens,
+  },
+};
+
+export const theming_TestOnly = (): string => {
+  return kitchenSink(
+    {
+      ...actionTokens,
+      ...actionBarTokens,
+    },
+    true,
+  );
+};
+
 ```
 
 ###### Demo Page
