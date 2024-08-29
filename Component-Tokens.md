@@ -2,7 +2,9 @@
 
 ## The Goal
 
-Component tokens define design pattern decisions at the component level. They meet user requirements for a clear and useful component theming API allowing for customer rebranding while maintaining the underlying Calcite design pattern. Component tokens should reference/fallback to global tokens.
+Component tokens define design pattern decisions at the component level. They meet user requirements for a clear and useful component theming API. 
+
+While it is possible to create a variable for each style property we need to balance customization with scale and maintainability. Allowing customer white-labeling that makes Calcite Components feel like a part of their apps while maintaining the underlying Calcite design patterns. To this end, all component tokens should reference/fallback to global tokens.
 
 ## Naming Pattern
 
