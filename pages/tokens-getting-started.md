@@ -14,13 +14,17 @@ Apply global tokens directly when only the global theming API should apply.
 background-color: var(--calcite-color-foreground-1);
 ```
 
+### Custom theming
+
 Or to allow more customization provide a public component token using the [CSS variable fallback pattern](tokens-platforms#css-variable-fallback-pattern). If you are providing a component token, be sure to [document it](tokens-documention).
 
 ```css
 background-color: var(--calcite-component-background-color, var(--calcite-color-foreground-1));
 ```
 
-If multiple modifiers on the host should share a token, use an `-internal-` token. This follows the best practice "only set a CSS style property once.
+### Internal variables
+
+If multiple modifiers on the host should share a value or you a variable will improve readability and developer experience but it is not a property or element we want to encourage theming of, use an `-internal-` variable. This follows the best practice "only set a CSS style property once.Unless you are setting the value of an `-internal-` variable, all default values should reference global tokens. If you come across a static value which does not align to our design patterns make sure to double check with design that the value is necessary to meet an edge-case.
 
 ```css
 div {
@@ -35,22 +39,6 @@ div {
     --calcite-internal-component-background-color: var(--calcite-color-foreground-3);
 }
 ```
-
-### Confirming Calcite Component tokens
-
-1. Are there existing CSS Variables?
-    - Reference the component's doc page on [https://developers.arcgis.com/calcite-design-system/components/]
-    - go to the styles section and check for existing documented tokens.
-    - Do existing variables match the token naming schema?
-      - Yes? Go to the next one.
-      - No?
-        - Confirm the variable is deprecated component's Sass file doc.
-        - Check if there is a replacement token (some may not have a replacement).
-1. Are there any obvious places in the component where a token should be added and wasn't?
-1. Are all tokens in the component documented?
-    - `⌘ Shift F` --calcite-[component-name]-
-    - Does the JSDoc at the top of the file include all relevant tokens?
-1. Are all Component Tokens (including deprecated) [tested](tokens-testing).
 
 ### Best practices
 

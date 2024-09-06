@@ -63,7 +63,7 @@ Some components in the [`epic/7180-component-tokens`](https://github.com/Esri/ca
 
 #### 3. Review component for "tokenizable" styles
 
-The most common token styles are colors, shadow, and radius. However some components may have additional tokens to meet user requirements.
+The most common token styles are colors, shadow, and radius. However some components may need to have additional tokens to meet user requirements. While some components already have tokens, many do not. Use the UIKit, your own intuition, as well as feedback from the team to decide how many tokens you need to create to apply styles to the following CSS properties across the component.
 
 * `background-color`
 * `border-color`
@@ -75,7 +75,7 @@ The most common token styles are colors, shadow, and radius. However some compon
 
 `[property]: var([component-token], var([global-token/fallback]));`
 
-Sometimes it's useful to utilize `-internal-` domain tokens. These are not considered official Calcite Design Tokens and are for developer convenience. If a pattern is observed in `-internal-` tokens. Bring it up to the team for consideration to be move to a Calcite Design Token.
+Sometimes it's useful to utilize `-internal-` domain tokens. These are not considered official Calcite Design Tokens and are for developer convenience. If a pattern is observed in `-internal-` tokens. Bring it up to the team for consideration to be move to a Calcite Design Token. [Read more about internal tokens here](/tokens-getting-started#internal-variables).
 
 #### 5. Write tests
 
@@ -91,6 +91,26 @@ Starter template
 describe("theme", () => {
   describe("default", () => {
     themed("calcite-component", {});
+  });
+});
+```
+
+Example 
+
+```.ts 
+describe("theme", () => {
+  describe("default", () => {
+    themed("calcite-component", {
+      // this is the name of the token
+      --calcite-component-background-color: {
+        // optional. This defaults to the first component in the test template.
+        selector: 'calcite-component',
+        // optional. The selector pattern to target a specific element within the shadow dom of the Selector component
+        shadowSelector: `.${CSS.container}`
+        // the CSS property you have applied a variable to. This must be written in camelCase format.
+        targetProp: "backgroundColor"
+      }
+    });
   });
 });
 ```
