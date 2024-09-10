@@ -71,6 +71,9 @@ The most common token styles are colors, shadow, and radius. However some compon
 * `box-shadow` (shadow)
 * `border-radius` (corner-radius)
 
+> [!NOTE]
+> The custom property name does not need to match the corresponding CSS property. In the list above, the preferred name for the component token is suggested in parenthesis, allowing for more flexibility and contextual naming.
+
 #### 4. Update component SCSS to use CSS variable tokens
 
 `[property]: var([component-token], var([global-token/fallback]));`
