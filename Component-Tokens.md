@@ -25,7 +25,7 @@ State can be "hover", "pressed", "selected" or nothing.
 
 ## Making component tokens
 
-Due to the CSS cascade and how CSS variables can penetrate the shadowDOM it is not recommended you create tokens for sub-components or slotted components unless the wrapping component is overriding the component's pattern (i.e., overriding a token value). When a pattern is shared between related components a single token may be used.
+Due to the CSS cascade and how CSS variables can penetrate the shadowDOM *it is not recommended you create tokens for sub-components or slotted components unless the wrapping component is overriding the component's pattern* (i.e., overriding a token value). When a pattern is shared between related components a single token may be used.
 
 ```mermaid
 flowchart TD
@@ -47,6 +47,9 @@ Example:
 `--calcite-combobox-background-color` is used in both Combobox & ComboboxItem. This is documented in the JSDocs at the top of each component's SCSS file.
 
 This is also the case for elements in the component which share a pattern. In most use-cases icons in the components should reference the `-text-color` token. In rare cases when Icons should not follow the text color pattern, check if it can use the `-indicator-color` pattern. If not, add an `-icon-` element to the naming schema.
+
+
+
 
 ### For Each Component
 
