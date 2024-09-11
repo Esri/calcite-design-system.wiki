@@ -25,7 +25,7 @@ State can be "hover", "pressed", "selected" or nothing.
 
 ## Making component tokens
 
-Due to the CSS cascade and how CSS variables can penetrate the shadowDOM *it is not recommended you create tokens for sub-components or slotted components unless the wrapping component is overriding the component's pattern* (i.e., overriding a token value). When a pattern is shared between related components a single token may be used.
+Due to the CSS cascade and how CSS variables can penetrate the shadowDOM **it is not recommended you create tokens for sub-components or slotted components unless the wrapping component is overriding the component's pattern** (i.e., overriding a token value). When a pattern is shared between related components a single token may be used.
 
 ```mermaid
 flowchart TD
