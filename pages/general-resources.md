@@ -1,3 +1,7 @@
+---
+tags: [development, resources]
+---
+
 # General Resources
 
 This is a list of conceptual resources that may be helpful in the development of Calcite Components. Please feel free to add to this list!
@@ -32,6 +36,10 @@ This is a list of conceptual resources that may be helpful in the development of
 - <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Positioning/Understanding_z_index/The_stacking_context>
 
 ## GitHub Repos
+
+### Web Development
+
+- https://github.com/labs42io/clean-code-typescript
 
 ### JS Concepts
 
