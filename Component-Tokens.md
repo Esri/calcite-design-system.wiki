@@ -4,7 +4,7 @@
 
 Component tokens define design pattern decisions at the component level. They meet user requirements for a clear and useful component theming API. 
 
-While it is possible to create a variable for each style property we need to balance customization with scale and maintainability. Allowing customer white-labeling that makes Calcite Components feel like a part of their apps while maintaining the underlying Calcite design patterns. To this end, all component tokens should reference/fallback to global tokens.
+While it is possible to create a variable for each style property we need to balance customization with scale and maintainability. Allowing customer white-labeling that makes Calcite Components feel like a part of their apps while maintaining the underlying Calcite design patterns. To this end, all component tokens should reference/fallFfigback to global tokens.
 
 ## Naming Pattern
 
@@ -57,7 +57,9 @@ This is also the case for elements in the component which share a pattern. In mo
 
 Some components in the [`epic/7180-component-tokens`](https://github.com/Esri/calcite-design-system/tree/epic/7180-component-tokens) branch are very out of date with the [`dev`](https://github.com/Esri/calcite-design-system/tree/dev) branch. This makes sure the most recent JSX, resources and utils are being used.
 
-#### 2. Review Figma design for patterns
+#### 2. Review the Calcite UIKit in Figma for patterns
+
+You can [find the Calcite UIKit on the Esri Figma Community Profile](https://www.figma.com/@esri)
 
 * What tokens are related to this component?
 * Are there shared interaction patterns?
