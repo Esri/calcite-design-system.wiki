@@ -229,7 +229,7 @@ Used for Chromatic tests. Before opening a PR, run storybook and manually click 
 
 ### E2E Test pages
 
-This would run the Alert component's E2E tests in debugger mode for the `alert.e2e.ts` file. That means each test will be spun up in "head" mode. Allowing you to add a debugger to the test script and freeze the test mid-run to visually confirm the component.
+This would run the Alert component's E2E tests in debugger mode for the `alert.e2e.ts` file. That means each test will be spun up in "headful" mode. Allowing you to add a debugger to the test script and freeze the test mid-run to visually confirm the component.
 
 `node_modules/@stencil/core/bin/stencil test --no-docs --no-build --no-cache --e2e --devtools -- --max-workers=0 packages/calcite-components/src/components/alert/alert.e2e.ts`
 
