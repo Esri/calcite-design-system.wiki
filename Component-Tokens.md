@@ -205,6 +205,53 @@ export const theming_TestOnly = (): string => {
 </demo-theme>
 ```
 
+## Debugging Tokens
+
+When adding tokens, components should be fully manually visually tested. You can do this three ways. 
+
+1. Demo pages
+2. Storybook pages
+3. Debug End2End Tests
+
+### Demo pages
+
+`npm --workspace="packages/calcite-components" run start`
+
+Used for rapid development. These pages reload quickly for easy development but do not cover all use cases for the component and therefor can not be fully relied upon for testing.
+
+### Storybook pages
+
+`npm --workspace="packages/calcite-components" run screenshot-tests:preview`
+
+Used for Chromatic tests. Before opening a PR, run storybook and manually click through the component's relevant pages to confirm no visual changes
+
+### E2E Test pages
+
+This would run the Alert component's E2E tests in debugger mode for the `alert.e2e.ts` file. That means each test will be spun up in "head" mode. Allowing you to add a debugger to the test script and freeze the test mid-run to visually confirm the component.
+
+`node_modules/@stencil/core/bin/stencil test --no-docs --no-build --no-cache --e2e --devtools -- --max-workers=0 packages/calcite-components/src/components/alert/alert.e2e.ts`
+
+If you are using VSCode this is made much simpler by utilizing the built in Calcite E2E Debug helper.
+
+1. Right click on "themed" to open the E2E theming helper file.
+
+<img width="701" alt="Screenshot 2024-09-16 at 10 38 42 AM" src="https://github.com/user-attachments/assets/a2030bc8-de37-4110-9a77-15cf9cf7cf2b">
+
+2. Add a debugger to line `:172`
+
+<img width="493" alt="Screenshot 2024-09-16 at 10 39 12 AM" src="https://github.com/user-attachments/assets/e3b8b9e6-2ed4-4860-8d2e-c7b494eb9f79">
+
+3. Speed up debugging by `.only` running the relevant test.
+
+<img width="505" alt="Screenshot 2024-09-16 at 10 39 25 AM" src="https://github.com/user-attachments/assets/d90e3e94-5c53-403f-8916-de5f98e5c438">
+
+4. Run the VSCode debugger script `Debug Stencil --e2e {currentFile}`
+
+<img width="800" alt="Screenshot 2024-09-16 at 10 39 37 AM" src="https://github.com/user-attachments/assets/af191956-c04a-4adf-acd8-3d205e63fa35">
+
+5. If you try to run the script and hit an error. Try adding debuggers to lines `:114` and `:142`. Inspect the HTML and confirm your component has the expected elements needed.
+
+
 ## Working Examples
 
 ### Accordion
