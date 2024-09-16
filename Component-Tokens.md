@@ -59,7 +59,7 @@ Some components in the [`epic/7180-component-tokens`](https://github.com/Esri/ca
 
 #### 2. Review Figma design for patterns
 
-* What components are related to this component?
+* What tokens are related to this component?
 * Are there shared interaction patterns?
 * Are the use cases covered by `-hover` and `-pressed`?
 * Is there an `indicator` pattern? This is usually `border-input` or `transparent` by default and `-brand`, `-brand-press` when `:active` or `:hovered`.
