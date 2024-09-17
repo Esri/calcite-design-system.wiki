@@ -3,6 +3,7 @@
 - New component `calcite-input-search` in order to setup the input as a search.
 - Similar to `calcite-input-text` but with type of `search` and some more slots.
 - This component could replace `calcite-filter` in the future if we have a filtering utility.
+- Configured to look like https://codepen.io/driskull/pen/ZEddGPx?editors=100
 
 ```html
 <calcite-input-search placeholder="Enter your region"></calcite-input-search>
