@@ -28,6 +28,24 @@ This document aims to provide a set of guidelines to encourage developers to sub
 -   If PR checks are failing unexpectedly
     -   reach out in the [Core -- General Teams channel](https://teams.microsoft.com/l/channel/19%3Ae82c6c80246d4e9f8eb7339e4d677b60%40thread.skype/Core%20-%20General?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) about this and cc [@benelan](https://github.com/benelan) and/or [@jcfranco](https://github.com/jcfranco).
 
+## Deprecation PRs
+When a pull request is strictly intended to deprecate an existing feature or component, use the `deprecate` commit type. This type is reserved for noting changes under the "Deprecations" section of the changelog.
+
+If deprecations are part of a broader change, such as introducing a new `feature` or making a `fix`, a `deprecate` entry can be added to the bottom of the PR body following the format described in the [release-please documentation]([googleapis/release-please#what-if-my-pr-contains-multiple-fixes-or-features](https://github.com/googleapis/release-please#what-if-my-pr-contains-multiple-fixes-or-features)).
+
+### Example
+PR title: 
+
+    feat(avatar): add in an awesome new feature ✨
+
+Description: 
+
+    This PR adds in feature x which will make everything work flawlessly forever. 
+
+    deprecate(avatar): remove old unnecessary property 🗑️
+
+⚠️ Make sure to always add the `deprecate` entry at the bottom of the PR body as shown above.
+
 ## Reviewing
 
 -   In addition to requesting a review on GitHub, the quickest way to get attention for your PR is to post a message in the [Core - Development Teams channel](https://teams.microsoft.com/l/channel/19%3A4f39d2df65734cf4a4a1843eea9aa040%40thread.skype/Core%20-%20Development?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true).
