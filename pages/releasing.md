@@ -6,7 +6,7 @@ tags: [ci, release]
 
 To release, you must have Admin privilege for the [Calcite Design System](https://github.com/Esri/calcite-design-system) repository.
 
-## major/minor/patch releases
+## Monthly releases
 
 When performing a scheduled release, first check in with Franco (or Matt if Franco isn't available) and Kitty to see if there are any pull requests that need to be merged before releasing. Once they say we are ready for release, follow the steps below. If you run into errors or other issues during the release steps, you can reach out to Ben for help (or Franco if Ben isn't available).
 
@@ -16,35 +16,42 @@ When releasing during normal work hours, you should block people from merging PR
 
 1. Let the team know via Teams in the `Core - Releases` 🔒 channel (@ the channel for visibility)
 1. Go to the repo settings -> "Branches"
-1. Under "Branch protection rules" edit the entry for `main`
+1. Under "Branch protection rules" edit the entry for `dev`
 1. Under "Require approvals" change the number from 1 to 6 and save the changes.
 
    ![image](https://user-images.githubusercontent.com/10986395/167955616-c796d1ff-5c1a-4332-a6d5-5288f9d20992.png)
 
 ### Release steps
 
-The `latest` release process is mostly automated, but a few manual steps are required:
+Active development occurs on the `dev` branch, and releases occur on `main`. When it is time to release, do the following:
 
 1. Follow the steps above to [[#prevent-merging-pull-requests|prevent merging pull requests]].
-2. Make sure all of the workflows for the [most recent commit on `main`](https://github.com/Esri/calcite-design-system/commits/main) are completed.
-   1. If time is short, you can cancel the `Build` workflow, which releases `next` and deploys storybook. We just want to make sure it doesn't deploy the `next` version after `latest` is released. If the most recent commit is a next release (titled `chore: release next`) then you can definitely cancel the `Build` workflow since it will be intentionally cancelled by the CI anyway.
-3. Review the PR created by `release-please` (titled `chore: release main`) to make sure the changelog(s) and package versioning looks correct.
+2. Make sure all of the workflows for the [most recent commit on `dev`](https://github.com/Esri/calcite-design-system/commits/dev) are completed, and `next` is deployed (if applicable).
+3. Run the "Deploy Latest" workflow following [these steps](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow) or by running `gh workflow run deploy-latest.yml`. This will sync `dev` to `main` via rebasing.
+4. If the workflow fails, there was likely a merge conflict. This means you will need to run the commands and resolve the merge conflicts manually. The `dev` side of the merge conflicts should always be chosen. See the `sync-dev-to-main` step in [`deploy-latest.yml`](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/icons-diff-check.yml) for the commands to run locally.
+5. Once the `dev`->`main` sync is complete, review the `release-please` pull request (titled `chore: release main`) to make sure the changelog(s) and package versioning looks correct.
    1. There should be a commit on the PR's branch named `docs: remove prerelease changelog entries` that occurred **after** the most recent commit on `main`.
-4. Add the `skip visual snapshots` label. <!-- TODO: automate this in the release-please config -->
-5. Make sure the rest of the PR checks are passing.
-6. Approve and install the PR once all checks are passing. You will need to use Admin privilege to override the 6 approval rule [[#prevent-merging-pull-requests|added above]].
-7. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
-8. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
+6. Make sure the rest of the PR checks are passing.
+7. Approve and install the PR once all checks are passing. You will need to use Admin privilege to override the 6 approval rule.
+8. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
+9. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
 
-   - You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
+- You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
 
-     ```sh
-     npm view @esri/calcite-components version
-     ```
+  ```sh
+  npm view @esri/calcite-components version
+  ```
 
 9. See the [[#troubleshooting|troubleshooting]] section if something went wrong, or reach out to Ben or Franco for help.
-10. Change the `main` branch's required approvals back to 1 and save the changes (see the [[#prevent-merging-pull-requests|Prevent merging PRs]] section)
-11. Let the team know via Teams merging is now unblocked in the initial `Core - Releases` message from earlier.
+10. Cherry-pick the release commit (version bumps and changelog sections) from `main` to `dev` and create a PR. If there are merge conflicts, accept the `main` side.
+    ```sh
+    git checkout -b ci/cherry-pick-release-commits origin/dev
+    git cherry-pick origin/main
+    gh pr create --fill
+    ```
+11. Review and install the cherry-pick pull request.
+12. Change the `dev` branch's required approvals back to 1 and save the changes (see the [[#prevent-merging-pull-requests|Prevent merging PRs]] section)
+13. Let the team know via Teams merging is now unblocked in the initial `Core - Releases` message from earlier.
 
 ### Troubleshooting
 
@@ -59,22 +66,18 @@ The following are some troubleshooting steps you can take if a release is unsucc
    npm install && npm run build && npm test && npm run publish:latest
    ```
 
-### Bumping the examples
-
-A [GitHub Action](https://github.com/Esri/calcite-components-examples/blob/master/.github/workflows/bump-examples.yml) will automatically bump the versions in [`calcite-components-examples`](https://github.com/Esri/calcite-components-examples) and open a PR on Wednesday night after the release. Make sure to test the samples when there are major changes. [Here](https://github.com/Esri/calcite-components-examples/blob/master/.github/scripts/bump-examples.js) is the script if any changes are needed.
-
 ## next releases
 
-`next` releases are useful for testing incoming changes between releases. They are [[monorepo.md#ci-for-next-releases|released by the CI]] after 'deployable' commits are installed to `main`. A deployable commit is:
+`next` releases are useful for testing incoming changes between releases. They are [[monorepo.md#ci-for-next-releases|released by the CI]] after 'deployable' commits are installed to `dev`. A deployable commit is:
 
 1. a commit of type `feat` or `fix`
 2. a commit that introduces a breaking change
 
-If you need to disable `next` releases, you can do so by setting the `NEXT_RELEASE_ENABLED` GitHub Secret to anything but `true`. If you need to manually release `next`, you can run the following commands from the monorepo's root directory:
+If you need to disable `next` releases, you can do so by setting the `NEXT_RELEASE_ENABLED` GitHub Secret to anything but `true`. If you need to manually release `next`, you can run the following commands from the monorepo's root directory on the `dev` branch:
 
 ```sh
 # make sure you don't have any unsaved work
-git checkout main
+git checkout dev
 npm run clean
 npm install
 npm test
