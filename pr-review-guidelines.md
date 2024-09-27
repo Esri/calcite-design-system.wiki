@@ -31,7 +31,7 @@ This document aims to provide a set of guidelines to encourage developers to sub
 ## Deprecation PRs
 When a pull request is strictly intended to deprecate an existing feature or component, use the `deprecate` commit type. This type is reserved for noting changes under the "Deprecations" section of the changelog.
 
-If deprecations are part of a broader change, such as introducing a new `feature` or making a `fix`, a `deprecate` entry can be added to the bottom of the PR body following the format described in the [release-please documentation]([googleapis/release-please#what-if-my-pr-contains-multiple-fixes-or-features](https://github.com/googleapis/release-please#what-if-my-pr-contains-multiple-fixes-or-features)).
+If deprecations are part of a broader change, such as introducing a new `feat` or making a `fix`, a `deprecate` entry can be added to the bottom of the PR body following the format described in the [release-please documentation](https://github.com/googleapis/release-please#what-if-my-pr-contains-multiple-fixes-or-features).
 
 ### Example
 PR title: 
