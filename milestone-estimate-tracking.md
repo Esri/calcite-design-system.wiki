@@ -39,8 +39,7 @@ open ./milestone-estimates/milestone-estimates.csv
 ### GitHub Website
 
 Use the following steps to [manually run the workflow](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow)
-and [download the run's artifact](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/downloading-workflow-artifacts)
-via the GitHub website.
+and [download the run's artifact](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/downloading-workflow-artifacts):
 
 1. Go to the [workflow's page](https://github.com/Esri/calcite-design-system/actions/workflows/track-milestone-estimates.yml)
 2. Open the `run workflow` dropdown on the right side of the screen
@@ -59,9 +58,9 @@ via the GitHub website.
 The workflow will run automatically when an issue is closed. This means you can
 skip dispatching the workflow and download the artifact from the latest run.
 
-- [[#github-website]] users can skip numbers 2-4,6 in the steps above
+- [Website](#github-website) users can skip numbers 2-4,6 in the steps above.
 
-- [[#github-cli]] users can run this command instead of the ones above:
+- [CLI](#github-cli) users can run this command instead of the ones above:
 
   ```sh
   # you can uncomment the --status flag on failure, but the data may be outdated
