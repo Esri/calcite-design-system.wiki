@@ -47,7 +47,7 @@ div {
     1. Do not set the Calcite Component Token CSS variables within the web-component code
 1. only set CSS style properties once
 1. Limit public tokens
-1. [document component tokens](tokens-documentation#component-tokens)
+1. [document component tokens](tokens-documentation#tokens-component)
 1. old variables should be tagged with `[Deprecated]` and the new preferred token indicated in the documentation
 
 ### Calcite Component Token Example

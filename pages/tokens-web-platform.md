@@ -46,44 +46,6 @@ Results in something like
 
 `background-color: var(--calcite-button-background-color, var(--calcite-el-color-background, var(--calcite-internal-button-background-color)));`
 
-### Allowing overrides
+### Component tokens
 
-To support customer styling of Calcite Components, Calcite tokens should not be directly assigned from withing a component's ShadowDOM styles.
-
-#### Anti-pattern
-
-This CSS variable is unreachable and a customer can not override it from outside the ShadowDOM.
-
-```css
-:host {
-    button {
-        --calcite-button-background-color: blue;
-
-        background-color: var(--calcite-button-background-color, var(--calcite-el-color-background, var(--calcite-internal-button-background-color)));
-    }
-}
-```
-
-The resulting background-color will still be **blue**.
-
-```html
-<calcite-button style="--calcite-button-background-color: green">
-```
-
-#### Preferred variable pattern
-
-In this example we are following the CSS variable fallback pattern. This will still default to a blue background-color but will allow customers and consuming applications to override `--calcite-button-background-color` when necessary.
-
-```css
-:host {
-    button {
-        background-color: var(--calcite-button-background-color, var(--calcite-el-color-background, var(--calcite-internal-button-background-color, blue)));
-    }
-}
-```
-
-This button's background color will be green.
-
-```html
-<calcite-button style="--calcite-button-background-color: green">
-```
+For more information on component tokens, checkout the [component tokens page](token-component).

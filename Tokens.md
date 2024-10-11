@@ -6,4 +6,12 @@
 
 [Naming Schema](tokens-naming-schema)
 
-[Component Tokens](component-tokens)
+[Global & Semantic Tokens](tokens-global-and-semantic)
+
+[Tokens on the web platform](tokens-web-platform)
+
+[Component Tokens](tokens-component)
+
+[Documenting Tokens](tokens-documentation)
+
+[Testing Tokens](tokens-testing)
