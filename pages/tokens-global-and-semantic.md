@@ -12,4 +12,4 @@ That way, if the system ever needs to adjust the exact value of `corner-radius.d
 
 ## New Global & Semantic Tokens
 
-Due to the cascade of effects changes to Global and Semantic tier tokens will cause. Updates must go through a long approval process. Please loop in @SkyeSeitz, @jcfranco, and @alisonailea
+Due to the cascade of effects changes to Global and Semantic tier tokens will cause. Updates must go through a long approval process. Please loop in [Skye](https://www.github.com/SkyeSeitz), [Franco](https://www.github.com/jcfranco), and [Ali](https://www.github.comalisonailea)
