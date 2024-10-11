@@ -29,7 +29,8 @@ Most component tokens use the following schema parts... [System](tokens-naming-s
 
 #### Stateful naming rules
 
-* In most cases the token state should be "hover", "press" or nothing.
+* Token state should be "hover", "press" or nothing.
+* Having tokens with state is only necessary when targeting sub-components with a state which changes unique from the parent component.
 * when targeting <a href="https://www.w3schools.com/css/css_pseudo_classes.asp" target="_blank">pseudo classes</a> use the present tense. `-hover`  `-focus`  `-press`.
 * A state that is shared by `:hover` and `:focus` should use `-hover`
 * A state shared by `:focus` and `:active` should use `-press`
