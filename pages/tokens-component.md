@@ -117,7 +117,11 @@ button {
 }
 ```
 
-Either way, a consuming app or component would be able to set tokens by variant or pseudo class on the host if they needed to. In this use case, a `<calcite-button>` exists as a sub-component/element within a new custom component which should respond to a `:hover` and `:active` state unique from the parent component.
+## Applying sub-component tokens
+
+The above patterns allow a consuming app or component to be able to set tokens by variant or pseudo class on the host if they needed to. In this use case, a `<calcite-button>` exists as a sub-component/element within a new custom component which should respond to a `:hover` and `:active` state unique from the parent component.
+
+### Example
 
 ```css
 /* my-new-component.css */
@@ -130,6 +134,25 @@ calcite-button {
   
   &:active {
     --calcite-button-background-color: green;
+  }
+}
+```
+
+### Expanded example
+
+But in most cases, static values are an anti-pattern and instead these overrides should reference other global, semantic, and component tokens.
+
+```css
+/* mycomponent */
+
+calcite-button {
+  --calcite-button-background-color: var(--calcite-mycomponent-button-background-color, var(--calcite-color-brand));
+
+  &:hover {
+    --calcite-button-background-color: var(--calcite-mycomponent-button-background-color-hover, var(--calcite-color-brand-hover));
+  }
+  &:active {
+    --calcite-button-background-color: var(--calcite-mycomponent-button-background-color-press, var(--calcite-color-brand-press));
   }
 }
 ```
