@@ -1,9 +1,9 @@
 ---
 foam_template:
   type: basic-note
-  filepath: pages/${FOAM_SLUG}.md
+  filepath: ./${FOAM_SLUG}.md
   name: New note
-  description: Create a new now in the Calcite internal documentation wiki
+  description: Create a new note in the Calcite internal documentation wiki
 ---
 
 ---
