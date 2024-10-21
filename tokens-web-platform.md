@@ -48,4 +48,4 @@ Results in something like
 
 ### Component tokens
 
-For more information on component tokens, checkout the [component tokens page](token-component).
+For more information on component tokens, checkout the [component tokens page](tokens-component).
