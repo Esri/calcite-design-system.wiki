@@ -20,7 +20,7 @@ Most component tokens use the following schema parts... [System](tokens-naming-s
 
 #### General naming rules
 
-* Create as few new component tokens as possible to define the component design pattern.
+* Create as few new component tokens as possible to define the component design pattern and meet approved user use-cases.
 * Tokens should be based on the design spec not the component API.
 * The system will always be "calcite" 
 * The tier will always be "web-platform". Component tokens are currently only available for the web platform as CSS variables through Calcite Components. As with other Calcite tokens when converted to CSS variables the tier will not be included. 
