@@ -40,6 +40,46 @@ Most component tokens use the following schema parts... [System](tokens-naming-s
 
 ## Applying tokens to a component
 
+### Component tokens decision tree
+
+```mermaid
+flowchart TD
+    add{add a new token. Confirm the naming shema with the Calcite team.}
+    use{use existing token}
+    override{add a new token and override the subcomponent token}
+    deprecate{deprecate the variable}
+    pass{do nothing. Sub-component token will pass through the CSS. Note this in the docs.}
+    internal{make an internal domain token}
+    nothing{do nothing. Not tokenizable.}
+
+    A1[Looking at a Calcite component's CSS file]
+    B1[an element / sub-component is setting a <a href="https://github.com/Esri/calcite-design-system/wiki/tokens-component#3-review-component-for-tokenizable-styles">tokenizable style<sup>*</sup></a> ]
+    C1[this value is used many times throughout the component and as a developer it would be very helpful to have a variable representing this value.]
+    D1[elements in the design pattern share this value]
+    E1[these elements are sub-components]
+    E2[these elements already have a token]
+    F1[sub-components are slotted in and/or thier use as a sub-component is very clear in the documentation]
+    G1[token naming schema is out of date]
+
+    A1 --> B1
+    B1 -- No --> C1
+    B1 -- Yes --> D1
+    D1 -- Yes --> E1
+    E1 -- Yes --> F1
+    E1 -- No --> E2
+    E2 -- Yes --> G1
+    C1 -- Yes --> internal
+    C1 -- No --> nothing
+    F1 -- Yes --> pass
+    F1 -- No --> override
+    G1 -- Yes --> deprecate
+    G1 -- No --> use
+    D1 -- No --> add
+    E2 -- No --> add
+    
+    
+```
+
 In this example we are following the [CSS variable fallback pattern](tokens-web-platform). This will default to a transparent background-color but will allow consuming apps and components to override `--calcite-button-background-color` when necessary.
 
 ### Example 
