@@ -49,7 +49,7 @@ flowchart TD
     override{add a new token and override the subcomponent token}
     deprecate{deprecate the variable}
     pass{do nothing. Sub-component token will pass through the CSS. Note this in the docs.}
-    internal{make an internal domain token}
+    internal{make an internal domain variable}
     nothing{do nothing. Not tokenizable.}
 
     A1[Looking at a Calcite component's CSS file]
