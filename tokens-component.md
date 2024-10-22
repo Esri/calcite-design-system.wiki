@@ -43,7 +43,8 @@ Most component tokens use the following schema parts... [System](tokens-naming-s
 ### Component tokens decision tree
 
 ```mermaid
-add{add a new token. Confirm the naming schema with the Calcite team.}
+flowchart TD
+    add{add a new token. Confirm the naming schema with the Calcite team.}
     use{use existing token}
     override{add a new token and override the subcomponent token}
     deprecate{deprecate the variable}
