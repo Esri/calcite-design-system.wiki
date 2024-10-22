@@ -44,7 +44,7 @@ Most component tokens use the following schema parts... [System](tokens-naming-s
 
 ```mermaid
 flowchart TD
-    add{add a new token. Confirm the naming shema with the Calcite team.}
+    add{add a new token. Confirm the naming schema with the Calcite team.}
     use{use existing token}
     override{add a new token and override the subcomponent token}
     deprecate{deprecate the variable}
@@ -53,18 +53,24 @@ flowchart TD
     nothing{do nothing. Not tokenizable.}
 
     A1[Looking at a Calcite component's CSS file]
-    B1[an element / sub-component is setting a <a href="https://github.com/Esri/calcite-design-system/wiki/tokens-component#3-review-component-for-tokenizable-styles">tokenizable style<sup>*</sup></a> ]
-    C1[this value is used many times throughout the component and as a developer it would be very helpful to have a variable representing this value.]
+    B1[this component uses <a href="https://github.com/Esri/calcite-design-system/wiki/tokens-component#3-review-component-for-tokenizable-styles">tokenizable styles<sup>*</sup></a>]
+    B2[this component is part of a component-group <em>(Example: Tabs, Tab-Title, Tab-Nav, Tab)</em>]
+    C1[this value is used many times and it would be very helpful to have a single variable representing this value.]
     D1[elements in the design pattern share this value]
+    D2[these components share a design pattern]
     E1[these elements are sub-components]
     E2[these elements already have a token]
-    F1[sub-components are slotted in and/or thier use as a sub-component is very clear in the documentation]
+    F1[sub-components are slotted in and/or their use as a sub-component is very clear in the documentation]
     G1[token naming schema is out of date]
 
     A1 --> B1
     B1 -- No --> C1
-    B1 -- Yes --> D1
+    B1 -- Yes --> B2
+    B2 -- No --> D1
+    B2 -- Yes --> D2
     D1 -- Yes --> E1
+    D2 -- Yes --> E2
+    D2 -- No --> D1
     E1 -- Yes --> F1
     E1 -- No --> E2
     E2 -- Yes --> G1
