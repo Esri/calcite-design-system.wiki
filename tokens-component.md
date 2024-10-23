@@ -250,7 +250,7 @@ You can [find the Calcite UIKit on the Esri Figma Community Profile](https://www
 * What tokens are related to this component?
 * Are there shared interaction patterns?
 * Are the use cases covered by `-hover` and `-press`?
-* Is there an `indicator` pattern? This is usually `border-input` or `transparent` by default and `-brand`, `-brand-press` when `:active` or `:hovered`.
+* Is there an `accent` pattern? This is usually `border-input` or `transparent` by default and `-brand`, `-brand-press` when `:active` or `:hovered`.
 
 ### 3. Review component for "tokenizable" styles
 
@@ -319,7 +319,7 @@ describe("theme", () => {
 
 ```ts custom-theme/action.ts
 export const actionTokens = {
-  calciteActionIndicatorColor: "",
+  calciteAccentColorPress: "",
   calciteActionBackgroundColor: "",
   calciteActionBackgroundColorHover: "",
   calciteActionBackgroundColorpress: "",
