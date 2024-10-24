@@ -30,7 +30,7 @@ Component tokens can be documented in a component's SCSS file us JSDocs syntax. 
 
 Each token can then be added as a `@prop --[token-name-for-the-web]: [description]`.
 
-`* @prop --calcite-component-background-color: Specifies the background color of the component.`
+`* @prop --calcite-component-background-color: Specifies the component's background color.`
 
 ```scss
 /**
@@ -38,7 +38,7 @@ Each token can then be added as a `@prop --[token-name-for-the-web]: [descriptio
  *
  * These properties can be overridden using the component's tag as selector.
  *
- * @prop --calcite-component-background-color: Specifies the background color of the component.
+ * @prop --calcite-component-background-color: Specifies the component's background color.
  *
  */
 ```
@@ -48,10 +48,10 @@ Each token can then be added as a `@prop --[token-name-for-the-web]: [descriptio
 ```css
 /* mycomponent */
 /*
- * --calcite-mycomponent-color-background: Specifies the background color of the component.
- * --calcite-mycomponent-button-color-background: Specifies the background color of the button in the component.
- * --calcite-mycomponent-button-color-background-hover: Specifies the background color of the button in the component when hovered or focused.
- * --calcite-mycomponent-button-color-background-press: Specifies the background color of the button in the component when in an active or pressed state.
+ * --calcite-mycomponent-color-background: Specifies the component's background color.
+ * --calcite-mycomponent-button-color-background: Specifies the background color of the component's button.
+ * --calcite-mycomponent-button-color-background-hover: Specifies the background color of the component's button when hovered or focused.
+ * --calcite-mycomponent-button-color-background-press: Specifies the background color of the component's button when active or pressed.
  */
  ```
 
