@@ -52,7 +52,7 @@ div {
 
 ### Calcite Component Token Example
 
-This shows examples of documenting tokens , deprecating old tokens, and applying tokens as CSS variables using a fallback pattern.
+This shows examples of documenting tokens, deprecating old tokens, and applying tokens as CSS variables using a fallback pattern. For a more robust example, refer to [PR 10058](https://github.com/Esri/calcite-design-system/pull/10058).
 
 ```scss
 /*
@@ -60,8 +60,8 @@ This shows examples of documenting tokens , deprecating old tokens, and applying
  *
  * These properties can be overridden using the component's tag as selector.
  *
- * @prop --calcite-button-background-color: Specifies the background color of the component.
- * @prop --calcite-el-color-background: [Deprecated] Specifies the background color of the component. Use `--calcite-button-background-color` instead.
+ * @prop --calcite-button-background-color: Specifies the component's background color.
+ * @prop --calcite-el-color-background: [Deprecated] Specifies the component's background color. Use `--calcite-button-background-color` instead.
  */
 
 /* button.scss */
