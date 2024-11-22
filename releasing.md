@@ -25,7 +25,7 @@ When releasing during normal work hours, you should block people from merging PR
 
 Active development occurs on the `dev` branch, and releases occur on `main`. When it is time to release, do the following:
 
-1. Follow the steps above to [[#prevent-merging-pull-requests]].
+1. Follow the steps above to [[#prevent-merging-pull-requests|prevent merging pull requests]].
 2. Make sure all of the workflows for the [most recent commit on `dev`](https://github.com/Esri/calcite-design-system/commits/dev) are completed, and `next` is deployed (if applicable).
 3. Run the "Deploy Latest" workflow following [these steps](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow) or by running `gh workflow run deploy-latest.yml`. This will sync `dev` to `main` via rebasing.
 4. If the workflow fails, there was likely a merge conflict. This means you will need to run the commands and resolve the merge conflicts manually. The `dev` side of the merge conflicts should always be chosen. See the `sync-dev-to-main` step in [`deploy-latest.yml`](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/icons-diff-check.yml) for the commands to run locally.
@@ -39,7 +39,7 @@ Active development occurs on the `dev` branch, and releases occur on `main`. Whe
      ```sh
      npm view @esri/calcite-components version
      ```
-10. See the [[#troubleshooting]] section if something went wrong, or reach out to Ben or Franco for help.
+10. See the [[#troubleshooting|troubleshooting]] section if something went wrong, or reach out to Ben or Franco for help.
 11. Cherry-pick the release commit (version bumps and changelog sections) from `main` to `dev` and create a PR. If there are merge conflicts, accept the `main` side.
     ```sh
     git checkout -b ci/cherry-pick-release-commits origin/dev
@@ -47,7 +47,7 @@ Active development occurs on the `dev` branch, and releases occur on `main`. Whe
     gh pr create --fill
     ```
 12. Review and install the cherry-pick pull request.
-13. Change the `dev` branch's required approvals back to 1 and save the changes (see the [[#prevent-merging-pull-requests]] section)
+13. Change the `dev` branch's required approvals back to 1 and save the changes (see the [[#prevent-merging-pull-requests|Prevent merging PRs]] section)
 14. Let the team know via Teams merging is now unblocked in the initial `Core - Releases` message from earlier.
 
 ### Troubleshooting
@@ -65,7 +65,7 @@ The following are some troubleshooting steps you can take if a release is unsucc
 
 ## next releases
 
-`next` releases are useful for testing incoming changes between releases. They are [released by the CI](monorepo.md#ci-for-next-releases) after 'deployable' commits are installed to `dev`. A deployable commit is:
+`next` releases are useful for testing incoming changes between releases. They are [[monorepo.md#ci-for-next-releases|released by the CI]] after 'deployable' commits are installed to `dev`. A deployable commit is:
 
 1. a commit of type `feat` or `fix`
 2. a commit that introduces a breaking change
