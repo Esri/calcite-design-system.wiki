@@ -35,23 +35,20 @@ Active development occurs on the `dev` branch, and releases occur on `main`. Whe
 7. Approve and install the PR once all checks are passing. You will need to use Admin privilege to override the 6 approval rule.
 8. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
 9. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
-
-- You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
-
-  ```sh
-  npm view @esri/calcite-components version
-  ```
-
-9. See the [[#troubleshooting|troubleshooting]] section if something went wrong, or reach out to Ben or Franco for help.
-10. Cherry-pick the release commit (version bumps and changelog sections) from `main` to `dev` and create a PR. If there are merge conflicts, accept the `main` side.
+   - You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
+     ```sh
+     npm view @esri/calcite-components version
+     ```
+10. See the [[#troubleshooting|troubleshooting]] section if something went wrong, or reach out to Ben or Franco for help.
+11. Cherry-pick the release commit (version bumps and changelog sections) from `main` to `dev` and create a PR. If there are merge conflicts, accept the `main` side.
     ```sh
     git checkout -b ci/cherry-pick-release-commits origin/dev
     git cherry-pick origin/main
     gh pr create --fill
     ```
-11. Review and install the cherry-pick pull request.
-12. Change the `dev` branch's required approvals back to 1 and save the changes (see the [[#prevent-merging-pull-requests|Prevent merging PRs]] section)
-13. Let the team know via Teams merging is now unblocked in the initial `Core - Releases` message from earlier.
+12. Review and install the cherry-pick pull request.
+13. Change the `dev` branch's required approvals back to 1 and save the changes (see the [[#prevent-merging-pull-requests|Prevent merging PRs]] section)
+14. Let the team know via Teams merging is now unblocked in the initial `Core - Releases` message from earlier.
 
 ### Troubleshooting
 

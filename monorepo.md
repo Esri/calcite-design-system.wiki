@@ -138,10 +138,9 @@ Lerna generates a changelog section for each `next` version. Before `latest` rel
 
 #### Edit changelog entries
 
-To update a changelog entry, you must:
+To update a changelog entry, you must edit the merged PR's body following the [steps documented by `release-please`](https://github.com/googleapis/release-please#how-can-i-fix-release-notes). This will ensure the message is fixed in the subsequent `latest` release.
 
-1. Edit the entry in the `CHANGELOG.md` file and create a PR
-2. If the entry was in a `next` version section, edit the merged PR's body following the [steps documented by `release-please`](https://github.com/googleapis/release-please#how-can-i-fix-release-notes)
+Optionally, you can create a PR that fixes the changelog entry under the `next` section. This isn't necessary if the `latest` release will occur soon, but may be a good idea at the beginning of a sprint so `next` users see the correct message in the changelog.
 
 ### CI
 
