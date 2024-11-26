@@ -69,14 +69,13 @@ flowchart TD
     A1 --> B1
     B1 -- No --> C1
     B1 -- Yes --> B2
-    B2 -- No --> D1
-    B2 -- Yes --> pass
+    B2 -- Yes --> D1
+    B2 -- No --> E2
     C1 -- Yes --> internal
     C1 -- No --> nothing
     D1 -- Yes --> E1
     D1 -- No --> add
-    E1 -- Yes --> F1
-    E1 -- No --> E2
+    
     E2 -- Yes --> G1
     E2 -- No --> add
     F1 -- Yes --> H1
