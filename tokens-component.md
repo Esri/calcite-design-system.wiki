@@ -50,7 +50,6 @@ Most component tokens use the following schema parts... [System](tokens-naming-s
 flowchart TD
     add{add a new token. Confirm the naming schema with the Calcite team.}
     use{use existing token}
-    override{add a new token and override the subcomponent token}
     deprecate{deprecate the variable}
     pass{Sub-components accept tokens from the parent. Note this in the docs.}
     internal{make an internal domain variable}
@@ -58,7 +57,7 @@ flowchart TD
 
     A1[Looking at a Calcite component's CSS file]
     B1[this component uses <a href="https://github.com/Esri/calcite-design-system/wiki/tokens-component#3-review-component-for-tokenizable-styles">tokenizable styles<sup>*</sup></a>]
-    B2[this component is part of a component-group <em>Example: Tabs, Tab-Title, Tab-Nav, Tab</em>]
+    B2[this component is part of a component-group in Figma <em>Example: Tabs, Tab-Title, Tab-Nav, Tab</em>]
     C1[this value is used many times and it would be very helpful to have a single variable representing this value.]
     D1[elements in the design pattern share this value]
     D2[these components share a design pattern]
@@ -72,7 +71,7 @@ flowchart TD
     B1 -- No --> C1
     B1 -- Yes --> B2
     B2 -- No --> D1
-    B2 -- Yes --> D2
+    B2 -- Yes --> pass
     C1 -- Yes --> internal
     C1 -- No --> nothing
     D1 -- Yes --> E1
