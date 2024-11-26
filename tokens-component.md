@@ -60,7 +60,7 @@ flowchart TD
     B1[this component uses <a href="https://github.com/Esri/calcite-design-system/wiki/tokens-component#3-review-component-for-tokenizable-styles">tokenizable styles<sup>*</sup></a>]
     B2[this component is part of a component-group in Figma <em>Example: Tabs, Tab-Title, Tab-Nav, Tab</em>]
     C1[this value is used many times and it would be very helpful to have a single variable representing this value.]
-    D1[components in the design pattern share this value]
+    D1[grouped components share the design pattern/value]
     E2[these elements already have a token]
     F1[sub-components are slotted]
     G1[token naming schema is out of date]
