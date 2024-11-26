@@ -73,7 +73,7 @@ flowchart TD
     C1 -- Yes --> internal
     C1 -- No --> nothing
     D1 -- Yes --> F1
-    D1 -- No --> add
+    D1 -- No --> E2
     
     E2 -- Yes --> G1
     E2 -- No --> add
