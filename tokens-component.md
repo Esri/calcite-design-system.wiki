@@ -60,11 +60,10 @@ flowchart TD
     B2[this component is part of a component-group in Figma <em>Example: Tabs, Tab-Title, Tab-Nav, Tab</em>]
     C1[this value is used many times and it would be very helpful to have a single variable representing this value.]
     D1[elements in the design pattern share this value]
-    D2[these components share a design pattern]
-    E1[these elements are sub-components]
     E2[these elements already have a token]
     F1[sub-components are slotted]
     G1[token naming schema is out of date]
+    G2[component needs to override the tokens of the sub-component]
     H1[slotted components are grouped with their parent in Figma]
 
     A1 --> B1
@@ -76,16 +75,16 @@ flowchart TD
     C1 -- No --> nothing
     D1 -- Yes --> E1
     D1 -- No --> add
-    D2 -- Yes --> E2
-    D2 -- No --> D1
     E1 -- Yes --> F1
     E1 -- No --> E2
     E2 -- Yes --> G1
     E2 -- No --> add
     F1 -- Yes --> H1
-    F1 -- No --> override
+    F1 -- No --> G2
     G1 -- Yes --> deprecate
     G1 -- No --> use
+    G2 -- Yes --> add
+    G2 -- No --> nothing
     H1 -- Yes --> pass
     H1 -- No --> nothing
     deprecate --> add
