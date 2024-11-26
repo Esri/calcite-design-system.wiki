@@ -56,10 +56,11 @@ flowchart TD
     nothing{do nothing. Not tokenizable.}
 
     A1[Looking at a Calcite component's CSS file]
+    A2[Looking at a Calcite component's Figma file]
     B1[this component uses <a href="https://github.com/Esri/calcite-design-system/wiki/tokens-component#3-review-component-for-tokenizable-styles">tokenizable styles<sup>*</sup></a>]
     B2[this component is part of a component-group in Figma <em>Example: Tabs, Tab-Title, Tab-Nav, Tab</em>]
     C1[this value is used many times and it would be very helpful to have a single variable representing this value.]
-    D1[elements in the design pattern share this value]
+    D1[components in the design pattern share this value]
     E2[these elements already have a token]
     F1[sub-components are slotted]
     G1[token naming schema is out of date]
@@ -67,13 +68,14 @@ flowchart TD
     H1[slotted components are grouped with their parent in Figma]
 
     A1 --> B1
+    A2 --> B1
     B1 -- No --> C1
     B1 -- Yes --> B2
     B2 -- Yes --> D1
     B2 -- No --> E2
     C1 -- Yes --> internal
     C1 -- No --> nothing
-    D1 -- Yes --> E1
+    D1 -- Yes --> F1
     D1 -- No --> add
     
     E2 -- Yes --> G1
