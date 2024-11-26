@@ -84,7 +84,7 @@ flowchart TD
     G2 -- Yes --> add
     G2 -- No --> nothing
     H1 -- Yes --> pass
-    H1 -- No --> nothing
+    H1 -- No --> G2
     deprecate --> add
     
 ```
