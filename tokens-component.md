@@ -27,12 +27,16 @@ Most component tokens use the following schema parts... [System](tokens-naming-s
 * `[component]` and `[type]` parts are always required.
 * `[state]` is only required when targeting styles of a sub-component or element within the component.
 * When a pattern is shared between related components a single token may be used.
+* If components are grouped in Figma they should share a design pattern. Tokens shared between these components should use the name of the top-level parent. Tokens defining only design decisions for a sub-elements of a specific component may use that specific component name.
+* Any tokens used in a component should be documented in the component they effect.
+
 
 #### Stateful naming rules
 
 * Token state should be "hover", "press" or nothing.
 * Having tokens with state is only necessary when targeting sub-components with a state which changes unique from the parent component.
 * when targeting <a href="https://www.w3schools.com/css/css_pseudo_classes.asp" target="_blank">pseudo classes</a> use the present tense. `-hover`  `-focus`  `-press`.
+* There may be edge cases which require stateful tokens for slotted elements. 
 * A state that is shared by `:hover` and `:focus` should use `-hover`
 * A state shared by `:focus` and `:active` should use `-press`
 * A state which includes `:active` and/or when it's possible to group in component properties like `[selected]` and `[checked]`, use `-press`
@@ -48,7 +52,7 @@ flowchart TD
     use{use existing token}
     override{add a new token and override the subcomponent token}
     deprecate{deprecate the variable}
-    pass{do nothing. Sub-component token will pass through the CSS. Note this in the docs.}
+    pass{Sub-components accept tokens from the parent. Note this in the docs.}
     internal{make an internal domain variable}
     nothing{do nothing. Not tokenizable.}
 
@@ -60,28 +64,31 @@ flowchart TD
     D2[these components share a design pattern]
     E1[these elements are sub-components]
     E2[these elements already have a token]
-    F1[sub-components are slotted in and/or their use as a sub-component is very clear in the documentation]
+    F1[sub-components are slotted]
     G1[token naming schema is out of date]
+    H1[slotted components are grouped with their parent in Figma]
 
     A1 --> B1
     B1 -- No --> C1
     B1 -- Yes --> B2
     B2 -- No --> D1
     B2 -- Yes --> D2
+    C1 -- Yes --> internal
+    C1 -- No --> nothing
     D1 -- Yes --> E1
+    D1 -- No --> add
     D2 -- Yes --> E2
     D2 -- No --> D1
     E1 -- Yes --> F1
     E1 -- No --> E2
     E2 -- Yes --> G1
-    C1 -- Yes --> internal
-    C1 -- No --> nothing
-    F1 -- Yes --> pass
+    E2 -- No --> add
+    F1 -- Yes --> H1
     F1 -- No --> override
     G1 -- Yes --> deprecate
     G1 -- No --> use
-    D1 -- No --> add
-    E2 -- No --> add
+    H1 -- Yes --> pass
+    H1 -- No --> nothing
     deprecate --> add
     
 ```
