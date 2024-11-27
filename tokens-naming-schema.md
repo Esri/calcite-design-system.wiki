@@ -13,7 +13,7 @@ Calcite tokens extend the <a href="https://design-tokens.github.io/community-gro
 
 ```mermaid
 timeline
-    title Naming Shcmea
+    title Naming Schema
     section Namespace
         System : calcite
         Tier : core : global : web-platform
