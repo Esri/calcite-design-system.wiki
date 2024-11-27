@@ -25,7 +25,7 @@ timeline
     section Base
         Group : brand : status
         Kind : info : success : danger
-        Appearance : transparent : outline : round
+        Appearance : transparent : outline : round : start : end
     section Modifier
         Scale : lg : md : sm : 1 : 2 : 3
         State : hover : focus : active : selected
