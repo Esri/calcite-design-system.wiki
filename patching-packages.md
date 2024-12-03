@@ -14,7 +14,7 @@ Additionally, it’s a best practice to notify the dependency maintainers by ope
 
 * ***Patching should be done sparingly***, as they introduce maintenance overhead, especially when dependencies are updated.
 * Patches should be placed in the [top `patches` directory](https://github.com/Esri/calcite-design-system/tree/dev/patches).
-* `patch-packages`'s README also has additional great information, including updating and applying patches
+* `patch-packages`'s README also has additional great information, including updating and applying patches.
 
 ## Examples
 
