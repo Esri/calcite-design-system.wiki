@@ -246,7 +246,17 @@ This is also the case for elements in the component which share a pattern. In mo
 
 Some components in the [`epic/7180-component-tokens`](https://github.com/Esri/calcite-design-system/tree/epic/7180-component-tokens) branch are very out of date with the [`dev`](https://github.com/Esri/calcite-design-system/tree/dev) branch. This makes sure the most recent JSX, resources and utils are being used.
 
-### 2. Review the Calcite UIKit in Figma for patterns
+### 2. If applicable, review related component token issues - listed underneath each component in [#7180: Design token phase II](https://github.com/Esri/calcite-design-system/issues/7180).
+
+- If the issue(s) **should be considered for the scope of the effort** either:
+    - Assign yourself to the issue, or
+    - In the [Core - Design Tokens Teams channel](https://teams.microsoft.com/l/channel/19%3A8be7cb0052e045b2a3138b84781a321a%40thread.skype/Core%20-%20Design%20Tokens?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) use an existing component chat thread or start a new component chat thread if not yet started.
+
+- **Otherwise, if the issue is not in scope or should be considered at a later time** either:
+    - Leave a comment on the same line as the issue, such as "#8967 - out of scope", "#8967 - not planned at this time", etc., or
+    - In the [Core - Design Tokens Teams channel](https://teams.microsoft.com/l/channel/19%3A8be7cb0052e045b2a3138b84781a321a%40thread.skype/Core%20-%20Design%20Tokens?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) use an existing component chat thread or start a new component chat thread if not yet started.
+
+### 3. Review the Calcite UIKit in Figma for patterns
 
 You can [find the Calcite UIKit on the Esri Figma Community Profile](https://www.figma.com/@esri)
 
@@ -255,7 +265,7 @@ You can [find the Calcite UIKit on the Esri Figma Community Profile](https://www
 * Are the use cases covered by `-hover` and `-press`?
 * Is there an `accent` pattern? This is usually `border-input` or `transparent` by default and `-brand`, `-brand-press` when `:active` or `:hovered`.
 
-### 3. Review component for "tokenizable" styles
+### 4. Review component for "tokenizable" styles
 
 The most common token styles are colors, shadow, and radius. However some components may need to have additional tokens to meet user requirements. While some components already have tokens, many do not. Use the UIKit, your own intuition, as well as feedback from the team to decide how many tokens you need to create to apply styles to the following CSS properties across the component.
 
@@ -268,13 +278,13 @@ The most common token styles are colors, shadow, and radius. However some compon
 > [!NOTE]
 > The custom property name does not need to match the corresponding CSS property. In the list above, the preferred name for the component token is suggested in parenthesis, allowing for more flexibility and contextual naming.
 
-### 4. Update component SCSS to use CSS variable tokens
+### 5. Update component SCSS to use CSS variable tokens
 
 `[property]: var([component-token], var([global-token/fallback]));`
 
 Sometimes it's useful to utilize `-internal-` domain tokens. These are not considered official Calcite Design Tokens and are for developer convenience. If a pattern is observed in `-internal-` tokens. Bring it up to the team for consideration to be move to a Calcite Design Token. [Read more about internal tokens here](/tokens-getting-started#internal-variables).
 
-### 5. Write tests
+### 6. Write tests
 
 #### E2E
 
@@ -442,6 +452,14 @@ If you are using VSCode this is made much simpler by utilizing the built in Calc
 
 5. If you try to run the script and hit an error. Try adding debuggers to lines `:114` and `:142`. Inspect the HTML and confirm your component has the expected elements needed.
 
+
+## PR Reviews
+
+1. When submitting PR reviews, also ensure [Kitty](https://github.com/geospatialem) and [Ditwan](https://github.com/ditwanp) review your PR for documentation updates **prior to merging in changes** to the `dev` branch to ensure documentation consistency across all components.
+
+2. Once the PR has been merged, to ensure verification takes place, either:
+    - Update the component on [#7180](https://github.com/Esri/calcite-design-system/issues/7180) as merged and what **_upcoming version_** the tokens will land in [e.g., `3.0.0` (January), `3.1.0` (March), `3.2.0` (May), `3.3.0` (July), `3.4.0` (September), `4.0.0` (November)], or
+    - In the [Core - Design Tokens Teams channel](https://teams.microsoft.com/l/channel/19%3A8be7cb0052e045b2a3138b84781a321a%40thread.skype/Core%20-%20Design%20Tokens?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) use an existing component chat thread or start a new component chat thread if not yet started to let the team know which component tokens have been merged in.
 
 ## Working Examples
 
