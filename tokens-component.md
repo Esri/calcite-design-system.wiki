@@ -282,7 +282,7 @@ The most common token styles are colors, shadow, and radius. However some compon
 
 `[property]: var([component-token], var([global-token/fallback]));`
 
-Sometimes it's useful to utilize `-internal-` domain tokens. These are not considered official Calcite Design Tokens and are for developer convenience. If a pattern is observed in `-internal-` tokens. Bring it up to the team for consideration to be move to a Calcite Design Token. [Read more about internal tokens here](/tokens-getting-started#internal-variables).
+Sometimes it's useful to utilize `-internal-` domain tokens. These are not considered official Calcite Design Tokens and are for developer convenience. If a pattern is observed in `-internal-` tokens. Bring it up to the team for consideration to be move to a Calcite Design Token. [Read more about internal tokens here](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started#internal-variables).
 
 ### 6. Write tests
 
