@@ -14,3 +14,7 @@ Intercepting and restricting user input is not always desired and can lead to un
 ## Exceptions
 
 - When input is restricted to a deterministic range of values (e.g., hex color characters)
+
+## Related issues
+
+- https://github.com/Esri/calcite-design-system/issues/10692#issuecomment-2458352241
