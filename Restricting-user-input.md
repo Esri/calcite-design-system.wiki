@@ -8,7 +8,8 @@ Intercepting and restricting user input is not always desired and can lead to un
 
 ## Considerations
 
-1. Handling of pasted data
+1. Handling of data pasted, autofilled by browser extension or populated by a database
+  - data would be stripped without user knowledge
 2. Assuming user text workflows – related to 1, but some users might be working with an existing piece of text that can be edited down to the desired input
 
 ## Exceptions
