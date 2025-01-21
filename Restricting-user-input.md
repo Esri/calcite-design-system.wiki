@@ -19,3 +19,4 @@ Intercepting and restricting user input is not always desired and can lead to un
 ## Related issues
 
 - https://github.com/Esri/calcite-design-system/issues/10692#issuecomment-2458352241
+- https://ux.stackexchange.com/a/152270
