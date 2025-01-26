@@ -4,11 +4,11 @@ tags: [tips, tricks, dev]
 
 # Tips
 
-1. For speedier CI test troubleshooting, you can use the `exclude` prop under the `test` object in `vite.config.ts` to only run a specific suite. 
+1. For speedier CI test troubleshooting, you can update the `include` prop under the `test` object in `vite.config.ts` to only run a specific suite. 
 
     ```ts
     test: {
-      exclude: ["(/__tests__/.*|(\\.|/)modal.e2e)\\.[jt]sx?$"]
+      include: ["**/color-picker.{e2e,spec}.?(c|m)[jt]s?(x)"],
     }
     ```
 
