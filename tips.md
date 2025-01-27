@@ -24,3 +24,4 @@ tags: [tips, tricks, dev]
     ```
 
     see https://dev.to/hontas/using-vite-with-linked-dependencies-37n7
+4. You can run tests within VS Code by using the preconfigured test runners (see https://github.com/Esri/calcite-design-system/blob/dev/.vscode/launch.json and https://code.visualstudio.com/docs/editor/debugging#_run-and-debug-view for more details).
