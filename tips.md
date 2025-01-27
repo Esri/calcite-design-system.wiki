@@ -8,7 +8,7 @@ tags: [tips, tricks, dev]
 
     ```ts
     test: {
-      include: ["**/color-picker.{e2e,spec}.?(c|m)[jt]s?(x)"],
+      include: ["**/<component-to-focus-tests-on>.{e2e,spec}.?(c|m)[jt]s?(x)"],
     }
     ```
 
