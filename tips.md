@@ -12,7 +12,7 @@ tags: [tips, tricks, dev]
     }
     ```
 
-    Just remember to remove it at some point before merging. 😅
+    Just remember to [restore it to its previous state](https://github.com/Esri/calcite-design-system/pull/10904/commits/49ba00e42482639d798cd13c623d7de781a99436) after troubleshooting and before merging. 😅
 
 2. ~You can use Chromatic builds + online code editors (e.g., CodePen) for extra testing without having to update storybook stories or publish to NPM. Example: https://codepen.io/jcfranco/pen/RwYRyGW~ This is no longer possible with the latest Storybook + Vite build
 3. To be able to use `npm link` our packages with vite builds, make sure to add the following to `vite.config.ts`:
