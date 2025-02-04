@@ -4,7 +4,7 @@ tags: [draft, conventions, components, development]
 
 <img src=https://img.shields.io/badge/draft-aaa>
 
-**Outside of native form control contexts**, intercepting and restricting user input is not always desired and can lead to unexpected behavior, so we have been moving away from this approach and leaving it up to developers to prevent input if this is necessary.
+Restricting user input **outside of native form control contexts** can lead to unexpected behavior and isn’t always necessary. To provide greater flexibility, we leave it up to developers to prevent input when needed, allowing for more control over specific use cases.
 
 ## Considerations
 
