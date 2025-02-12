@@ -63,7 +63,7 @@ Use the following syntax to shed light on the type of comment:
 
 -   `Nitpick`: minor adjustments that shouldn't prevent merging
 -   `Suggestion`: alternative approach that shouldn't prevent merging
--   `Sidebar`: a relevant note that is not critical to the reviewed PR (should either stem a discussion or an issue/PR to follow-up)
+-   `Sidenote`: a relevant note that is not critical to the reviewed PR (should either stem a discussion or an issue/PR to follow-up)
 -   `Typo`: address typographical errors (these should be fixed before merging)
 
 Be as specific as possible in your comments to offer reasoning and avoid misinterpretation.
