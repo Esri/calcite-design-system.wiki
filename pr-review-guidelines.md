@@ -21,7 +21,7 @@ This document aims to provide a set of guidelines to encourage developers to sub
 -   If there are visual changes associated with a PR
     -   make sure to apply the `pr ready for screenshot tests` label
         -   if there are additional visual changes since the last screenshot test run, this label will need to be removed then added again to schedule another test run
-    -   mention [@SkyeSeitz](https://github.com/SkyeSeitz) and [@ashetland](https://github.com/ashetland) to approve screenshot updates
+    -   assign [@SkyeSeitz](https://github.com/SkyeSeitz) and/or [@ashetland](https://github.com/ashetland) to review screenshot diffs, and optionally mention them to increase visibility (especially for design-driven updates)
 -   If a follow-up issue is needed during the PR review
     -   mention [@geospatialem](https://github.com/geospatialem), [@brittneytewks](https://github.com/brittneytewks), so a related issue can be created, estimated, and prioritized for an upcoming milestone
     -   provide context and details for the new issue(s) to better we prepare ourselves for future follow-up work
