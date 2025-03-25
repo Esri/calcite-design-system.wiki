@@ -16,9 +16,9 @@ npm run --workspace=@esri/calcite-components test:watch
 
 If your PWD is within a package's directory, e.g. `packages/calcite-components`, you can run NPM scripts for that package without the `--workspace` flag.
 
-However, make sure to always use the workspace flag when installing dependencies. This may not be necessary, but dependency hell is a scary place so better safe than sorry. Read the [[#dependencies]] section for more info.
+However, make sure to always use the workspace flag when installing dependencies. This may not be necessary, but dependency hell is a scary place so better safe than sorry. Read the [dependencies](#dependencies) section for more info.
 
-Many of the NPM scripts in the root `package.json` run turbo pipelines. See the [[#task-execution]] section for more info.
+Many of the NPM scripts in the root `package.json` run turbo pipelines. See the [task-execution](#task-execution) section for more info.
 
 > NOTE: In order to take advantage of Turbo's task execution, Calcite Component's `test` NPM script no longer has a baked in `build`. However, a `build` was added before the `test:watch` script, which is more commonly used by developers.
 
@@ -34,9 +34,9 @@ Turbo is a package-based monorepo tool that simplifies workspace dependency mana
 
 #### Lerna
 
-[Lerna](https://lerna.js.org/) is the O.G. monorepo management tool for Node, and is now maintained by the creators of [Nx](https://nx.dev/). Nx provides the build caching and task execution, while Lerna helps with versioning and publishing packages. Nx and Lerna are often used side-by side. Calcite uses Lerna as a dependency of [`release-please`'s node-workspace plugin](https://github.com/googleapis/release-please/blob/main/src/plugins/node-workspace.ts) and for [[#prereleases]]. However, Calcite uses Turbo instead of Nx for the caching and task execution.
+[Lerna](https://lerna.js.org/) is the O.G. monorepo management tool for Node, and is now maintained by the creators of [Nx](https://nx.dev/). Nx provides the build caching and task execution, while Lerna helps with versioning and publishing packages. Nx and Lerna are often used side-by side. Calcite uses Lerna as a dependency of [`release-please`'s node-workspace plugin](https://github.com/googleapis/release-please/blob/main/src/plugins/node-workspace.ts) and for [prereleases](#prereleases). However, Calcite uses Turbo instead of Nx for the caching and task execution.
 
-If Turbo adds the ability to generate a dependency graph between workspaces in Node, [a custom `release-please` plugin](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md#plugin-implementation) can be created to replace Lerna. This looks like [Turbo's only Node API](https://github.com/vercel/turbo/tree/main/packages/turbo-workspaces) for now. `release-please` would also need to add better support for [[#prereleases]] to fully remove Lerna from the repo.
+If Turbo adds the ability to generate a dependency graph between workspaces in Node, [a custom `release-please` plugin](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md#plugin-implementation) can be created to replace Lerna. This looks like [Turbo's only Node API](https://github.com/vercel/turbo/tree/main/packages/turbo-workspaces) for now. `release-please` would also need to add better support for [prereleases](#prereleases) to fully remove Lerna from the repo.
 
 #### Other options
 
@@ -150,7 +150,7 @@ The release CI consists of three GitHub Actions and three scripts.
 
 #### CI for next releases
 
-`next` releases happen in the `deploy-next.yml` GitHub Action, which runs on pushes to `main`. The Action runs the `isNextDeployable.ts` script to determine whether any fixes, feats, or breaking changes were installed since the most recent [[#git-tags]] (aka release). If there are deployable changes, Lerna versions the relevant packages and generates the new changelog entries.
+`next` releases happen in the `deploy-next.yml` GitHub Action, which runs on pushes to `main`. The Action runs the `isNextDeployable.ts` script to determine whether any fixes, feats, or breaking changes were installed since the most recent [git-tags](#git-tags) (aka release). If there are deployable changes, Lerna versions the relevant packages and generates the new changelog entries.
 
 The `syncLinkedPackageVersions.ts` executes after Lerna versions the packages. The script makes sure CCR's (and potentially other packages in the future) semver version isn't greater or less than CC's version. CCR's version is bumped to CC's version if it is behind. If CCR's version is greater, `next` releases **for all packages** will be blocked until CC's version catches up.
 
@@ -160,12 +160,12 @@ After versioning, a commit is created, which is tagged for each released package
 
 A `deploy-latest.yml` GitHub Action runs `release-please`, which creates the release PR and updates it when there are new deployable changes pushed to `main`. The PR contains the following changes:
 
-- new [[#changelog]] section and entries
+- new [changelog](#changelog) section and entries
 - version updates in `package.json` for the package itself and/or local dependencies which were updated
 - version updates in `.release-please-manifest.json`
 - version update in the CDN link in `packages/calcite-components/readme.md`
 
-After installing the PR, the Action creates [[#git-tags]] and [[#github-releases]] for each bumped package, and then deploys to NPM.
+After installing the PR, the Action creates [git-tags]] and [[#github-releases](#git-tags]] and [[#github-releases) for each bumped package, and then deploys to NPM.
 
 A `remove-prerelease-changelog-entries.yml` GitHub Action runs the `removePrereleaseChangelogEntries.ts` script every time `release-please` pushes changes to its branch. This ensures all `next`, `hotfix`, and `rc` changelog sections created by Lerna are removed before a dev installs the PR.
 
