@@ -28,7 +28,7 @@ Most component tokens use the following schema parts... [System](tokens-naming-s
 * `[state]` is only required when targeting styles of a sub-component or element within the component.
 * When a pattern is shared between related components a single token may be used.
 * If components are grouped in Figma they should share a design pattern. Tokens shared between these components should use the name of the top-level parent. Tokens defining only design decisions for a sub-elements of a specific component may use that specific component name.
-* Any tokens used in a component should be documented in the component they effect.
+* Any tokens used in a component should be documented in the component they affect.
 
 
 #### Stateful naming rules
