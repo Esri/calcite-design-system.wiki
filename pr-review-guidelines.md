@@ -50,6 +50,11 @@ Description:
 
 -   In addition to requesting a review on GitHub, the quickest way to get attention for your PR is to post a message in the [Core - Development Teams channel](https://teams.microsoft.com/l/channel/19%3A4f39d2df65734cf4a4a1843eea9aa040%40thread.skype/Core%20-%20Development?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true).
 -   Before starting a review on a ***non-draft*** PR (see [**Draft PRs**](#Draf+PRs) below), use the 👀 reaction to let others know the PR is being reviewed.
+  - If the review was requested via a Teams message, make sure to use one of the following reactions to indicate status:
+    - ⁠👀 reviewing
+    - ⁠✅ approved
+    - ⁠🛑 changes requested
+    - ⁠💬 commented
 
 ### Draft PRs
 
