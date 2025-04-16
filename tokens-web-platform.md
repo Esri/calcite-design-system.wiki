@@ -31,7 +31,8 @@ flowchart TD
     subgraph two
         token["`{calcite.core.color.neutral.blk.000}`"]
         tokenTransformer{{ Token Transformer }}
-        cssToken("--calcite-color-foreground-1: #ffffff;")
+        %% # is escaped as #35; see https://mermaid.js.org/syntax/flowchart.html#entity-codes-to-escape-characters
+        cssToken("--calcite-color-foreground-1: #35;ffffff;")
         token-->tokenTransformer-- global.css -->cssToken
     end
 ```
