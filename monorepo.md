@@ -104,6 +104,9 @@ Make the following changes once the PR is installed, which will ensure the relea
 
 1. Create a [GitHub release](#github-releases) using the git tag you created. The title should be the same as the git tag. The body can say: "Move package to the Calcite Design System monorepo"
 
+> [!NOTE]  
+> If a local dependency is added as a peer dependency, also include it as a dev dependency so `lerna` can keep them in sync.
+
 ## Releasing
 
 Calcite uses `release-please`, which creates release PRs that are automatically updated after pushes to the target branch using a [GitHub Action](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md#using-with-github-actions-and-lerna). `release-please` takes care of [changelog generation](https://github.com/googleapis/release-please/blob/main/docs/customizing.md#changelog-types), GitHub releases, git tags, and [package versioning](https://github.com/googleapis/release-please/blob/main/docs/customizing.md#versioning-strategies). `release-please` also has [plugins](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md#plugins) and [file updaters](https://github.com/googleapis/release-please/blob/main/docs/customizing.md#updating-arbitrary-files). Calcite uses the generic file updater to bump the Calcite Components CDN link version in the package's readme. A [manifest file](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md#configfile) in the root directory configures `release-please`, as well as JSON file with the current versions of the monorepo's packages. The version JSON file is automatically updated in the release PR, along with the versions in `package.json` files.
