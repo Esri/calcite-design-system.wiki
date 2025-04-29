@@ -4,9 +4,15 @@ tags: [tokens]
 
 # Tokens Testing
 
-## Global & Core
+## Core, Global, and Semantic tokens
 
-Snapshots of existing core and global tokens are kept in the `calcite-design-tokens` package. You can confirm current tokens by running `npm run test`.
+Snapshots of all tokens are kept in the `calcite-design-tokens` package. You can confirm current tokens by running `npm run test`.
+
+### Development workflow
+
+In the `design-tokens` package, run `npm run build:watch` in one terminal and `npm test` in another. This ensures changes to token sources are immediately built and tested.
+
+If you update tokens, snapshot tests will fail. This is expected because the snapshots no longer match the new tokens. After confirming your changes, run `npm run util:update-test-snapshots` to update the snapshot dataset. Be sure to commit the updated snapshots along with the token changes.
 
 ## Component Tokens
 
