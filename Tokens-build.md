@@ -41,6 +41,12 @@ These files are updated via the [Tokens Studio Figma plugin](https://tokens.stud
 
 This contains custom types from the build and extensions of `style-dictionary`.
 
+## `test`
+
+Contains snapshot tests for the tokens build output.
+
+For more details, see the [tokens testing guide](https://github.com/Esri/calcite-design-system/wiki/tokens-testing).
+
 # Additional resources
 
 * https://styledictionary.com/
