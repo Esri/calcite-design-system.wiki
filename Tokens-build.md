@@ -16,7 +16,7 @@ This page describes the structure of the design tokens build comprising of [`sty
 
 ## `build`
 
-Custom tooling to generate the tokens build. These are based on `style-dictionary` and `@tokens-studio/sd-transforms`, so most of the information needed can be acquired via those sites (see [#additional-resources] below), with the exception of:
+Custom tooling to generate the tokens build. These are based on `style-dictionary` and `@tokens-studio/sd-transforms`, so most of the information needed can be acquired via those sites (see [Additional resources](#additional-resources) below), with the exception of:
 
 * `overrides` – provides hooks to override built-in or 3rd-party utilities (e.g., preprocessors, transforms) if needed (e.g., preserve test snapshots for phased updates or to mitigate breaking changes)
 * `shared` – updated via preprocessors to store metadata prior to token merging for future reference
