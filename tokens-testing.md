@@ -10,7 +10,7 @@ Snapshots of all tokens are kept in the `calcite-design-tokens` package. You can
 
 ### Development workflow
 
-In the `design-tokens` package, run `npm run build:watch` in one terminal and `npm test` in another. This ensures changes to token sources are immediately built and tested.
+In the `design-tokens` package, run `npm run build:watch` in one terminal and `npm test:watch` in another. This ensures changes to token sources are immediately built and tested.
 
 ### Updating test snapshots
 
