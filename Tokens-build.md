@@ -60,3 +60,4 @@ For more details, see the [tokens testing guide](https://github.com/Esri/calcite
 # Notes
 
 * Use the provided APIs as much as possible
+* The order of transforms matters
