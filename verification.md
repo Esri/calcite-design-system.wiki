@@ -1,0 +1,31 @@
+---
+tags: [conventions]
+---
+
+# Verification
+When an issue has been given the `3 - installed` lifecycle label, the next step is for the Product Engineers (PEs) to verify that the installed code fulfills the acceptance criteria without introducing any new bugs or regressions.
+
+## Process
+Use this list as a general, but not exact, guideline for verifying issues.
+
+1. Read through the issue to gain an full understanding of the situation and look for any possible side affects.
+2. Test the original state, looking at the incorrect behavior and general behavior to be aware of the full context.
+3. Test the new state, ensuring the fix or feature is in place and meets the acceptance criteria. Additionally, look carefully for any regressions or bugs. Think critically about what else the change could affect. See the [testing new state](#testing-new-state) section for more details.
+4. Once verified, change the lifecycle label from `3 - installed` to `4 - verified` and ensure the correct milestone is assigned.
+5. Close the issue with a comment, providing what version it was verified with and as much context as possible. Typically, this may follow a format of "Verified with `X.X.X-next.XX` via {{CodePen URL}}" OR "Verified with `X.X.X-next.XX` locally" with the inclusion of a photo/video/GIF that shows the change.
+
+## Testing New State
+### Where to Test 
+There are a a few common methods used to test behavior changes:
+1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any requires code changes. 
+2. **Locally**: if CodePen is not a good environment for the situation, you can test changes with the [Component Demos] pages on the `dev` branch and include a photo/video in the closing comment that displays the change.
+3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using the `@next` version of Calcite. ~~This can be done by changing the `jsEsmLink` value in `src/apps/component-sample/resources/resources.ts` to `"https://cdn.jsdelivr.net/npm/@esri/calcite-components@next/dist/calcite/calcite.esm.js"`.~~ ***Actively working on this process, so instructions are on hold***.
+
+### Testing Checklist
+1. Using exclusively mouse interactions, test acceptance criteria and prior behavior.
+2. Using exclusively keyboard interactions, test acceptance criteria and prior behavior.
+3. Test for any possible regressions newly introduced bugs.
+4. When it might be affected, test with assistive technologies. For VM access, see [requesting a VM](https://devtopia.esri.com/WebGIS/calcite-design-system/wiki/Product-Engineer-FAQs#how-do-i-request-a-vm).
+5. If a new component property is introduced, ensure that the property has been added to the possible arguments configuration in the component's Storybook `stories.ts` file.
+6. For code refactoring changes with no intended change in behavior, there is no specific proof to display, but ensure that the component functions as expected without any regressions or bugs.
+
