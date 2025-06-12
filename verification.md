@@ -20,7 +20,7 @@ Use this list as a general, but not exact, guideline for verifying issues.
 There are a a few common methods used to test behavior changes:
 1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any requires code changes. 
 2. **Locally**: if CodePen is not a good environment for the situation, you can test changes with the [Component Demos] pages on the `dev` branch and include a photo/video in the closing comment that displays the change.
-3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using the `@next` version of Calcite. ~~This can be done by changing the `jsEsmLink` value in `src/apps/component-sample/resources/resources.ts` to `"https://cdn.jsdelivr.net/npm/@esri/calcite-components@next/dist/calcite/calcite.esm.js"`.~~ ***Actively working on this process, so instructions are on hold***.
+3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using the `@next` version of Calcite. Instructions on this process coming soon.
 
 ### Testing Checklist
 1. Using exclusively mouse interactions, test acceptance criteria and prior behavior.
