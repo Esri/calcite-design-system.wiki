@@ -30,6 +30,7 @@ The configuration for each design tokens platform (e.g., css, sass, es6) output 
 
 * The color configs (`light`/`dark`) are used as reference for other build utils (e.g., formats)
 * The `docs` and `js` outputs are considered internal and not supported from a public perspective
+* `index` output files are generated mainly for the `calcite-components` package and similar contexts
 
 ## `tokens`
 
