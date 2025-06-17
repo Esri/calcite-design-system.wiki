@@ -14,7 +14,7 @@ While it is possible to create a variable for each style property we need to bal
 
 Read more on the [full naming pattern schema](tokens-naming-schema). 
 
-Most component tokens use the following schema parts... [System](tokens-naming-schema#system) (calcite), [tier](tokens-naming-schema#tier) (web-platform), [component](tokens-naming-schema#component), [element](tokens-naming-schema#element), [type](tokens-naming-schema#type), [group](tokens-naming-schema#group), and [state](tokens-naming-schema#state). 
+Most component tokens use the following schema parts: [System](tokens-naming-schema#system) (calcite), [tier](tokens-naming-schema#tier) (web-platform), [component](tokens-naming-schema#component), [element](tokens-naming-schema#element), [type](tokens-naming-schema#type), [group](tokens-naming-schema#group), and [state](tokens-naming-schema#state). 
 
 ### Naming rules
 
