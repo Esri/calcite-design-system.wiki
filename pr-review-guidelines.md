@@ -43,7 +43,7 @@ Description:
 
     This PR adds in feature x which will make everything work flawlessly forever. 
 
-    deprecate(avatar): remove old unnecessary property 🗑️
+    deprecate(avatar): deprecate old unnecessary property 🗑️
 
 ⚠️ Make sure to always add the `deprecate` entry at the bottom of the PR body as shown above.
 
