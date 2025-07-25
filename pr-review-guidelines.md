@@ -17,7 +17,7 @@ This document aims to provide a set of guidelines to encourage developers to sub
             -   get confirmation to create a follow-up issue
 -   Documentation updates
     -   review and approve if everything looks good from an editorial perspective
-    -   mention [@geospatialem](https://github.com/geospatialem), [@DitwanP](https://github.com/DitwanP), or [@macandcheese](https://github.com/macandcheese) to review and ensure tone consistency
+    -   add the [`@Esri/calcite-pes` team](https://github.com/orgs/Esri/teams/calcite-pes) to review and ensure doc tone consistency
 -   If there are visual changes associated with a PR
     -   make sure to apply the `pr ready for screenshot tests` label
         -   if there are additional visual changes since the last screenshot test run, this label will need to be removed then added again to schedule another test run
