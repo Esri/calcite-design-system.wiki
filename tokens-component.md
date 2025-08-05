@@ -57,7 +57,7 @@ flowchart TD
 
     A1[Looking at a Calcite component's CSS file]
     A2[Looking at a Calcite component's Figma file]
-    B1[this component uses <a href="https://github.com/Esri/calcite-design-system/wiki/tokens-component#3-review-component-for-tokenizable-styles">tokenizable styles<sup>*</sup></a>]
+    B1[this component uses <a href="https://github.com/Esri/calcite-design-system/wiki/tokens-component#4-review-component-for-tokenizable-styles">tokenizable styles<sup>*</sup></a>]
     C1[this value is used many times and it would be very helpful to have a single variable representing this value.]
     D1[grouped components/elements share the design pattern/value]
     E2[these elements already have a token]
