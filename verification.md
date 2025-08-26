@@ -35,6 +35,6 @@ When testing/verifying new components, the process changes. Use the list below a
 
 1. Test the general functionality/behavior of the component.
 2. Compare styling/visual behavior with the final Figma specifications.
-3. Confirm the properties, attributes, and events are working as intended.
+3. Confirm the properties, attributes, methods, and events are working as intended.
 4. Make sure there are tests covering any required props/attributes.
 5. Have 1 or 2 other PEs do a pass over the component to reduce the changes of missing anything.
