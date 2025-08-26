@@ -29,3 +29,12 @@ There are a a few common methods used to test behavior changes:
 4. When it might be affected, test with assistive technologies. For VM access, see [requesting a VM](https://devtopia.esri.com/WebGIS/calcite-design-system/wiki/Product-Engineer-FAQs#how-do-i-request-a-vm).
 5. If a new component property is introduced, ensure that the property has been added to the possible arguments configuration in the component's Storybook `stories.ts` file.
 6. For code refactoring changes with no intended change in behavior, there is no specific proof to display, but ensure that the component functions as expected without any regressions or bugs.
+
+## Testing New Components
+When testing/verifying new components, the process changes. Use the list below as a general guide.
+
+1. Test the general functionality/behavior of the component.
+2. Compare styling/visual behavior with the final Figma specifications.
+3. Confirm the properties, attributes, and events are working as intended.
+4. Make sure there are tests covering any required props/attributes.
+5. Have 1 or 2 other PEs do a pass over the component to reduce the changes of missing anything.
