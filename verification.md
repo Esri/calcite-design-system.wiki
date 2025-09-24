@@ -5,10 +5,14 @@ tags: [conventions]
 # Verification
 When an issue has been given the `3 - installed` lifecycle label, the next step is for the Product Engineers (PEs) to verify that the installed code fulfills the acceptance criteria without introducing any new bugs or regressions.
 
+To view issues that are installed and need to be picked up for verification along with those assigned to yourself, use [this GitHub filter](https://github.com/Esri/calcite-design-system/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20label%3A%223%20-%20installed%22%20(no%3Aassignee%20OR%20assignee%3A%40me)):
+
+`sort:updated-desc is:issue is:open label:"3 - installed" (no:assignee OR assignee:@me)`
+
 ## Process
 Use this list as a general, but not exact, guideline for verifying issues.
 
-1. Remove the other PEs from the assignees so only you are assigned.
+1. Assign the issue to yourself.
 2. Read through the issue to gain an full understanding of the situation and look for any possible side affects.
 3. Test the original state, looking at the incorrect behavior and general behavior to be aware of the full context.
 4. Test the new state, ensuring the fix or feature is in place and meets the acceptance criteria. Additionally, look carefully for any regressions or bugs. Think critically about what else the change could affect. See the [testing new state](#testing-new-state) section for more details.
