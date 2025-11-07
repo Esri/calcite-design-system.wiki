@@ -5,7 +5,7 @@ tags: [conventions]
 # Verification
 When an issue has been given the `4 - installed` lifecycle label, the next step is for the Product Engineers (PEs) to verify that the installed code fulfills the acceptance criteria without introducing any new bugs or regressions.
 
-To view issues that are installed and need to be picked up for verification along with those assigned to yourself, use [this GitHub filter](https://github.com/Esri/calcite-design-system/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20label%3A%223%20-%20installed%22%20(no%3Aassignee%20OR%20assignee%3A%40me)):
+To view issues that are installed and need to be picked up for verification along with those assigned to yourself, use [this GitHub filter](https://github.com/Esri/calcite-design-system/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20label%3A%224%20-%20installed%22%20(no%3Aassignee%20OR%20assignee%3A%40me)):
 
 `sort:updated-desc is:issue is:open label:"4 - installed" (no:assignee OR assignee:@me)`
 
