@@ -3,11 +3,11 @@ tags: [conventions]
 ---
 
 # Verification
-When an issue has been given the `3 - installed` lifecycle label, the next step is for the Product Engineers (PEs) to verify that the installed code fulfills the acceptance criteria without introducing any new bugs or regressions.
+When an issue has been given the `4 - installed` lifecycle label, the next step is for the Product Engineers (PEs) to verify that the installed code fulfills the acceptance criteria without introducing any new bugs or regressions.
 
 To view issues that are installed and need to be picked up for verification along with those assigned to yourself, use [this GitHub filter](https://github.com/Esri/calcite-design-system/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20label%3A%223%20-%20installed%22%20(no%3Aassignee%20OR%20assignee%3A%40me)):
 
-`sort:updated-desc is:issue is:open label:"3 - installed" (no:assignee OR assignee:@me)`
+`sort:updated-desc is:issue is:open label:"4 - installed" (no:assignee OR assignee:@me)`
 
 ## Process
 Use this list as a general, but not exact, guideline for verifying issues.
@@ -16,13 +16,13 @@ Use this list as a general, but not exact, guideline for verifying issues.
 2. Read through the issue to gain an full understanding of the situation and look for any possible side affects.
 3. Test the original state, looking at the incorrect behavior and general behavior to be aware of the full context.
 4. Test the new state, ensuring the fix or feature is in place and meets the acceptance criteria. Additionally, look carefully for any regressions or bugs. Think critically about what else the change could affect. See the [testing new state](#testing-new-state) section for more details.
-5. Once verified, change the lifecycle label from `3 - installed` to `4 - verified` and ensure the correct milestone is assigned.
+5. Once verified, change the lifecycle label from `4 - installed` to `5 - verified` and ensure the correct milestone is assigned.
 6. Close the issue with a comment, providing what version it was verified with and as much context as possible. Typically, this may follow a format of "Verified with `X.X.X-next.XX` via {{CodePen URL}}" OR "Verified with `X.X.X-next.XX` locally" with the inclusion of a photo/video/GIF that shows the change.
 
 ## Testing New State
-### Where to Test 
+### Where to Test
 There are a a few common methods used to test behavior changes:
-1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any requires code changes. 
+1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any requires code changes.
 2. **Locally**: if CodePen is not a good environment for the situation, you can test changes with the [Component Demos](https://github.com/Esri/calcite-design-system/tree/3815a5094602de8bea0758cf159382fd16ad9aed/packages/calcite-components/src/demos) pages on the `dev` branch and include a photo/video in the closing comment that displays the change.
 3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using a `@next` version of Calcite. To do so, adjust the `@esri/calcite-components--internal-doc` version in the `package.json` file to a specific `"X.X.X.-next.XX"` version and run `npm install`. This will fetch the specified version of documentation and set the version for Component Samples. To revert, undo the version change in the `package.json` file and run `npm install` again.
 
