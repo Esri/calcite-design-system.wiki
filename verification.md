@@ -17,6 +17,9 @@ Use this list as a general, but not exact, guideline for verifying issues.
 3. Test the original state, looking at the incorrect behavior and general behavior to be aware of the full context.
 4. Test the new state, ensuring the fix or feature is in place and meets the acceptance criteria. Additionally, look carefully for any regressions or bugs. Think critically about what else the change could affect. See the [testing new state](#testing-new-state) section for more details.
 5. Once verified, change the lifecycle label from `4 - installed` to `5 - verified` and ensure the correct milestone is assigned.
+
+   <img width="641" height="208" alt="image" src="https://github.com/user-attachments/assets/45d7e6fd-b19e-4fc8-af4f-636955d465cb" />
+
 6. Close the issue with a comment, providing what version it was verified with and as much context as possible. Typically, this may follow a format of "Verified with `X.X.X-next.XX` via {{CodePen URL}}" OR "Verified with `X.X.X-next.XX` locally" with the inclusion of a photo/video/GIF that shows the change.
 
 ## Testing New State
@@ -25,6 +28,11 @@ There are a a few common methods used to test behavior changes:
 1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any requires code changes.
 2. **Locally**: if CodePen is not a good environment for the situation, you can test changes with the [Component Demos](https://github.com/Esri/calcite-design-system/tree/3815a5094602de8bea0758cf159382fd16ad9aed/packages/calcite-components/src/demos) pages on the `dev` branch and include a photo/video in the closing comment that displays the change.
 3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using a `@next` version of Calcite. To do so, adjust the `@esri/calcite-components--internal-doc` version in the `package.json` file to a specific `"X.X.X.-next.XX"` version and run `npm install`. This will fetch the specified version of documentation and set the version for Component Samples. To revert, undo the version change in the `package.json` file and run `npm install` again.
+    - Deploys are only triggered by merging `fix` and `feat` PRs. If your PR was a `documentation` PR, reference [Calcite repo's tags](https://github.com/Esri/calcite-design-system/tags). `Documentation` pr changes will only be reflected locally if `calcite-components` deployed afterwards. 
+
+      <img width="278" height="172" alt="image" src="https://github.com/user-attachments/assets/eb018a8d-3b42-458f-b075-ce0edc0759a7" />
+  
+
 
 ### Testing Checklist
 1. Using exclusively mouse interactions, test acceptance criteria and prior behavior.
@@ -33,6 +41,7 @@ There are a a few common methods used to test behavior changes:
 4. When it might be affected, test with assistive technologies. For VM access, see [requesting a VM](https://devtopia.esri.com/WebGIS/calcite-design-system/wiki/Product-Engineer-FAQs#how-do-i-request-a-vm).
 5. If a new component property is introduced, ensure that the property has been added to the possible arguments configuration in the component's Storybook `stories.ts` file.
 6. For code refactoring changes with no intended change in behavior, there is no specific proof to display, but ensure that the component functions as expected without any regressions or bugs.
+7. If impacted, test right to left languages.
 
 ## Testing New Components
 When testing/verifying new components, the process changes. Use the list below as a general guide.
