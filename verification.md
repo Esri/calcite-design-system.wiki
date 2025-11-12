@@ -28,11 +28,14 @@ There are a a few common methods used to test behavior changes:
 1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any requires code changes.
 2. **Locally**: if CodePen is not a good environment for the situation, you can test changes with the [Component Demos](https://github.com/Esri/calcite-design-system/tree/3815a5094602de8bea0758cf159382fd16ad9aed/packages/calcite-components/src/demos) pages on the `dev` branch and include a photo/video in the closing comment that displays the change.
 3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using a `@next` version of Calcite. To do so, adjust the `@esri/calcite-components--internal-doc` version in the `package.json` file to a specific `"X.X.X.-next.XX"` version and run `npm install`. This will fetch the specified version of documentation and set the version for Component Samples. To revert, undo the version change in the `package.json` file and run `npm install` again.
-    - Deploys are only triggered by merging `fix` and `feat` PRs. If your PR was a `documentation` PR, reference [Calcite repo's tags](https://github.com/Esri/calcite-design-system/tags). `Documentation` pr changes will only be reflected locally if `calcite-components` deployed afterwards. 
 
-      <img width="278" height="172" alt="image" src="https://github.com/user-attachments/assets/eb018a8d-3b42-458f-b075-ce0edc0759a7" />
-  
-
+> [!NOTE]
+Package deployments (available via NPM/CDN) are only triggered by merging commits that use the `fix` and `feat` conventional commit types. If the commit for the PR to be verified is not of one of these types, check if a Tag version is displayed at the top of the PR or refer to the [Calcite Repo Tags page](https://github.com/Esri/calcite-design-system/tags) to see if a Tag release has happened since the PR merge. See images below for examples of each method.
+> 
+> If the PR is not included in a release, verification can be done locally or be delayed until the next Tag release.
+> 
+> <img width="1168" height="76" alt="GitHub PR UI showing the release tag in the upper right-hand corner" src="https://github.com/user-attachments/assets/c91e6a6e-db43-4f87-9f2d-b1180b522c50" />
+> <img width="278" height="172" alt="GitHub Tags UI highlighting a recent Calcite Components package release" src="https://github.com/user-attachments/assets/eb018a8d-3b42-458f-b075-ce0edc0759a7" />
 
 ### Testing Checklist
 1. Using exclusively mouse interactions, test acceptance criteria and prior behavior.
