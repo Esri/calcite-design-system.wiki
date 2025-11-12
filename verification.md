@@ -54,3 +54,11 @@ When testing/verifying new components, the process changes. Use the list below a
 3. Confirm the properties, attributes, methods, and events are working as intended.
 4. Make sure there are tests covering any required props/attributes.
 5. Have 1 or 2 other PEs do a pass over the component to reduce the changes of missing anything.
+
+ 
+## Unexpected Behavior
+If you uncover unexpected behavior while verifying an issue:
+1. Verify this behavior wasn't happening prior to the PR merge.
+1. Tag the designer or developer who worked on the issue and discuss whether the behavior was expected.
+1. After verifying the behavior is unexpected and will be fixed, add a detailed comment in the issue summarizing the issue you observed and any conversations had outside of Github. Include CodePens/screenshots/recordings where applicable.
+1. Change the lifecycle label from 4 - installed to 2 - in development.
