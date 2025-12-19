@@ -42,15 +42,15 @@ A1[Calcite component]
 B1{has t9n source message file? i.e., messages.json}
 C1[add source file message.json]
 D1["remove string(s) in source message file<br>update string(s) in source message file<br>Add new string(s) in source message file"]
-E1[Install source file only into default branch]
-F1[messages sent for translations by t9nTeam]
-G1[messages sent for generate build translations by t9nTeam]
+E1[Install source file into default branch]
+F1[messages sent for translation by t9nTeam]
+G1[messages sent for generate build translation by t9nTeam]
 H1{Are translated message files installed in default branch?}
 I1{has useT9n controller implemented in component?}
 I2{has useT9n controller implemented in component?}
-J1[implement useT9n controller in component]
+K1[implement useT9n controller in component]
 J2[implement useT9n controller in component]
-K1[Access new message string in component via useT9n controller]
+J1[Access new message string in component via useT9n controller]
 K2[Access new message string in component via useT9n controller]
 L1[Install component code changes related to useT9n & message strings into default branch]
 M1{ verify if either of generate build translations or real translations are installed in default branch}
@@ -65,9 +65,9 @@ F1 --> H1
 G1 --> H1
 H1 -- Yes --> I1
 H1 -- No --> I2
-I1 -- Yes --> K1
+I1 -- Yes --> J1
+I1 -- No --> K1
 I2 -- Yes --> K2
-I1 -- No --> J1
 I2 -- No --> J2
 K2 --> M1
 J2 --> M1
