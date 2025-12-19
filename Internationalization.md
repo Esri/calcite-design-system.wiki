@@ -36,7 +36,7 @@ This pattern enables components to support built-in translations. In order to su
 5. Please refer to Calcite Translation Build Process attached below:
 ```mermaid
 flowchart TD
-%%{init: {'flowchart': {'rankSpacing': 100}}}%%
+%%{init: {'flowchart': {'rankSpacing': 80}}}%%
 
 A1[Calcite component]
 B1{has t9n source message file? i.e., messages.json}
