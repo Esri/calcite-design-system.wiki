@@ -35,46 +35,64 @@ This pattern enables components to support built-in translations. In order to su
    2. Should use an internal `messages` property and its type should correspond to the parent component's messages type as mentioned [here](https://qawebgis.esri.com/components/lumina/controllers/useT9n#sharing-strings-between-parent-and-sub-component).
 5. Please refer to Calcite Translation Build Process attached below:
 ```mermaid
-flowchart TD
-%%{init: {'flowchart': {'rankSpacing': 80}}}%%
+%%{ init: {
+           "flowchart": { 
+            "wrappingWidth": 320
+            }                
+           }
+}%%
 
-A1[Calcite component]
-B1{has t9n source message file? i.e., messages.json}
-C1[add source file message.json]
-D1["remove string(s) in source message file<br>update string(s) in source message file<br>Add new string(s) in source message file"]
-E1[Install source file into default branch]
-F1[messages sent for translation by t9nTeam]
-G1[messages sent for generate build translation by t9nTeam]
-H1{Are translated message files installed in default branch?}
-I1{has useT9n controller implemented in component?}
-I2{has useT9n controller implemented in component?}
-K1[implement useT9n controller in component]
-J2[implement useT9n controller in component]
-J1[Access new message string in component via useT9n controller]
-K2[Access new message string in component via useT9n controller]
-L1[Install component code changes related to useT9n & message strings into default branch]
-M1{ verify if either of generate build translations or real translations are installed in default branch}
+flowchart TD
+
+GENERATEBUILDNOTE[T9n team creates a PR with message files from generate build. After the installation of the said PR in the default branch, every supported locale will return English strings. Ex: PR <a href="https://github.com/Esri/calcite-design-system/pull/13087/files">13087</a> ]
+TRANSLATIONBUILDNOTE[T9n team creates a PR with translated strings. After the installation of the said PR in the default branch, every supported locale will return translated strings. Ex: PR <a href="https://github.com/Esri/calcite-design-system/pull/12311">12311</a> ]
+ERRORNOTE["Installing code changes related to the useT9n controller without either translated strings or generated build message files in the default branch will lead to runtime <a herf="https://github.com/Esri/calcite-design-system/pull/10360#discussion_r1768999794"> errors </a> in supported locales. Local testing must be done in the <code>en</code> locale only because other supported locales will be unavailable."]
+REMOVESTRINGNOTE[
+Strings removed from the source message file will be removed from all supported locale message files during the next translation build. Developers need not to wait for the translation build & install changes to see the effect of removed strings in the component.]
+
+A1[Calcite Component]
+B1{Does the component have a t9n source message file? i.e., messages.json}
+C1[&bull;Create a source message file with strings<br> &bull; Place the source file in the assets.<br> Ex: PR <a href="https://github.com/Esri/calcite-design-system/pull/10474">10474</a> ]
+D1["&bull;Remove strings in the source message file<br> &bull; Update strings in the source message file<br> &bull; Add new strings in the source message file <br/> Ex: <a href="https://github.com/Esri/calcite-design-system/pull/13065">13065</a>" ]
+E1[Install source file-related changes into the default branch]
+F1[T9n team initiates a translation build <br> Frequency: Monthly]
+G1[T9n team initiates a generate translation build <br> Frequency: Daily]
+H1{Are translated strings or generate build message files installed in the default branch?}
+I1{Has the useT9n controller been implemented in the component?}
+I2{Has the useT9n controller been implemented in the component?}
+K1[Implement the useT9n controller in the component]
+J2[Implement the useT9n controller in the component]
+J1[Access translated message strings in the component via the useT9n controller]
+K2[Access translated message strings in the component via the useT9n controller]
+L1[Install changes that use updated/new strings in component Ex: PR <a href="https://github.com/Esri/calcite-design-system/pull/13047">13047</a> ]
+M1{Verify if either generated build translations or translated strings are installed in the default branch }
 A1 --> B1
 B1 -- Yes --> D1
 B1 -- No --> C1
 D1 --> E1
+B1 ~~~ REMOVESTRINGNOTE
 C1 --> E1
 E1 --> F1
-E1 --> G1
-F1 --> H1
-G1 --> H1
+E1 --> G1 
+F1 --- TRANSLATIONBUILDNOTE --> H1
+G1 --- GENERATEBUILDNOTE --> H1
 H1 -- Yes --> I1
 H1 -- No --> I2
 I1 -- Yes --> J1
 I1 -- No --> K1
 I2 -- Yes --> K2
 I2 -- No --> J2
-K2 --> M1
-J2 --> M1
 J1 --> L1
 K1 --> L1
+K2 --- ERRORNOTE 
+J2 --- ERRORNOTE 
+ERRORNOTE --> M1
 M1 -- Yes --> L1
-M1 -- No --> N1[wait until either of generate build translations or real translations are installed in default branch]
+M1 -- No --> N1[Wait until either generated build translations or translated strings are installed in the default branch]
+
+%%{init: {'flowchart': {'rankSpacing': 150}}}%%
+classDef notes fill:#feff9c,color:#000000,text-align:justify;
+class GENERATEBUILDNOTE,ERRORNOTE,TRANSLATIONBUILDNOTE,REMOVESTRINGNOTE notes;
 ```
 
 #### Notes
