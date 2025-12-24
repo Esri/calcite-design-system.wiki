@@ -27,13 +27,13 @@ The following section covers how to add built-in translation support to componen
 
 This pattern enables components to support built-in translations. In order to support this, a component must:
 
-1. Implement the `useT9nController`. Please refer to [useT9n](https://qawebgis.esri.com/components/lumina/controllers/useT9n) doc for implementation specifications.
-2. Add the translation bundles as mentioned in [docs](https://qawebgis.esri.com/components/lumina/controllers/useT9n#_2-create-an-english-t9n-strings-file).
+1. Implement the `useT9nController`. Refer to [useT9n](https://qawebgis.esri.com/components/lumina/controllers/useT9n) doc for implementation specifications.
+2. Add the translation bundles as described in the [documentation](https://qawebgis.esri.com/components/lumina/controllers/useT9n#_2-create-an-english-t9n-strings-file).
 3. Add an appropriate E2E test by using the `t9n` common test helper.
-4. Internal components that support public t9n components
-   1. Do not have to implement the `useT9n` controller
-   2. Should use an internal `messages` property and its type should correspond to the parent component's messages type as mentioned [here](https://qawebgis.esri.com/components/lumina/controllers/useT9n#sharing-strings-between-parent-and-sub-component).
-5. Please refer to Calcite Translation Build Process attached below:
+4. For internal components that support public t9n components
+   1. Do not implement the `useT9n` controller
+   2. Use an internal `messages` property and its type should correspond to the parent component's messages type as described [here](https://qawebgis.esri.com/components/lumina/controllers/useT9n#sharing-strings-between-parent-and-sub-component).
+5. Refer to the Calcite Translation Build Process flowchart (attached below) for a comprehensive guide to implementing built-in translation.
 ```mermaid
 %%{ init: {
            "flowchart": { 
@@ -97,8 +97,9 @@ class GENERATEBUILDNOTE,ERRORNOTE,TRANSLATIONBUILDNOTE,REMOVESTRINGNOTE notes;
 
 #### Notes
 
-- The internal `messages` property should be used as the source of truth for translations in rendering.
+- The internal `messages` property should be used as the source of truth for translations during rendering.
 - List of supported locales can be found on our [Localization support page](https://developers.arcgis.com/calcite-design-system/localization/#locale-support).
 - Placeholders in message bundle strings should:
   - Use the following syntax: `{placeholder}` (e.g., `Hello {userName}, my old friend. 👋`).
-  - Have an expressive name to provide context regarding its use.
+  - Have expressive name to provide context regarding its use.
+- All Pull Requests related to t9n in Calcite Design System should follow [commit message format](https://github.com/Esri/calcite-design-system/blob/8a48508d1ed0edde2e7cade327d00db0df4150bd/CONTRIBUTING.md#commit-message-format).
