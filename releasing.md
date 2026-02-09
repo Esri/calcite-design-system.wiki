@@ -4,23 +4,24 @@ tags: [ci, release]
 
 # Releasing
 
-⚠️ To release, you **must have Admin privileges** for the [Calcite Design System](https://github.com/Esri/calcite-design-system) repository.
+⚠️ To release, you **must have administrative privileges 🔐** for the [Calcite Design System](https://github.com/Esri/calcite-design-system) repository.
 
-Releases occur on special release branches, following this pattern: `releases/YY.R{1,3}` where:
-  - YY is the last two digits of the year
-  - R{1,3} is the release cycle for that year
+## Branches
+Releases occur on special release branches, following the pattern: `releases/YY.R{1,3}` where:
+  - `YY` is the last two digits of the year
+  - `R{1,3}` is the release cycle for the year
 
 For example, `releases/26.R2` would be the branch for the second release in 2026.
 
 ## Monthly releases
 
-Before performing a scheduled release, check in with Franco and/or Kitty to see if there are any pull requests that need to be merged. Once they confirm readiness, follow the steps below. If you encounter errors or issues, refer to the [#troubleshooting](#troubleshooting) section for help.
+Before performing a scheduled release, check in with Franco and/or Kitty to confirm we are ready to release 🚀 **and** determine if there are any pull requests that need to be merged prior to starting the release process. Once they confirm readiness, follow the steps below. If you encounter errors or issues, refer to the [troubleshooting](#troubleshooting) section for help.
 
 ### Prevent merging pull requests
 
-When releasing during normal work hours, block PR merges while you're releasing. To do this (requires admin privileges):
+When running release we need to block PR merges to ensure new commits are not added to the code base or create merge conflicts when running release. To prevent pull requests from merging (requires administrative privileges 🔐):
 
-1. Notify the team via Teams in the `Core - Releases` 🔒 channel (use @channel for visibility).
+1. Notify Calcite team members via Teams in the `Core - Releases` 🔒 channel (use `@Core - Releases` for visibility 👀).
 2. Go to the repo settings -> "Branches".
 3. Under "Branch protection rules," edit the entry for `dev`.
 4. Under "Require approvals," change the number from 1 to 6 and save.
