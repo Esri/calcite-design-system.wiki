@@ -41,15 +41,16 @@ When it's time to release:
    - Ensure the changelog(s) and package versioning look correct.
    - Wait for a changelog-cleaning commit titled `docs: remove prerelease changelog entries` to be pushed **after** the most recent commit on the release branch. This is done by the `remove-prerelease-changelog-entries.yml` action, which runs automatically on changes to a release branch.
 6. Make sure all PR checks pass.
-7. Approve and merge the PR once all checks pass. You will need Admin privileges to override the 6-approval rule.
+7. Approve and merge the PR once all checks pass. You will need administrative privileges 🔐 to override the 6-approval rule.
 8. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
 9. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
+   - _Note_ sometimes the NPM site is cached, you can confirm via an incognito browser.
    - You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
      ```sh
      npm view @esri/calcite-components version
      ```
-10. Once the `Deploy Latest` workflow finishes, there should be a new PR with a cherry-pick of the release commit to `dev` to update the package version and changelog section.
-   - If the cherry-pick PR was not created successfully, do this manually by cherry-picking the release commit from the release branch to `dev` and creating a PR. If there are merge conflicts, accept the release-branch side.
+10. Once the `Deploy Latest` workflow finishes, there should be a new PR with a cherry-pick 🍒  of the release commit to `dev` to update the package version and changelog section.
+   - If the cherry-pick PR 🍒 was not created successfully, do this manually by cherry-picking the release commit from the release branch to `dev` and creating a PR. If there are merge conflicts, accept the release-branch side.
         ```sh
         git checkout -b ci/cherry-pick-release-commits origin/dev
         git cherry-pick origin/<release-branch>
@@ -57,15 +58,15 @@ When it's time to release:
         ```
 11. Review and merge the cherry-pick PR.
 12. Change the `dev` branch's required approvals back to 1 and save (see [#prevent-merging-pull-requests](#prevent-merging-pull-requests)).
-13. Notify the team via Teams that merging is now unblocked in the initial `Core - Releases` message from earlier.
+13. Notify the team via the initial Teams thread in the `Core - Releases` channel created earlier that merging is now unblocked.
 
-See the [#troubleshooting](#troubleshooting) section if something went wrong, or reach out to Franco for help.
+Refer to the [#troubleshooting](#troubleshooting) section if something went wrong, or reach out to Franco for assistance and Kitty for coordination and communications.
 
 ### Troubleshooting
 
 If a release is unsuccessful, try the following steps:
 
-1. Find the workflow run for the release [here](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml), and view the logs to find the error message.
+1. Find the workflow run for the release in the [`deploy-latest.yml` action](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml), and view the logs to find the error message.
 2. Fix the error. In some cases, you can resolve the issue with a temporary solution, then fix the CI after the release is completed. For example, if a generated file breaks the release due to an unclean working tree, build locally and submit a PR with the updated file. This avoids time pressure when determining a permanent fix. Reach out to Franco if a solution isn't clear.
 3. Once the PR with the fix is merged, make sure the new workflow run passes.
 4. **IMPORTANT:** If the new release appears in [GitHub releases](https://github.com/Esri/calcite-design-system/releases) but not on NPM, you'll need to release locally. This means the error involved publishing to NPM, which happens after releases and tags are created on GitHub. To release locally, run:
@@ -80,8 +81,8 @@ If anything else comes up, please reach out to Franco for help.
 
 `next` releases are useful for testing incoming changes between releases. They are [released by the CI](monorepo.md#ci-for-next-releases) after 'deployable' commits are merged to `dev`. A deployable commit is:
 
-1. a commit of type `feat` or `fix`
-2. a commit that introduces a breaking change
+1. A commit of type `feat` or `fix`
+2. A commit that introduces a breaking change
 
 To disable `next` releases, set the `NEXT_RELEASE_ENABLED` GitHub Secret to anything but `true`. To manually release `next`, run the following commands from the monorepo's root directory on the `dev` branch:
 
@@ -112,19 +113,19 @@ git tag -a "@esri/calcite-components-react@1.2.3" -m "@esri/calcite-components-r
 
 ## Patch releases
 
-For patch releases, fixes are merged on `dev` then cherry-picked onto the corresponding release branch to be patched. Once a fix is pushed to a release branch, it triggers the release workflow, which creates and updates a release PR for the patch. Otherwise, the steps are the same as a [normal release](#release-steps).
+For patch releases, fixes are merged on `dev` then cherry-picked 🍒 onto the corresponding release branch to be patched. Once a fix is pushed to a release branch, it triggers the release workflow, which creates and updates a release PR for the patch. Otherwise, the steps are the same as a [normal release](#release-steps).
 
 Best practices for limiting regressions and releasing patches when necessary:
 
 ### Prior to release
 
 - When merging big items, author(s) should:
-  - Notify Kitty, Brittney, and/or Franco of the proposed changes in advance so they can keep [key stakeholders](https://confluencewikidev.esri.com/display/Calcite/Calcite+Stakeholders) in the loop.
+  - Notify Kitty and/or Franco of the proposed changes in advance so they can keep [key stakeholders](https://confluencewikidev.esri.com/display/Calcite/Calcite+Stakeholders) in the loop.
   - Post in the internal channel (Core - Releases 🔒) and public channel ([Announcements and Releases](https://teams.microsoft.com/l/channel/19%3aa47484dba35c4e4e859b0857f4d103db%40thread.skype/Announcements%2520and%2520Releases?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) to watch for issues related to the changes. This should happen after the item's PR is merged and `next` is deployed so users can start testing early.
 
 ### Scheduling
 
-- The soonest a patch release can occur after a release should be coordinated with Kitty, Brittney, and Franco. A timeline and coordination help ensure stability, while allowing time for users to find other regressions so multiple patch releases aren't needed.
+- The soonest a patch release can occur after a release should be coordinated with Kitty and Franco. A timeline and coordination help ensure stability, while allowing time for users to find other regressions so multiple patch releases aren't needed.
 - Once a patch release is needed, notify the public channel ([Calcite Components](https://teams.microsoft.com/l/channel/19%3afd15b51dacd24e70895ec1218a54ae06%40thread.skype/Calcite%2520Components?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d)) about the known issues and plans for an incoming patch release.
 - Check in daily with the team in the internal release channel about known issues, reported regressions, and fix statuses.
 - Remind the team two days before and the day of the scheduled patch release to make sure everything is included.
