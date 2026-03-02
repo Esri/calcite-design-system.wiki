@@ -59,7 +59,20 @@ Description:
 
 ### Draft PRs
 
-PRs in a draft state should not be reviewed unless explicitly asked to. This is done to minimize time focusing on code that might change.
+Draft PRs are intended for iteration and refinement before formal team review.
+
+PRs in draft state should not be reviewed unless explicitly requested. This helps avoid spending time on code that is still evolving.
+
+#### Author checklist before requesting review
+
+Before marking a PR as ready for review:
+
+- Run an initial review with GitHub Copilot to catch obvious issues or improvement opportunities
+- Address relevant CI failures
+- Ensure the PR description clearly explains intent and scope
+
+> [!IMPORTANT]  
+> Use your best judgment when reviewing Copilot comments. Some suggestions may not align with our tech stack, best practices, or conventions.
 
 ### Comments
 
