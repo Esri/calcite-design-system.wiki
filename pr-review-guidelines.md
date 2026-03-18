@@ -80,7 +80,7 @@ When commenting, it is crucial to provide the (PR) author with the priority/cont
 
 Use the following syntax to shed light on the type of comment:
 
--   `Nitpick`: minor adjustments that shouldn't prevent merging
+-   `Nit`: minor adjustments that shouldn't prevent merging
 -   `Suggestion`: alternative approach that shouldn't prevent merging
 -   `Sidenote`: a relevant note that is not critical to the reviewed PR (should either stem a discussion or an issue/PR to follow-up)
 -   `Typo`: address typographical errors (these should be fixed before merging)
