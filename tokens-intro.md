@@ -8,9 +8,7 @@ Why are you reading this introduction? You're likely on this page because you ar
 
 ## What are Design Tokens?
 
-**Design tokens encapsulate essential visual elements such as colors, typography, spacing and more.** They provide a powerful solution to standardizing, documenting, and reusing shared design decisions and providing those visual interface elements as data exported for each unique supported context, also called a **platform**.
-
-In the ever-expanding global digital ecosystem, designing and maintaining user interfaces that resonate across diverse geographical, technological, and spacial contexts is a formidable task. Design systems grapple with the ever more complex need for consistency and documentation of design patterns.
+Design tokens are the building blocks of design - they represent decisions like color, spacing, shadow, and opacity. Design tokens encourage consistency across experiences, reinforce accessibility within components, and support rich theming and customization.
 
 ### Design tokens improve
 
@@ -35,13 +33,13 @@ Component tokens currently only exist in Calcite Components because that was the
 flowchart LR
     value2-->coreToken
     cssToken1-->cssToken2
-    globalToken-->transformer
+    semanticToken-->transformer
 
     subgraph transformer
         tokenTransformer{{ Token Transformer }}
         cssToken1("--calcite-color-foreground-1: ffffff;")
         cssToken2("--calcite-button-background-color: var(--calcite-color-foreground-1);")
-        tokenTransformer -- global.css --> cssToken1
+        tokenTransformer -- semantic.css --> cssToken1
     end
 
     subgraph coreToken[Core]
@@ -54,10 +52,10 @@ flowchart LR
         scale1(scale: 000)
     end
 
-    subgraph globalToken[Global]
+    subgraph semanticToken[Semantic]
         value2("value: {calcite.core.color.neutral.blk.000}")
         system2(system: calcite)
-        tier2(tier: global)
+        tier2(tier: semantic)
         type2(type: color)
         group2(group: foreground)
         scale2(scale: 1)
@@ -67,12 +65,12 @@ flowchart LR
 ```mermaid
 flowchart LR
     componentToken(COMPONENT TOKEN)
-    globalToken(GLOBAL TOKEN)
+    semanticToken(SEMANTIC TOKEN)
     coreToken(CORE TOKEN)
     raw(RAW VALUE)
     
-    componentToken --> globalToken
-    globalToken --> coreToken
+    componentToken --> semanticToken
+    semanticToken --> coreToken
     coreToken --> raw
 ```
 
@@ -88,4 +86,4 @@ A composite token is a map of string values representing a complex token like `S
 
 ## Token documentation
 
-Global and core token documentation is generated via the TokenTransformer for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens are documented via JSDocs style comments in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](tokens-documentation)
+Semantic and core token documentation is generated via the TokenTransformer for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens are documented via JSDocs style comments in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](tokens-documentation)
