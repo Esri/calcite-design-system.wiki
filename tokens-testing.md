@@ -4,7 +4,7 @@ tags: [tokens]
 
 # Tokens Testing
 
-## Core, Global, and Semantic tokens
+## Core and Semantic tokens
 
 Snapshots of all tokens are kept in the `calcite-design-tokens` package. You can confirm current tokens by running `npm run test`.
 
