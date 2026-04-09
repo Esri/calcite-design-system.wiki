@@ -6,12 +6,12 @@ tags: [tokens]
 
 Design tokens should be self documenting through their [naming schema](tokens-intro#naming-tokens), however it is often important to include additional details useful to customers and contributors. 
 
-## Global & Semantic tokens
+## Semantic tokens
 
 Additional details can be added to a token's optional `description` property in `calcite-design-tokens.
 
 ```yml
-name: "calcite.global.color.foreground.1"
+name: "calcite.semantic.color.foreground.1"
 description: "Usually defines the default background color of neutral components."
 ```
 
