@@ -8,7 +8,7 @@ tags: [tokens]
 
 Component tokens define design pattern decisions at the component level. They meet user requirements for a clear and useful component theming and overrides. 
 
-While it is possible to create a variable for each style property we need to balance customization with scale and maintainability. Allowing customer white-labeling that makes Calcite Components feel like a part of their apps while maintaining the underlying Calcite design patterns. To this end, all component tokens should reference/fallback to semantic and global tokens.
+While it is possible to create a variable for each style property we need to balance customization with scale and maintainability. Allowing customer white-labeling that makes Calcite Components feel like a part of their apps while maintaining the underlying Calcite design patterns. To this end, all component tokens should reference/fallback to semantic and semantic tokens.
 
 ## Naming Pattern
 
@@ -190,7 +190,7 @@ calcite-button {
 
 ### Expanded example
 
-But in most cases, static values are an anti-pattern and instead these overrides should reference other global, semantic, and component tokens.
+But in most cases, static values are an anti-pattern and instead these overrides should reference other semantic and component tokens.
 
 ```css
 /* mycomponent */
@@ -213,7 +213,7 @@ Every component token should be documented at the top of the component CSS file 
 
 ## Shared tokens 
 
-In some edge-cases we do not want to create unique tokens for a component and instead adhere to the design pattern defined by a parent or global token.
+In some edge-cases we do not want to create unique tokens for a component and instead adhere to the design pattern defined by a parent or semantic token.
 
 ```mermaid
 flowchart TD
@@ -280,7 +280,7 @@ The most common token styles are colors, shadow, and radius. However some compon
 
 ### 5. Update component SCSS to use CSS variable tokens
 
-`[property]: var([component-token], var([global-token/fallback]));`
+`[property]: var([component-token], var([semantic-token/fallback]));`
 
 Sometimes it's useful to utilize `-internal-` domain tokens. These are not considered official Calcite Design Tokens and are for developer convenience. If a pattern is observed in `-internal-` tokens. Bring it up to the team for consideration to be move to a Calcite Design Token. [Read more about internal tokens here](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started#internal-variables).
 
