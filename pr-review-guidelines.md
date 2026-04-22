@@ -10,24 +10,24 @@ This document aims to provide a set of guidelines to encourage developers to sub
 
 -   Automated dependency updates -- these are typically straightforward
     and only require approval before merging.
-    -   if a check is failing
+    -   If a check is failing
         -   if it's something impacted by your changes, please address the failure in order to help the PR move along
         -   if it's something complicated, needs more time or is related to test instability, comment on the PR about any findings and bring this up in the core channel, where we will either
             -   provide assistance or
             -   get confirmation to create a follow-up issue
 -   Documentation updates
     -   review and approve if everything looks good from an editorial perspective
-    -   add the [`Esri/calcite-pes` team](https://github.com/orgs/Esri/teams/calcite-pes) to review and ensure doc tone consistency
+    -   assign the [`Esri/calcite-pes`](https://github.com/orgs/Esri/teams/calcite-pes) group to review and ensure doc tone consistency
 -   If there are visual changes associated with a PR
     -   make sure to apply the `pr ready for screenshot tests` label
         -   if there are additional visual changes since the last screenshot test run, this label will need to be removed then added again to schedule another test run
-    -   assign add the [`Esri/calcite-designers` team](https://github.com/orgs/Esri/teams/calcite-designers) to review screenshot diffs, and optionally mention them to increase visibility (especially for design-driven updates)
+    -   assign the [`Esri/calcite-designers`](https://github.com/orgs/Esri/teams/calcite-designers) group to review screenshot diffs, and optionally mention them to increase visibility (especially for design-driven updates)
     -   except for false-positives, please wait for review before accepting new or updated screenshots (for non–design-driven updates)
 -   If a follow-up issue is needed during the PR review
-    -   mention [`Esri/calcite-pes` team](https://github.com/orgs/Esri/teams/calcite-pes) so a related issue can be created, estimated, and prioritized for an upcoming milestone
+    -   tag the [`Esri/calcite-pes`](https://github.com/orgs/Esri/teams/calcite-pes) group in a comment so a related issue can be created, estimated, and prioritized for an upcoming milestone
     -   provide context and details for the new issue(s) to better we prepare ourselves for future follow-up work
 -   If PR checks are failing unexpectedly
-    -   reach out in the [Core -- General Teams channel](https://teams.microsoft.com/l/channel/19%3Ae82c6c80246d4e9f8eb7339e4d677b60%40thread.skype/Core%20-%20General?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) about this and cc [@jcfranco](https://github.com/jcfranco).
+    -   reach out in the [Core - General Teams channel](https://teams.microsoft.com/l/channel/19%3Ae82c6c80246d4e9f8eb7339e4d677b60%40thread.skype/Core%20-%20General?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) about this and cc [@jcfranco](https://github.com/jcfranco).
 
 ## Deprecation PRs
 When a pull request is strictly intended to deprecate an existing feature or component, use the `deprecate` commit type. This type is reserved for noting changes under the "Deprecations" section of the changelog.
@@ -35,6 +35,8 @@ When a pull request is strictly intended to deprecate an existing feature or com
 If deprecations are part of a broader change, such as introducing a new `feat` or making a `fix`, a `deprecate` entry can be added to the bottom of the PR body following the format described in the [release-please documentation](https://github.com/googleapis/release-please#what-if-my-pr-contains-multiple-fixes-or-features).
 
 ### Example
+
+```text
 PR title: 
 
     feat(avatar): add in an awesome new feature ✨
@@ -44,6 +46,7 @@ Description:
     This PR adds in feature x which will make everything work flawlessly forever. 
 
     deprecate(avatar): deprecate old unnecessary property 🗑️
+```
 
 ⚠️ Make sure to always add the `deprecate` entry at the bottom of the PR body as shown above.
 
