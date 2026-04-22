@@ -27,7 +27,7 @@ This document aims to provide a set of guidelines to encourage developers to sub
     -   mention [`Esri/calcite-pes` team](https://github.com/orgs/Esri/teams/calcite-pes) so a related issue can be created, estimated, and prioritized for an upcoming milestone
     -   provide context and details for the new issue(s) to better we prepare ourselves for future follow-up work
 -   If PR checks are failing unexpectedly
-    -   reach out in the [Core -- General Teams channel](https://teams.microsoft.com/l/channel/19%3Ae82c6c80246d4e9f8eb7339e4d677b60%40thread.skype/Core%20-%20General?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) about this and cc [@benelan](https://github.com/benelan) and/or [@jcfranco](https://github.com/jcfranco).
+    -   reach out in the [Core -- General Teams channel](https://teams.microsoft.com/l/channel/19%3Ae82c6c80246d4e9f8eb7339e4d677b60%40thread.skype/Core%20-%20General?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) about this and cc [@jcfranco](https://github.com/jcfranco).
 
 ## Deprecation PRs
 When a pull request is strictly intended to deprecate an existing feature or component, use the `deprecate` commit type. This type is reserved for noting changes under the "Deprecations" section of the changelog.
