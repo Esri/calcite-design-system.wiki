@@ -2,8 +2,6 @@
 tags: [dev, pull request, pr, review, conventions]
 ---
 
-# PR Review Guidelines
-
 This document aims to provide a set of guidelines to encourage developers to submit more pull request (PR) reviews. Adhering to the guidelines will improve the consistency and quality of our code and make sure we are all on the same page.
 
 ### Types of PR reviews and suggested workflows
