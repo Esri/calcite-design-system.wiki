@@ -6,7 +6,7 @@
 
 [Naming Schema](tokens-naming-schema)
 
-[Global & Semantic Tokens](tokens-global-and-semantic)
+[Semantic Tokens](tokens-semantic)
 
 [Tokens on the web platform](tokens-web-platform)
 
