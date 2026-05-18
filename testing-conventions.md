@@ -56,3 +56,28 @@ Console warnings can end up polluting the build output messaging that makes it m
 If you notice that a test fails intermittently during local or CI test runs, it is unstable and must be skipped to avoid holding up test runs, builds and deployments.
 
 To skip a test, use the `skip` method that's available on [tests, or suites](https://jestjs.io/docs/en/api#methods) and submit a pull request. Once that's done, please create a follow-up issue by [choosing](https://github.com/Esri/calcite-design-system/issues/new/choose) the unstable test template and filling it out.
+
+
+## Browser mode guidelines
+
+<img alt="status" src="https://img.shields.io/badge/status-draft-yellow?style=for-the-badge">
+
+### Accessing elements for tests
+
+Use the following to determine whether you use a [locator](https://vitest.dev/api/browser/locators) or query the DOM directly in your test:
+
+* use locators when testing user interactions
+* use DOM queries when testing the component’s API
+
+> [!NOTE] 
+> Depending on the test, both can still be used
+
+### Determining coverage
+
+* Make sure test focuses on the high level fix/feature
+* Existing coverage can be omitted in focused tests
+  * For example, if there's a test covering when an event is emitted, a test focusing on another aspect does not need to assert on the event
+* Unless dealing with event-related state, use [`vi.waitUntil`](https://vitest.dev/api/vi.html#vi-waituntil) to assert on visual/DOM state, otherwise, explicitly wait on events
+
+### Expected code paths
+  
