@@ -14,7 +14,7 @@ tags: [tips, tricks, dev]
 
     Just remember to [restore it to its previous state](https://github.com/Esri/calcite-design-system/pull/10904/commits/49ba00e42482639d798cd13c623d7de781a99436) after troubleshooting and before merging. 😅
 
-2. You can use [Chromatic's build permalinks](https://www.chromatic.com/docs/permalinks/) to directly share your Storybook builds for wider testing.
+2. You can use [Chromatic's permalinks](https://www.chromatic.com/docs/permalinks/) to directly share your Storybook builds for wider testing.
 
 3. To be able to use `npm link` our packages with vite builds, make sure to add the following to `vite.config.ts`:
 
