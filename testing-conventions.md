@@ -80,4 +80,6 @@ Use the following to determine whether you use a [locator](https://vitest.dev/ap
 * Unless dealing with event-related state, use [`vi.waitUntil`](https://vitest.dev/api/vi.html#vi-waituntil) to assert on visual/DOM state, otherwise, explicitly wait on events
 
 ### Expected code paths
+
+Tests need to be deterministic, so avoid adding code to handle an incomplete state (e.g., handling missing shadow root when querying internal elements). These cases should be strict and fail.
   
