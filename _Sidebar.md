@@ -44,7 +44,6 @@
 
 ## Documentation & Content Standards
 * **[Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions)**
-* **[Documentation Tooling](https://github.com/Esri/calcite-design-system/wiki/doc-tooling)**
 * **[General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources)**
 * **[PR Review Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Review-Guidelines)**
 * **[Verification](https://github.com/Esri/calcite-design-system/wiki/verification)**
