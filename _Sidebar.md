@@ -42,7 +42,7 @@
 
 ## Documentation & Content Standards
 * **[Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions)**
-* **[Doc Tooling](https://github.com/Esri/calcite-design-system/wiki/doc-tooling)**
+* **[Documentation Tooling](https://github.com/Esri/calcite-design-system/wiki/doc-tooling)**
 * **[Wiki Conventions](https://github.com/Esri/calcite-design-system/wiki/wiki-conventions)**
 * **[General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources)**
 * **[Coding Conventions](https://github.com/Esri/calcite-design-system/wiki/coding-conventions)**
