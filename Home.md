@@ -7,7 +7,7 @@ Below you can find links to all the pages in the wiki grouped by category.
 ### 🛠️ Engineering Workflow & Tooling
 Core repo structure, configuration, package handling, CI, and troubleshooting guidance for developers.
 - [Monorepo](https://github.com/Esri/calcite-design-system/wiki/monorepo) — How the repository is organized and how packages fit together.
-- [Global Config](https://github.com/Esri/calcite-design-system/wiki/global-config) — Shared repo configuration and cross-package defaults.
+- [Global Config](https://github.com/Esri/calcite-design-system/wiki/global-config) — Information on `calciteCofig` global.
 - [Coding Conventions](https://github.com/Esri/calcite-design-system/wiki/coding-conventions) — Code style and conventions.
 - [Testing Conventions](https://github.com/Esri/calcite-design-system/wiki/testing-conventions) — Testing and quality practices.
 - [Patching Packages](https://github.com/Esri/calcite-design-system/wiki/patching-packages) — Workflows for fixing and updating package dependencies.
@@ -15,7 +15,7 @@ Core repo structure, configuration, package handling, CI, and troubleshooting gu
 - [GitHub Secrets](https://github.com/Esri/calcite-design-system/wiki/github-secrets) — Secure secret management and GitHub Actions guidance.
 - [Troubleshoot Build Errors](https://github.com/Esri/calcite-design-system/wiki/troubleshoot-build-errors) — Common build failures and how to fix them.
 - [Tips and Tricks](https://github.com/Esri/calcite-design-system/wiki/tips-and-tricks) — General tips and tricks for development and testing.
-- [NPM FAQ](https://github.com/Esri/calcite-design-system/wiki/npm-faq) — Common package manager questions and repo-specific answers.
+- [NPM FAQ](https://github.com/Esri/calcite-design-system/wiki/npm-faq) — Common package manager questions.
 - [Wiki Conventions](https://github.com/Esri/calcite-design-system/wiki/wiki-conventions) — Working with the wiki locally in VS Code.
 
 ### 🖌️ Styling & Pattern Guidance
