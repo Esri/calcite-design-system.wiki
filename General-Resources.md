@@ -2,8 +2,6 @@
 tags: [development, resources]
 ---
 
-# General Resources
-
 This is a list of conceptual resources that may be helpful in the development of Calcite Components. Please feel free to add to this list!
 
 ## General
