@@ -2,8 +2,6 @@
 tags: [conventions]
 ---
 
-# Coding Conventions
-
 This is a living document defining our best practices and reasoning for authoring Calcite Components.
 
 ## General Guidelines
