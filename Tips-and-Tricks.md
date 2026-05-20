@@ -2,7 +2,7 @@
 tags: [tips, tricks, dev]
 ---
 
-# Tips
+# Tips and Tricks
 
 1. For speedier CI test troubleshooting, you can update the `include` prop under the `test` object in `vite.config.ts` to only run a specific suite (see [example](https://github.com/Esri/calcite-design-system/pull/10904/commits/53179ed08891867a0951202681b497ee2b69f703)). 
 
