@@ -4,13 +4,15 @@
 ## Engineering Workflow & Tooling
 * **[Monorepo](https://github.com/Esri/calcite-design-system/wiki/monorepo)**
 * **[Global Config](https://github.com/Esri/calcite-design-system/wiki/global-config)**
+* **[Coding Conventions](https://github.com/Esri/calcite-design-system/wiki/coding-conventions)**
+* **[Testing Conventions](https://github.com/Esri/calcite-design-system/wiki/testing-conventions)**
 * **[Patching Packages](https://github.com/Esri/calcite-design-system/wiki/patching-packages)**
-* **[NPM FAQ](https://github.com/Esri/calcite-design-system/wiki/npm-faq)**
 * **[Continuous Integration](https://github.com/Esri/calcite-design-system/wiki/continuous-integration)**
 * **[GitHub Secrets](https://github.com/Esri/calcite-design-system/wiki/github-secrets)**
 * **[Troubleshoot Build Errors](https://github.com/Esri/calcite-design-system/wiki/troubleshoot-build-errors)**
-* **[Verification](https://github.com/Esri/calcite-design-system/wiki/verification)**
 * **[Tips and Tricks](https://github.com/Esri/calcite-design-system/wiki/tips-and-tricks)**
+* **[NPM FAQ](https://github.com/Esri/calcite-design-system/wiki/npm-faq)**
+* **[Wiki Conventions](https://github.com/Esri/calcite-design-system/wiki/wiki-conventions)**
 
 ## Styling & Pattern Guidance
 * **[Styling Conventions](https://github.com/Esri/calcite-design-system/wiki/styling-conventions)**
@@ -43,11 +45,9 @@
 ## Documentation & Content Standards
 * **[Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions)**
 * **[Documentation Tooling](https://github.com/Esri/calcite-design-system/wiki/doc-tooling)**
-* **[Wiki Conventions](https://github.com/Esri/calcite-design-system/wiki/wiki-conventions)**
 * **[General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources)**
-* **[Coding Conventions](https://github.com/Esri/calcite-design-system/wiki/coding-conventions)**
 * **[PR Review Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Review-Guidelines)**
-* **[Testing Conventions](https://github.com/Esri/calcite-design-system/wiki/testing-conventions)**
+* **[Verification](https://github.com/Esri/calcite-design-system/wiki/verification)**
 
 ## Release, Planning & Quality
 * **[Releasing](https://github.com/Esri/calcite-design-system/wiki/releasing)**
