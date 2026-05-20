@@ -2,8 +2,6 @@
 tags: [tooling]
 ---
 
-# Doc tooling
-
 Our current internal documentation setup is confusing and unergonomic. We have
 content in the `conventions` directory and Wikis in three separate repos, making
 it unclear where documentation needs to go. I did a lot of research and found a
