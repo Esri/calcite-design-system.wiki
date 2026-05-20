@@ -52,7 +52,6 @@ Accessibility rules, ARIA usage, and UX considerations to ensure inclusive compo
 ### 📚 Documentation & Content Standards
 Standards for writing, reviewing, and organizing docs and wiki content.
 - [Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions) — How Calcite docs should be written.
-- [Documentation Tooling](https://github.com/Esri/calcite-design-system/wiki/doc-tooling) — Tooling that supports Calcite documentation.
 - [General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources) — General documentation resources.
 - [PR Review Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Review-Guidelines) — Review expectations and processes.
 - [Verification](https://github.com/Esri/calcite-design-system/wiki/verification) — Release validation and repo verification workflows.
