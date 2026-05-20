@@ -16,6 +16,7 @@ Core repo structure, configuration, package handling, CI, and troubleshooting gu
 - [Troubleshoot Build Errors](https://github.com/Esri/calcite-design-system/wiki/troubleshoot-build-errors) — Common build failures and how to fix them.
 - [Tips and Tricks](https://github.com/Esri/calcite-design-system/wiki/tips-and-tricks) — General tips and tricks for development and testing.
 - [NPM FAQ](https://github.com/Esri/calcite-design-system/wiki/npm-faq) — Common package manager questions and repo-specific answers.
+- [Wiki Conventions](https://github.com/Esri/calcite-design-system/wiki/wiki-conventions) — Working with the wiki locally in VS Code.
 
 ### 🖌️ Styling & Pattern Guidance
 Design and CSS patterns, interaction guidance, and component behavior notes.
@@ -52,7 +53,6 @@ Accessibility rules, ARIA usage, and UX considerations to ensure inclusive compo
 Standards for writing, reviewing, and organizing docs and wiki content.
 - [Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions) — How Calcite docs should be written.
 - [Documentation Tooling](https://github.com/Esri/calcite-design-system/wiki/doc-tooling) — Tooling that supports Calcite documentation.
-- [Wiki Conventions](https://github.com/Esri/calcite-design-system/wiki/wiki-conventions) — Internal wiki writing standards.
 - [General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources) — General documentation resources.
 - [PR Review Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Review-Guidelines) — Review expectations and processes.
 - [Verification](https://github.com/Esri/calcite-design-system/wiki/verification) — Release validation and repo verification workflows.
