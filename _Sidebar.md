@@ -1,4 +1,4 @@
-## 🏠 Home
+## Home
 * **[Home](https://github.com/Esri/calcite-design-system/wiki/Home)**
 
 ## Engineering Workflow & Tooling
