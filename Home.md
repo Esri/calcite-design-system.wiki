@@ -1,5 +1,3 @@
-<img width="1188" height="297" alt="Calcite LinkedIn banner-1" src="https://github.com/user-attachments/assets/13222750-a818-4fc0-8deb-0f1a6c3d61b7" />
-
 ## Welcome to the Calcite Design System Wiki
 
 This wiki is a developer resource for component guidance, accessibility, process documentation, design tokens, and repo workflows for he Calcite Design System. It serves as a central reference for implementation details, guidance, and workflows for contributors.
