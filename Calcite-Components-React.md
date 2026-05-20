@@ -2,8 +2,6 @@
 tags: [react]
 ---
 
-# Calcite Components React
-
 These are notes from a Dev Office Hours lightning talk.
 
 A set of React components that wrap Calcite Components.
