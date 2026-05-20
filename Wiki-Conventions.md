@@ -2,8 +2,6 @@
 tags: [docs, conventions, tooling]
 ---
 
-# Wiki conventions
-
 This GitHub Wiki is used for engineering related internal documentation. The wiki is primarily set up for usage through VSCode, but there are a variety other developer tooling options available.
 
 ## VSCode setup
