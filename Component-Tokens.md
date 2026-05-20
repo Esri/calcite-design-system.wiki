@@ -1,1 +1,0 @@
-Moved to https://github.com/Esri/calcite-design-system/wiki/tokens-component.
