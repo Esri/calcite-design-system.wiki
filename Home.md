@@ -7,7 +7,7 @@ Below you can find links to all the pages in the wiki grouped by category.
 ### 🛠️ Engineering Workflow & Tooling
 Core repo structure, configuration, package handling, CI, and troubleshooting guidance for developers.
 - [Monorepo](https://github.com/Esri/calcite-design-system/wiki/monorepo) — How the repository is organized and how packages fit together.
-- [Global Config](https://github.com/Esri/calcite-design-system/wiki/global-config) — Information on `calciteCofig` global.
+- [Global Config](https://github.com/Esri/calcite-design-system/wiki/global-config) — Details on `calciteCofig` global.
 - [Coding Conventions](https://github.com/Esri/calcite-design-system/wiki/coding-conventions) — Code style and conventions.
 - [Testing Conventions](https://github.com/Esri/calcite-design-system/wiki/testing-conventions) — Testing and quality practices.
 - [Patching Packages](https://github.com/Esri/calcite-design-system/wiki/patching-packages) — Workflows for fixing and updating package dependencies.
@@ -23,7 +23,7 @@ Design and CSS patterns, interaction guidance, and component behavior notes.
 - [Styling Conventions](https://github.com/Esri/calcite-design-system/wiki/styling-conventions) — CSS patterns and styling guidance.
 - [CSS Transitions](https://github.com/Esri/calcite-design-system/wiki/css-transitions) — Best practices for animation and transitions.
 - [Restricting User Input](https://github.com/Esri/calcite-design-system/wiki/Restricting-user-input) — Input validation and UX restrictions.
-- [ItemHidden Property](https://github.com/Esri/calcite-design-system/wiki/itemHidden-Property) — Hidden content and accessibility semantics.
+- [ItemHidden Property](https://github.com/Esri/calcite-design-system/wiki/itemHidden-Property) — Details on the `itemHidden` property.
 - [What Happens When You Scale Vector-Based Icons](https://github.com/Esri/calcite-design-system/wiki/What-Happens-When-You-Scale-Vector-Based-Icons) — Icon scaling guidance.
 - [Internationalization](https://github.com/Esri/calcite-design-system/wiki/Internationalization) — Localization and internationalization considerations.
 
