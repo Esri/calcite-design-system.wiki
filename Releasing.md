@@ -2,8 +2,6 @@
 tags: [ci, release]
 ---
 
-# Releasing
-
 ⚠️ To release, you **must have administrative privileges 🔐** for the [Calcite Design System](https://github.com/Esri/calcite-design-system) repository.
 
 ## Branches
