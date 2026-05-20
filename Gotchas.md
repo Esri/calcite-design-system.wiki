@@ -2,8 +2,6 @@
 tags: [gotchas, dev]
 ---
 
-# Gotchas
-
 ## DOM
 
 ### Directly setting value on a native input doesn't always achieve the same result as typing into it
