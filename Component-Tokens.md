@@ -2,8 +2,6 @@
 tags: [tokens]
 ---
 
-# Component Tokens
-
 ## The Goal
 
 Component tokens define design pattern decisions at the component level. They meet user requirements for a clear and useful component theming and overrides. 
