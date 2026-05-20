@@ -61,14 +61,16 @@ deprecate(avatar): deprecate old unnecessary property 🗑️
 
 ### Reviewing
 
-- In addition to requesting a review on GitHub, the quickest way to get attention for your PR is to post a message in the [Core - Development Teams channel](https://teams.microsoft.com/l/channel/19%3A4f39d2df65734cf4a4a1843eea9aa040%40thread.skype/Core%20-%20Development?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true).
-- Before starting a review on a **_non-draft_** PR (see [**Draft PRs**](#draft-prs) below), use the 👀 reaction to let others know the PR is being reviewed.
-- If the review was requested via a Teams message, use one of the following reactions to indicate status:
-  - ⁠👀 reviewing
-  - ⁠✅ approved
-  - ⁠🛑 changes requested
-  - ⁠💬 commented
+When requesting a review, follow the below guidelines to ensure an efficient and effective review:
 
+1. Open the PR as a Draft
+2. Follow the [Author checklist before requesting review](#author-checklist-before-requesting-review)
+3. Mark the PR as ready for review and request a review from either:
+    - A specific reviewer based on GitHub suggestions, Git Blame for the changed files, your knowledge, or the [Areas of Focus page](https://confluencewikidev.esri.com/display/Calcite/Areas+of+focus)
+    - The `@Esri/calcite-devs` group when unsure of a specific reviewer, or in addition to a specific reviewer to increase visibility 
+
+Rely on GitHub notifications/emails to ensure you are aware of review requests and group mentions. If you are not receiving notifications, adjust your GitHub notification settings and reach out in the [Core - General Teams channel](https://teams.microsoft.com/l/channel/19%3Ae82c6c80246d4e9f8eb7339e4d677b60%40thread.skype/Core%20-%20General?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) if assistance is needed.
+  
 ### Draft PRs
 
 Draft PRs are intended for iteration and refinement before formal team review.
