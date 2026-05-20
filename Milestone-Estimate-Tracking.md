@@ -2,8 +2,6 @@
 tags: [ci, triage]
 ---
 
-# Milestone Estimate Tracking
-
 Calcite uses [estimate labels](https://github.com/Esri/calcite-design-system/labels?q=estimate)
 to predict how much time an issue will take, which improves the accuracy of
 milestone planning. The [`track-milestone-estimates.yml`](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/track-milestone-estimates.yml)
