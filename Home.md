@@ -1,6 +1,6 @@
 ## Welcome to the Calcite Design System Wiki
 
-This wiki is a developer resource for component guidance, accessibility, process documentation, design tokens, and repo workflows for he Calcite Design System. It serves as a central reference for implementation details, guidance, and workflows for contributors.
+This wiki serves as a developer resource for component guidance, accessibility, process documentation, design tokens, and repo workflows for the Calcite Design System.
 
 Below you can find links to all the pages in the wiki grouped by category.
 
