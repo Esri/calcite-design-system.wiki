@@ -7,7 +7,7 @@ Below you can find links to all the pages in the wiki grouped by category.
 ### 🛠️ Engineering Workflow & Tooling
 Core repo structure, configuration, package handling, CI, and troubleshooting guidance for developers.
 - [Monorepo](https://github.com/Esri/calcite-design-system/wiki/monorepo) — How the repository is organized and how packages fit together.
-- [Global Config](https://github.com/Esri/calcite-design-system/wiki/global-config) — Details on `calciteCofig` global.
+- [Global Config](https://github.com/Esri/calcite-design-system/wiki/global-config) — Details on `calciteConfig` global.
 - [Coding Conventions](https://github.com/Esri/calcite-design-system/wiki/coding-conventions) — Code style and conventions.
 - [Testing Conventions](https://github.com/Esri/calcite-design-system/wiki/testing-conventions) — Testing and quality practices.
 - [Patching Packages](https://github.com/Esri/calcite-design-system/wiki/patching-packages) — Workflows for fixing and updating package dependencies.
