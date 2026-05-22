@@ -67,8 +67,8 @@ Use the following to determine whether you use a [locator](https://vitest.dev/ap
 * use locators when testing user interactions
 * use DOM queries when testing the component’s API
 
-> [!NOTE] 
-> Depending on the test, both can still be used
+> [!NOTE]
+> These are general guidelines, not strict rules. Depending on the test, both approaches can still be used. Prefer whatever keeps the test simpler to maintain while remaining stable.
 
 ### Determining coverage
 
