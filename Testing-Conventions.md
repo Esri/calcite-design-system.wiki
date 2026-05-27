@@ -88,3 +88,14 @@ Whenever possible, use one of the semantic [locators provided by Vitest](https:/
 
 Tests need to be deterministic, so avoid adding code to handle an incomplete state (e.g., handling missing shadow root when querying internal elements). These cases should be strict and fail.
   
+### Isolated testing
+
+In certain edge cases, tests might need to run in complete isolation to ensure coverage. For example, a test may need lazy-loading and custom element registration to occur in a clean environment.
+
+These tests should have their own files using the following naming scheme:
+
+```
+<component>.<test-case>.isolated.browser.e2e.tsx
+```
+
+This ensures the test runs in its own iframe with a clean environment.
