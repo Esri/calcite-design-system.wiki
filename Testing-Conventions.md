@@ -70,6 +70,13 @@ Use the following to determine whether you use a [locator](https://vitest.dev/ap
 > [!NOTE]
 > These are general guidelines, not strict rules. Depending on the test, both approaches can still be used. Prefer whatever keeps the test simpler to maintain while remaining stable.
 
+#### Locators
+
+Whenever possible, use one of the semantic [locators provided by Vitest](https://vitest.dev/api/browser/locators) instead of querying by CSS selector with `getBySelector`.
+
+> [!NOTE]
+> `getBySelector` is a [custom locator](https://vitest.dev/api/browser/locators.html#custom-locators) added to ease migration of Node E2E tests, which are selector based.
+
 ### Determining coverage
 
 * Make sure test focuses on the high level fix/feature
