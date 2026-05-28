@@ -11,6 +11,7 @@ Core repo structure, configuration, package handling, CI, and troubleshooting gu
 - [Coding Conventions](https://github.com/Esri/calcite-design-system/wiki/coding-conventions) — Code style and conventions.
 - [Testing Conventions](https://github.com/Esri/calcite-design-system/wiki/testing-conventions) — Testing and quality practices.
 - [Patching Packages](https://github.com/Esri/calcite-design-system/wiki/patching-packages) — Workflows for fixing and updating package dependencies.
+- [Deprecation Guidance](https://github.com/Esri/calcite-design-system/wiki/Deprecation-Guidance) - Documenting deprecations and appropriate removal targets.
 - [Continuous Integration](https://github.com/Esri/calcite-design-system/wiki/continuous-integration) — CI practices and automation for Calcite.
 - [GitHub Secrets](https://github.com/Esri/calcite-design-system/wiki/github-secrets) — Secure secret management and GitHub Actions guidance.
 - [Troubleshoot Build Errors](https://github.com/Esri/calcite-design-system/wiki/troubleshoot-build-errors) — Common build failures and how to fix them.
