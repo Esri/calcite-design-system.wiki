@@ -7,6 +7,7 @@
 * **[Coding Conventions](https://github.com/Esri/calcite-design-system/wiki/coding-conventions)**
 * **[Testing Conventions](https://github.com/Esri/calcite-design-system/wiki/testing-conventions)**
 * **[Patching Packages](https://github.com/Esri/calcite-design-system/wiki/patching-packages)**
+* **[Deprecation Guidance](https://github.com/Esri/calcite-design-system/wiki/Deprecation-Guidance)**
 * **[Continuous Integration](https://github.com/Esri/calcite-design-system/wiki/continuous-integration)**
 * **[GitHub Secrets](https://github.com/Esri/calcite-design-system/wiki/github-secrets)**
 * **[Troubleshoot Build Errors](https://github.com/Esri/calcite-design-system/wiki/troubleshoot-build-errors)**
