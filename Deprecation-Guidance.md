@@ -36,4 +36,4 @@ These are general guidelines and may vary depending on impact, migration complex
 | --- | --- | --- | --- |
 | Component | `5.0` | `7.0` | Components should generally remain available for at least 2 major release cycles |
 | Component API | `5.0` | `6.0` | APIs are typically removed in the closest or next major release depending on timing and impact |
-| Design token | `5.0` | `6.0` or `7.0` | Token removals depend on migration impact and adoption |
+| Design token | `4.0` | `5.0` or `6.0` | Token removals depend on migration impact and adoption |
