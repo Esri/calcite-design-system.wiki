@@ -99,3 +99,46 @@ These tests should have their own files using the following naming scheme:
 ```
 
 This ensures the test runs in its own iframe with a clean environment.
+
+### Typing
+
+* Leverage generics in DOM APIs to preserve semantics.
+  
+    ```ts
+    const { el } = await mount(
+      <calcite-panel>
+        <div id="some-el">Some content</div>
+      </calcite-panel>
+    );
+
+    const someEl = document.querySelector<HTMLDivElement>("#some-el"); // typed as HTMLDivElement | null
+    ```
+
+> [!NOTE]
+> TypeScript properly infers the element type when querying by tag.
+
+* Use the [non-null assertion operator](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-) when an element is known to exist, such as elements provided by the test setup and queried directly after mount.
+
+    ```ts
+    const { el } = await mount(
+      <calcite-panel>
+        <div id="some-el">Some content</div>
+      </calcite-panel>
+    );
+
+    const someEl = el.querySelector<HTMLDivElement>("#some-el")!; // typed as HTMLDivElement
+    ```
+
+
+* Avoid defensive code in tests. It can make deterministic setup issues harder to catch.
+
+    ```ts
+    const { el } = await mount(
+      <calcite-panel>
+        <div id="some-el">Some content</div>
+      </calcite-panel>
+    );
+
+    const someEl = el.querySelector<HTMLDivElement>("#some-el")!;
+    someEl.parentElement!.disabled = true; // contrived example to demonstrate non-null assertion
+    ```
