@@ -10,5 +10,11 @@ Case in point: `calcite-input-number`.  `<input type="number">` used standalone 
 
 <img width="1016" height="765" alt="Native Number Input Incomplete Value Illustration" src="https://github.com/user-attachments/assets/1d84ecc1-189a-4301-a56f-f2b902f83a45" />
 
+## Events
 
+### Canceling pointer events prevents mouse events from emitting
 
+The [following CodePen](https://codepen.io/jcfranco/pen/xbgRVxd?editors=1000) demonstrates how cancelation affects related mouse events.
+
+> [!CAUTION]
+> Avoid canceling (`preventDefault()`) pointer events in components, as doing so can prevent related mouse events from being emitted.
