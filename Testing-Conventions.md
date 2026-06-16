@@ -24,6 +24,9 @@ You don't have to worry about writing visual regression tests. We cover those au
 
 ## Writing Tests
 
+> [!IMPORTANT]
+> New tests should be added as browser mode tests instead. [Vitest's browser mode is being prioritized](https://github.com/Esri/calcite-design-system/issues/11268) to help move away from Puppeteer/Node tests. 
+
 ### Helpers and utilities
 
 There are helpers and utilities to make testing common workflows easier. [`commonTests.ts`](https://github.com/Esri/calcite-design-system/blob/main/src/packages/calcite-components/tests/commonTests.ts) contains common tests that you can import and use for your component. For example, every component should have an [`accessible`](https://github.com/Esri/calcite-design-system/blob/35f5aaf165b54d3f139e1ff2978a7c0246a0bf69/src/tests/commonTests.ts#L48-L62) test. To use the test in your component, import the helper and assert that the component is accessible.
@@ -55,6 +58,20 @@ If you notice that a test fails intermittently during local or CI test runs, it 
 
 To skip a test, use the `skip` method that's available on [tests, or suites](https://jestjs.io/docs/en/api#methods) and submit a pull request. Once that's done, please create a follow-up issue by [choosing](https://github.com/Esri/calcite-design-system/issues/new/choose) the unstable test template and filling it out.
 
+### Determining Coverage
+
+* Make sure the test focuses on the high level fix or feature.
+* Existing coverage can be omitted from focused tests.
+  * For example, if another test already verifies that an event is emitted, a test focused on a different behavior does not need to assert on that event.
+* Unless validating event driven state, use [`vi.waitUntil`](https://vitest.dev/api/vi.html#vi-waituntil) to assert on visual or DOM state. Otherwise, explicitly wait for the relevant event.
+* Make sure tests fail when they should so bugs are not missed. Some options:
+  1. Write the test first, then implement the fix or feature until the test passes.
+  2. Once the test passes, temporarily comment out or revert the fix or feature and verify the test fails.
+  3. Copy the test to `dev` and verify it fails there as well.
+
+### Expected code paths
+
+Tests need to be deterministic, so avoid adding code to handle an incomplete state (e.g., handling missing shadow root when querying internal elements). These cases should be strict and fail.
 
 ## Browser mode guidelines
 
@@ -76,18 +93,7 @@ Whenever possible, use one of the semantic [locators provided by Vitest](https:/
 
 > [!NOTE]
 > `getBySelector` is a [custom locator](https://vitest.dev/api/browser/locators.html#custom-locators) added to ease migration of Node E2E tests, which are selector based.
-
-### Determining coverage
-
-* Make sure test focuses on the high level fix/feature
-* Existing coverage can be omitted in focused tests
-  * For example, if there's a test covering when an event is emitted, a test focusing on another aspect does not need to assert on the event
-* Unless dealing with event-related state, use [`vi.waitUntil`](https://vitest.dev/api/vi.html#vi-waituntil) to assert on visual/DOM state, otherwise, explicitly wait on events
-
-### Expected code paths
-
-Tests need to be deterministic, so avoid adding code to handle an incomplete state (e.g., handling missing shadow root when querying internal elements). These cases should be strict and fail.
-  
+ 
 ### Isolated testing
 
 In certain edge cases, tests might need to run in complete isolation to ensure coverage. For example, a test may need lazy-loading and custom element registration to occur in a clean environment.
