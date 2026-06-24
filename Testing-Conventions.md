@@ -29,7 +29,9 @@ You don't have to worry about writing visual regression tests. We cover those au
 
 ### Helpers and utilities
 
-There are helpers to make testing common workflows easier. [`commonTests.ts`](https://github.com/Esri/calcite-design-system/blob/dev/src/packages/components/tests/commonTests/browser/index.ts) contains helpers for common tests that you can import and use for your component. For example, every component should have an [`accessible`](https://github.com/Esri/calcite-design-system/blob/dev/src/tests/commonTests/browser/accessible.ts) test. To use the test in your component, import the helper and assert that the component is accessible.
+There are helpers and utilities to make testing common workflows easier. 
+
+[`commonTests.ts`](https://github.com/Esri/calcite-design-system/blob/dev/src/packages/components/tests/commonTests/browser/index.ts) contains helpers for common tests that you can import and use for your component. For example, every component should have an [`accessible`](https://github.com/Esri/calcite-design-system/blob/dev/src/tests/commonTests/browser/accessible.ts) test. To use the test in your component, import the helper and assert that the component is accessible.
 
 ```ts
 import { accessible } from "../../tests/commonTests/browser";
