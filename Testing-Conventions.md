@@ -29,23 +29,23 @@ You don't have to worry about writing visual regression tests. We cover those au
 
 ### Helpers and utilities
 
-There are helpers and utilities to make testing common workflows easier. [`commonTests.ts`](https://github.com/Esri/calcite-design-system/blob/main/src/packages/calcite-components/tests/commonTests/browser/index.ts) contains common tests that you can import and use for your component. For example, every component should have an [`accessible`](https://github.com/Esri/calcite-design-system/blob/dev/src/tests/commonTests/browser/accessible.ts#L48-L62) test. To use the test in your component, import the helper and assert that the component is accessible.
+There are helpers to make testing common workflows easier. [`commonTests.ts`](https://github.com/Esri/calcite-design-system/blob/dev/src/packages/components/tests/commonTests/browser/index.ts) contains helpers for common tests that you can import and use for your component. For example, every component should have an [`accessible`](https://github.com/Esri/calcite-design-system/blob/dev/src/tests/commonTests/browser/accessible.ts) test. To use the test in your component, import the helper and assert that the component is accessible.
 
 ```ts
-import { accessible } from "../../tests/commonTests";
+import { accessible } from "../../tests/commonTests/browser";
 
 describe("accessible", () => {
-  accessible(`<calcite-example>${content}</calcite-example>`));
+  accessible(() => mount(<calcite-example />));
 });
 ```
 
 ```ts
-import { accessible } from "../../tests/commonTests";
+import { accessible } from "../../tests/commonTests/browser";
 
 describe("accessible", () => {
-  describe("default", () => accessible(`<calcite-other-example>${content}</calcite-other-example>`));
+  describe("default", () => accessible(() => mount(<calcite-other-example />));
 
-  describe("other mode", () => accessible(`<calcite-other-example mode="other">${content}</calcite-other-example>`));
+  describe("other mode", () => accessible(() => mount(<calcite-other-example mode="other" />));
 });
 ```
 
