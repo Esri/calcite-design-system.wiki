@@ -29,14 +29,28 @@ You don't have to worry about writing visual regression tests. We cover those au
 
 ### Helpers and utilities
 
-There are helpers and utilities to make testing common workflows easier. [`commonTests.ts`](https://github.com/Esri/calcite-design-system/blob/main/src/packages/calcite-components/tests/commonTests.ts) contains common tests that you can import and use for your component. For example, every component should have an [`accessible`](https://github.com/Esri/calcite-design-system/blob/35f5aaf165b54d3f139e1ff2978a7c0246a0bf69/src/tests/commonTests.ts#L48-L62) test. To use the test in your component, import the helper and assert that the component is accessible.
+There are helpers and utilities to make testing common workflows easier. [`commonTests.ts`](https://github.com/Esri/calcite-design-system/blob/main/src/packages/calcite-components/tests/commonTests/browser/index.ts) contains common tests that you can import and use for your component. For example, every component should have an [`accessible`](https://github.com/Esri/calcite-design-system/blob/dev/src/tests/commonTests/browser/accessible.ts#L48-L62) test. To use the test in your component, import the helper and assert that the component is accessible.
 
-```js
+```ts
 import { accessible } from "../../tests/commonTests";
 
-it("is accessible", async () =>
+describe("accessible", () => {
   accessible(`<calcite-example>${content}</calcite-example>`));
+});
 ```
+
+```ts
+import { accessible } from "../../tests/commonTests";
+
+describe("accessible", () => {
+  describe("default", () => accessible(`<calcite-other-example>${content}</calcite-other-example>`));
+
+  describe("other mode", () => accessible(`<calcite-other-example mode="other">${content}</calcite-other-example>`));
+});
+```
+
+> [!IMPORTANT]
+> Each common test should have a parent `describe` block. When using the same helper more than once, wrap each configuration in its own `describe` block. This avoids name clashes because test helpers use fixed names for internal tests and groups.
 
 Here is an example of the helper test usage in [`accordion.e2e.ts`](https://github.com/Esri/calcite-design-system/blob/35f5aaf165b54d3f139e1ff2978a7c0246a0bf69/src/components/accordion/accordion.e2e.ts#L16).
 
