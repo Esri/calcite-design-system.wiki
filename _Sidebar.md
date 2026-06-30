@@ -24,7 +24,7 @@
 * **[Internationalization](https://github.com/Esri/calcite-design-system/wiki/Internationalization)**
 
 ## Design Tokens
-* **[Introduction](https://github.com/Esri/calcite-design-system/wiki/tokens-intro)**
+* **[Introduction](https://github.com/Esri/calcite-design-system/wiki/tokens-introduction)**
 * **[Getting Started](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started)**
 * **[Naming Schema](https://github.com/Esri/calcite-design-system/wiki/tokens-naming-schema)**
 * **[Semantic Tokens](https://github.com/Esri/calcite-design-system/wiki/tokens-semantic)**
