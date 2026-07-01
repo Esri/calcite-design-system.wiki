@@ -17,7 +17,7 @@ Core repo structure, configuration, package handling, CI, and troubleshooting gu
 - [Troubleshoot Build Errors](https://github.com/Esri/calcite-design-system/wiki/troubleshoot-build-errors) — Common build failures and how to fix them.
 - [Tips and Tricks](https://github.com/Esri/calcite-design-system/wiki/tips-and-tricks) — General tips and tricks for development and testing.
 - [NPM FAQ](https://github.com/Esri/calcite-design-system/wiki/npm-faq) — Common package manager questions.
-- [Issue Verification](https://github.com/Esri/calcite-design-system/wiki/verification) — Issue verification workflow.
+- [Issue Verification](https://github.com/Esri/calcite-design-system/wiki/issue-verification) — Issue verification workflow.
 - [Wiki Conventions](https://github.com/Esri/calcite-design-system/wiki/wiki-conventions) — Working with the wiki locally in VS Code.
 
 ### 🖌️ Styling & Pattern Guidance
