@@ -13,7 +13,7 @@
 * **[Troubleshoot Build Errors](https://github.com/Esri/calcite-design-system/wiki/troubleshoot-build-errors)**
 * **[Tips and Tricks](https://github.com/Esri/calcite-design-system/wiki/tips-and-tricks)**
 * **[NPM FAQ](https://github.com/Esri/calcite-design-system/wiki/npm-faq)**
-* **[Issue Verification](https://github.com/Esri/calcite-design-system/wiki/verification)**
+* **[Issue Verification](https://github.com/Esri/calcite-design-system/wiki/issue-verification)**
 * **[Wiki Conventions](https://github.com/Esri/calcite-design-system/wiki/wiki-conventions)**
 
 ## Styling & Pattern Guidance
