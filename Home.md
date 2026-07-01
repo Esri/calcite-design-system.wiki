@@ -55,7 +55,7 @@ Standards for writing, reviewing, and organizing docs and wiki content.
 - [Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions) — How Calcite docs should be written.
 - [General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources) — General documentation resources.
 - [PR Review Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Review-Guidelines) — Review expectations and processes.
-- [Verification](https://github.com/Esri/calcite-design-system/wiki/verification) — Release validation and repo verification workflows.
+- [Issue Verification](https://github.com/Esri/calcite-design-system/wiki/verification) — Issue verification workflow.
 
 ### 🚀 Release, Planning & Quality
 Release and planning guidance, with notes on estimation and common pitfalls.
