@@ -58,7 +58,7 @@ When testing/verifying new components, the process changes. Use the list below a
 ## Missing Criteria or Unexpected Behavior (bounce back)
 During verification, if you find acceptance criteria are not met or there is unexpected behavior, follow the steps below:
 
-> [!INFO]
+> [!NOTE]
 > The `bounce back` label indicates that work has been done (merged), but more work is needed to be verified and completed. It helps quickly identify the issue's state, allowing for easier and more successful planning when moving issues in/out of milestones.
 
 1. Investigate if the behavior was present prior to the PR merge.
