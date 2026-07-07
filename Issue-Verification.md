@@ -55,9 +55,22 @@ When testing/verifying new components, the process changes. Use the list below a
 5. Have 1 or 2 other PEs do a pass over the component to reduce the changes of missing anything.
 
  
-## Unexpected Behavior
-If you uncover unexpected behavior while verifying an issue:
-1. Verify this behavior wasn't happening prior to the PR merge.
-1. Tag the designer or developer who worked on the issue and discuss whether the behavior was expected.
-1. After verifying the behavior is unexpected and will be fixed, add a detailed comment in the issue summarizing the issue you observed and any conversations had outside of Github. Include CodePens/screenshots/recordings where applicable.
-1. Change the lifecycle label from `4 - installed` to `2 - in development`.
+## Missing Criteria or Unexpected Behavior (bounce back)
+During verification, if you find acceptance criteria are not met or there is unexpected behavior, follow the steps below:
+
+> [!INFO]
+> The `bounce back` label indicates that work has been done (merged), but more work is needed to be verified and completed. It helps quickly identify the issue's state, allowing for easier and more successful planning when moving issues in/out of milestones.
+
+1. Investigate if the behavior was present prior to the PR merge.
+  - If yes, create a new issue and continue with verification, mentioning the finding and new issue in the verification comment.
+  - If no, continue through the steps.
+2. Add a comment with the following:
+  - The Calcite version number used to test the issue.
+  - What acceptance criteria has been met.
+  - What acceptance criteria has not been met.
+  - Any new behavior or findings that were discovered during testing.
+  - A tag of the developer and/or designer who worked on the issue, along with `@Esri/calcite-pes`.
+  - CodePens, screenshots, or recordings where applicable.
+  - If needed, a question asking if the findings are expected or how to proceed.
+3. Removed the `4 - installed` label.
+4. Add the `3 - in development` and `bounce back` labels.
