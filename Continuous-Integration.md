@@ -22,19 +22,19 @@ This page provides a quick overview of the GitHub Actions workflows used in the 
 ### Pull Request Validation & Automation
 
 - **[PR Bot](../blob/dev/.github/workflows/pr-bot.yml)**  
-  Automatically assigns PR authors and applies commit-type labels.
+  Automatically assigns PR authors and applies commit type labels.
 
 - **[Semantic PR](../blob/dev/.github/workflows/pr-semantic.yml)**  
-  Enforces semantic PR title conventions (Conventional Commit-style types plus custom types).
+  Enforces semantic PR title conventions (Conventional Commit style types plus custom types).
 
 - **[PR title is not truncated (...)](../blob/dev/.github/workflows/pr-untruncated.yml)**  
   Validates that PR titles are not truncated.
 
 - **[E2E](../blob/dev/.github/workflows/pr-e2e.yml)**  
-  Runs build + CI tests for testable PR changes; if changes are non-testable (for example docs-only), it adds `skip visual snapshots`.
+  Runs build + CI tests for testable PR changes; if changes are not testable (for example docs-only), it adds `skip visual snapshots`.
 
 - **[Icon Team Diff Check](../blob/dev/.github/workflows/icons-diff-check.yml)**  
-  Detects whether a PR contains non-icon changes and applies icon-team review logic when appropriate.
+  Detects whether a PR contains icon changes and applies icon team review logic when appropriate.
 
 - **[PR T9n](../blob/dev/.github/workflows/pr-t9n.yml)**  
   Auto-assigns reviewers for PRs targeting the `translations-dev` branch.
@@ -43,7 +43,7 @@ This page provides a quick overview of the GitHub Actions workflows used in the 
   Runs after merged PRs to update milestone state and create Monday.com refactor tasks for PRs labeled `refactor`.
 
 - **[Remove PR from changelog](../blob/dev/.github/workflows/omit-pr-from-changelog.yml)**  
-  Adds/maintains changelog-omit guidance for PRs that should be excluded from changelog entries.
+  Omits a pull request from the changelog when it has been marked with the appropriate indicator to be excluded from changelog entries.
 
 - **[Chromatic](../blob/dev/.github/workflows/chromatic.yml)**  
   Builds Storybook and runs/publishes visual snapshot checks in Chromatic (or marks checks as skipped when `skip visual snapshots` is present).
@@ -62,10 +62,10 @@ This page provides a quick overview of the GitHub Actions workflows used in the 
   Syncs issue changes between GitHub and Monday.com.
 
 - **[Add Unblocked Comment to Issue](../blob/dev/.github/workflows/unblocked-issue-comment.yml)**  
-  Adds an “unblocked” follow-up comment when qualifying issues are closed.
+  Adds an “unblocked” follow-up comment when all blocking issues are closed.
 
 - **[Close Need More Info Issues](../blob/dev/.github/workflows/close-needs-more-info-issues.yml)**  
-  Runs on a schedule/manual trigger to close issues that still need required follow-up information.
+  Runs on a schedule/manual trigger to close issues that has not received more clarifying information from original poster.
 
 - **[Track Milestone Estimates](../blob/dev/.github/workflows/track-milestone-estimates.yml)**  
   Generates and uploads milestone estimate data artifacts when issues/milestones close (or on manual run).
