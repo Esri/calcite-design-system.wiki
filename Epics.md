@@ -82,22 +82,19 @@ Not every "related" issue needs to be included, but issues that fit the scope an
 
 ---
 
-## Design and Development Labels
+## Labels
 
-There is **no strict rule** (yet...that I know of) for applying workflow labels to epics (for example `2 - ready for dev`).
-
-Guidelines:
-
-* Use `2 - ready for dev` label when the epic represents a **coordinated design initiative**
-* Skip readiness label if the epic contains **mixed types of work** (design exploration, refactors, bug fixes, etc.)
-
-Individual issues under the epic should follow the normal workflow labels used by the team.
+- Apply the appropriate [lifecycle label](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#lifecycle) (e.g., `1 - in design`, `3 - in development`, etc.) based on the overall state of the work. 
+- Do not apply estimate labels to the epic itself, to avoid duplicate estimation.
+- Individual issues under the epic should follow the [normal workflow labels](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#issue-management) used by the team.
 
 ---
 
 ## Milestones
 
-Typically, an epic spans multiple milestones, and the assigned PE moves it forward at the end of each milestone until all the work is completed. This is mainly to keep epic top of mind when reviewing your assigned issues so they don’t fall by the wayside.
+Typically, an epic spans multiple milestones. If all sub-issues have a milestone, the epic should be placed in the **furthest milestone**. If not, the epic should be placed in the **Backlog**.
+
+Like standard issues, the epic can be assigned a Release Target in Monday.com to ensure it and its sub-issues are planned for the needed release.
 
 ---
 
