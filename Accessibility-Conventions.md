@@ -2,8 +2,6 @@
 tags: [a11y, conventions]
 ---
 
-# Accessibility Conventions
-
 Calcite Components leverages the [W3C Accessibility Standards](https://www.w3.org/WAI/standards-guidelines) to ensure the applications and experiences are usable by a wide range of audiences. There also pages for [[accessibility-design-conventions]] and [[accessibility-developer-conventions]]. Additional considerations in designing for individuals include:
 
 | Designing for Individuals                  | Do                                                                                                                                                                               | Don't                                                                                                                                                                                  |
