@@ -1,5 +1,5 @@
 ---
-tags: [conventions]
+tags: [documentation, conventions]
 ---
 ## Style guide
 
