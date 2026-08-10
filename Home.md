@@ -34,7 +34,7 @@ Token naming, build tooling, and contribution guidance for styling consistency.
 - [Introduction](https://github.com/Esri/calcite-design-system/wiki/tokens-introduction) — The token system and why it matters for Calcite.
 - [Getting Started](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started) — How to begin using Calcite tokens.
 - [Naming Schema](https://github.com/Esri/calcite-design-system/wiki/tokens-naming-schema) — Naming best practices and standards.
-- [Semantic Tokens](https://github.com/Esri/calcite-design-system/wiki/tokens-semantic) — Semantic token organization and usage.
+- [Semantic Tokens](https://github.com/Esri/calcite-design-system/wiki/semantic-tokens) — Semantic token organization and usage.
 - [Component Tokens](https://github.com/Esri/calcite-design-system/wiki/component-tokens) — Component token development guidance.
 - [Web Platform](https://github.com/Esri/calcite-design-system/wiki/tokens-web-platform) — Web platform specific token guidelines.
 - [Build](https://github.com/Esri/calcite-design-system/wiki/Tokens-build) — Token build process and tooling.
