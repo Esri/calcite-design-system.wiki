@@ -28,7 +28,7 @@
 * **[Introduction](https://github.com/Esri/calcite-design-system/wiki/tokens-introduction)**
 * **[Getting Started](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started)**
 * **[Naming Schema](https://github.com/Esri/calcite-design-system/wiki/tokens-naming-schema)**
-* **[Semantic Tokens](https://github.com/Esri/calcite-design-system/wiki/tokens-semantic)**
+* **[Semantic Tokens](https://github.com/Esri/calcite-design-system/wiki/semantic-tokens)**
 * **[Component Tokens](https://github.com/Esri/calcite-design-system/wiki/component-tokens)**
 * **[Web Platform](https://github.com/Esri/calcite-design-system/wiki/tokens-web-platform)**
 * **[Build](https://github.com/Esri/calcite-design-system/wiki/Tokens-build)**
