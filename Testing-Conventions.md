@@ -164,3 +164,7 @@ This ensures the test runs in its own iframe with a clean environment.
     const someEl = el.querySelector<HTMLDivElement>("#some-el")!;
     someEl.parentElement!.disabled = true; // contrived example to demonstrate non-null assertion
     ```
+
+### Gotchas
+
+* JSX is based on properties rather than attributes (compared to HTML string templates). Unless a property reflects to an attribute, attribute selectors won’t work. For example, we don’t reflect `value` properties by convention, so while the property will be set in the test setup, it won’t be available to attribute selectors.
