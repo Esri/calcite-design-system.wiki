@@ -40,7 +40,7 @@
 * **[Accessibility Conventions](https://github.com/Esri/calcite-design-system/wiki/accessibility-conventions)**
 * **[Accessibility Design Conventions](https://github.com/Esri/calcite-design-system/wiki/accessibility-design-conventions)**
 * **[Accessibility Developer Conventions](https://github.com/Esri/calcite-design-system/wiki/accessibility-developer-conventions)**
-* **[Accessibility Roles Conventions](https://github.com/Esri/calcite-design-system/wiki/accessibility-roles-conventions)**
+* **[Accessibility Roles](https://github.com/Esri/calcite-design-system/wiki/accessibility-roles)**
 * **[Keyboard Navigation](https://github.com/Esri/calcite-design-system/wiki/keyboard-navigation)**
 * **[Spelling Warnings](https://github.com/Esri/calcite-design-system/wiki/spelling-warnings)**
 
