@@ -2,8 +2,6 @@
 tags: [a11y, conventions]
 ---
 
-# Accessibility Roles Conventions
-
 <details>
     <summary>Table of Contents</summary>
 
