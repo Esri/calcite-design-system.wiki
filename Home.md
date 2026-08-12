@@ -47,7 +47,7 @@ Accessibility rules, ARIA usage, and UX considerations to ensure inclusive compo
 - [Accessibility Conventions](https://github.com/Esri/calcite-design-system/wiki/accessibility-conventions) — General accessibility principles.
 - [Accessibility Design Conventions](https://github.com/Esri/calcite-design-system/wiki/accessibility-design-conventions) — Design-focused accessibility decisions.
 - [Accessibility Developer Conventions](https://github.com/Esri/calcite-design-system/wiki/accessibility-developer-conventions) — Developer-level accessibility guidance.
-- [Accessibility Roles Conventions](https://github.com/Esri/calcite-design-system/wiki/accessibility-roles-conventions) — ARIA roles and semantics.
+- [Accessibility Roles](https://github.com/Esri/calcite-design-system/wiki/accessibility-roles) — ARIA roles and semantics.
 - [Keyboard Navigation](https://github.com/Esri/calcite-design-system/wiki/keyboard-navigation) — Keyboard and focus interaction guidance.
 - [Spelling Warnings](https://github.com/Esri/calcite-design-system/wiki/spelling-warnings) — Content quality and spelling checks.
 
