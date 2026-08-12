@@ -2,10 +2,6 @@
 tags: [conventions]
 ---
 
-# Styling Conventions
-
-Be sure to set `shadow: true` in Stencil's `@Component` options to make sure styles are encapsulated in our Calcite design system. This helps keep our components consistent across applications.
-
 ## Avoid complex CSS selectors
 
 Avoid complex CSS selectors and move logic into the component. As a general rule, if using more than 1 attribute in the CSS selector, use a class and move the logic into the component.
@@ -39,10 +35,10 @@ Add a class to handle the logic in the component class.
 In the [global CSS file](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/src/assets/styles/global.scss), we specify the values of each color for both light and dark mode. This enables theming to be inherited throughout a component tree. Consider this valid example:
 
 ```html
-<div class="calcite-mode-dark">
+<body class="calcite-mode-dark">
   <calcite-button>Button text</calcite-button>
   <calcite-date-picker></calcite-date-picker>
-</div>
+</body>
 ```
 
 This will cause both the button and the date picker to use the dark mode color variables declared in the global file. This makes it very easy for developers to move an entire app from light to dark mode and vice versa.
