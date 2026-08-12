@@ -22,7 +22,35 @@ If you are adding or updating shared utilities or shared modules you should make
 
 You don't have to worry about writing visual regression tests. We cover those automatically using [Chromatic](https://www.chromatic.com/) in our build pipeline.
 
-## Writing Tests
+### Writing stories
+
+For each main component (i.e. one that can be used by itself), there should be a `<component-name>.stories.ts` file (following [Component Story Format (CSF)](https://storybook.js.org/docs/html/api/csf)) in its component folder.
+
+The following shows what a minimal stories file should look like (explained below):
+
+```ts
+import { modesDarkDefault } from "../../../.storybook/utils";
+import { html } from "../../../support/formatting";
+
+export default {
+  title: "Components/My Component",
+};
+
+export const simple = (): string => html`<my-component></my-component>`;
+
+simple.parameters = {
+  args: {
+    demoProp: true,
+  },
+};
+
+export const darkModeRTL = (): string =>
+  html`<my-component demo-prop dir="rtl" class="calcite-mode-dark"></my-component>`;
+
+darkModeRTL.parameters = { modes: modesDarkDefault };
+```
+
+### Writing Tests
 
 > [!IMPORTANT]
 > New tests should be added as browser mode tests instead. [Vitest's browser mode is being prioritized](https://github.com/Esri/calcite-design-system/issues/11268) to help move away from Puppeteer/Node tests. 
