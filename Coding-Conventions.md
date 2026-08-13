@@ -136,9 +136,7 @@ There are a few ways to add event listeners within our components:
 
 1 and 2 should be used whenever possible (which one you use will depend on convenience). 3 should only be used whenever 1 and 2 are not possible or ideal.
 
-### Event handling guidelines
-
-#### Programmatic vs User-initiated actions event story
+### Event handling guidelines: Programmatic vs User-initiated actions event story
 
 #### Public interaction events
 
@@ -158,7 +156,7 @@ For example, closing the selected tab closes that tab and changes selection. Emi
 
 Lifecycle events that signal the start or completion of an asynchronous component transition may emit for both user-initiated and programmatic changes.
 
-For example, consumers may rely on before-open, open, before-close, and close events to coordinate work with an open or close transition.
+For example, consumers may rely on `before-open`, `open`, `before-close`, and `close` events to coordinate work with an open or close transition.
 
 #### Internal events
 
