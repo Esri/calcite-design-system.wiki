@@ -117,6 +117,10 @@ To skip a test, use the `skip` method that's available on [tests, or suites](htt
 
 Tests need to be deterministic, so avoid adding code to handle an incomplete state (e.g., handling missing shadow root when querying internal elements). These cases should be strict and fail.
 
+### Internals/Implementation details
+
+Test supported behavior rather than the mechanism implementing it. Internal events, properties, and methods should normally receive coverage through their observable effects. Test them directly only when doing so provides meaningful additional confidence that cannot reasonably be obtained through the public surface.
+
 ## Browser mode guidelines
 
 <img alt="status" src="https://img.shields.io/badge/status-draft-yellow?style=for-the-badge">
