@@ -488,3 +488,150 @@ export class CustomItem implements ChildComponentLike {
 - We can refine this pattern as we go on, but additional modifications needed to handle the custom items workflow will be considered out-of-scope and thus not supported.
 - Until we have documentation covering creating custom elements, `customItemSelectors` must be made internal and any `ChildComponentLike` types must be excluded from the doc.
 - Please refer to <https://github.com/Esri/calcite-design-system/pull/7608/> as an example on how this pattern is applied.
+
+## Shadow DOM slot projection and child discovery
+
+Some Calcite components manage child components that may be provided by consumers through slots. When a component supports this composition pattern, avoid relying on `querySelector()` or `querySelectorAll()` from the host component to discover managed children.
+
+Use slot-assignment APIs and composed-tree-aware state instead.
+
+### Why
+
+`querySelector()` and `querySelectorAll()` only search DOM descendants in the tree where the query runs. They do not represent the composed tree seen by users when elements are projected through Shadow DOM slots.
+
+This breaks when a wrapper component renders a Calcite parent component in its shadow root and lets consumers provide child components through a slot.
+
+```html
+<wrapper-host>
+  <calcite-action icon="plus" text="Add"></calcite-action>
+  <calcite-action icon="trash" text="Delete"></calcite-action>
+</wrapper-host>
+
+<script type="module">
+  customElements.define(
+    "wrapper-host",
+    class extends HTMLElement {
+      constructor() {
+        super();
+
+        const root = this.attachShadow({ mode: "open" });
+
+        root.innerHTML = `
+          <calcite-action-bar>
+            <slot></slot>
+          </calcite-action-bar>
+        `;
+      }
+    },
+  );
+</script>
+```
+
+In this example, the `calcite-action`s are rendered as part of the action bar's composed content, but they are not DOM descendants of `calcite-action-bar`. Code like this will miss them:
+
+```ts
+const actions = Array.from(this.el.querySelectorAll("calcite-action"));
+```
+
+When this happens, component state can drift from the rendered structure. For action components, this can affect overflow behavior, keyboard navigation, selection state, action text visibility, group state, and menu behavior.
+
+### When to replace query-based discovery
+
+Replace host-based `querySelector()`/`querySelectorAll()` child discovery when all of the following are true:
+
+- The component owns behavior for specific child components.
+- Those child components can be provided through a slot.
+- The component behavior should support children projected from another component's Shadow DOM.
+- The queried result affects state, interaction, accessibility, overflow, or rendering.
+
+This pattern is especially relevant for parent-child component APIs such as `action-bar`/`action-group`/`action` where consumers may slot child components into an internally rendered parent.
+
+Do not replace query-based discovery when the query is intentionally scoped to the component's own shadow DOM implementation details, or when the component contract intentionally excludes projected children.
+
+### Preferred pattern
+
+Use the component's slot as the source of truth for assigned children.
+
+```tsx
+private defaultSlotRef = createRef<HTMLSlotElement>();
+
+private handleDefaultSlotChange(): void {
+  this.syncActionsAndEmitChange();
+}
+
+render(): JsxNode {
+  return <slot onSlotChange={this.handleDefaultSlotChange} ref={this.defaultSlotRef} />;
+}
+```
+
+Then derive child state from the assigned elements.
+
+```ts
+private syncActions(): void {
+  const actions = this.defaultSlotRef.value
+    ? getSlotAssignedElements<Action["el"]>(this.defaultSlotRef.value, "calcite-action")
+    : [];
+
+  this._actions = actions;
+  this.syncSelectionState();
+}
+```
+
+Prefer shared slot helpers such as `getSlotAssignedElements()` or `slotChangeGetAssignedElements()` so slot handling stays consistent.
+
+```ts
+export function getSlotAssignedElements<T extends Element>(slot: HTMLSlotElement, selector?: string): T[] {
+  const assignedElements = slot.assignedElements({
+    flatten: true,
+  });
+
+  return selector ? filterElementsBySelector<T>(assignedElements, selector) : (assignedElements as T[]);
+}
+```
+
+Use `flatten: true` so fallback slot assignments are resolved where appropriate.
+
+### Child container updates
+
+`slotchange` only reports changes for the slot where it fires. A parent slot can discover direct assigned elements, but it cannot observe every nested slot inside child components.
+
+For nested component structures, let each child container track its own slot and notify the owning parent with an internal event.
+
+`calcite-action-group` tracks its assigned actions, then emits an internal change event.
+
+```ts
+private syncActions(): void {
+  const actions = this.defaultSlotRef.value
+    ? getSlotAssignedElements<Action["el"]>(this.defaultSlotRef.value, "calcite-action")
+    : [];
+
+  this._actions = actions;
+  this.syncSelectionState();
+}
+
+private syncActionsAndEmitChange(): void {
+  this.syncActions();
+  this.calciteInternalActionGroupActionsChange.emit();
+}
+
+private handleDefaultSlotChange(): void {
+  this.syncActionsAndEmitChange();
+}
+```
+
+The owning component should listen for that internal event and resync its derived state only when the event comes from a tracked child.
+
+```ts
+private handleActionGroupActionsChange(event: CustomEvent<void>): void {
+  const group = event.target as ActionGroup["el"];
+
+  if (!this.getTrackedActionGroups().includes(group)) {
+    return;
+  }
+
+  this.syncActionsAndOverflow();
+}
+```
+
+This keeps the data model aligned with the composed structure without requiring the parent to query through another component's shadow or light DOM implementation.
+
