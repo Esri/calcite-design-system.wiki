@@ -64,13 +64,8 @@ Make sure to explicitly specify the workspace if you are installing a dependency
 npm install --workspace=@esri/calcite-components @stencil/core
 ```
 
-Use the following rules to determine where the dependency should be installed:
 
-1. Install devDependencies in the root `package.json`, except when installing packages local to the monorepo. For example, if `@esri/calcite-components` uses `@esri/calcite-design-tokens` as a devDependency, it should be installed in `packages/calcite-components/package.json`. Local dependencies need to be in the package's workspace so task execution order and versioning work correctly.
-
-1. Install dependencies to the package's workspace, remembering to use the `--workspace` flag.
-
-There can be exceptions to the rule when build issues arise. For example, there were build errors because two Stencil versions were being installed. `@stencil/core` is a dependency of `@esri/calcite-components` so it was installed in the workspace's `package.json`. However, some Stencil devDependencies (which were installed in the root) had `@stencil/core` as a dependency too, which resulted in multiple installations. The issue was resolved by moving the Stencil devDeps to the `@esri/calcite-components` workspace's `package.json`.
+Dependencies should be installed to the specific workspace that uses them, rather than the monorepo root. The only exceptions are packages for monorepo related tooling, such as `lerna` or `husky`. This guideline follows Turbo Repo's best practices regarding [where to install dependencies](https://turborepo.dev/docs/crafting-your-repository/managing-dependencies#install-dependencies-where-theyre-used).
 
 ### Adding new packages
 
@@ -78,8 +73,7 @@ A new package should not be added to the monorepo if the new package has deploya
 
 Make the following changes and submit a PR:
 
-1. Move devDependencies to the root directory (besides local packages). You will need to regenerate the `package-lock.json` if you copy and paste from `package.json` files.
-1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable. GitHub Actions should follow the the naming convention of `what-it-does_scope.yml`, e.g. `pr-tests_eslint-plugin-calcite-components.yml`
+1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable. GitHub Actions should follow the naming convention of `what-it-does_scope.yml`, e.g. `pr-tests_eslint-plugin-calcite-components.yml`
 1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-design-system/blob/main/.release-please-manifest.json).
 1. In [`release-please-config.json`](https://github.com/Esri/calcite-design-system/blob/main/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. The only required field is the package's name, taken from the `name` field in its `package.json`.
 1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.ts`](https://github.com/Esri/calcite-design-system/blob/main/support/syncLinkedPackageVersions.ts).
@@ -168,10 +162,10 @@ A `deploy-latest.yml` GitHub Action runs `release-please`, which creates the rel
 - version updates in `.release-please-manifest.json`
 - version update in the CDN link in `packages/calcite-components/readme.md`
 
-After installing the PR, the Action creates [git-tags]] and [[#github-releases](#git-tags]] and [[#github-releases) for each bumped package, and then deploys to NPM.
+After installing the PR, the Action creates [git-tags](#git-tags) and [#github-releases](#github-releases) for each bumped package, and then deploys to NPM.
 
 A `remove-prerelease-changelog-entries.yml` GitHub Action runs the `removePrereleaseChangelogEntries.ts` script every time `release-please` pushes changes to its branch. This ensures all `next`, `hotfix`, and `rc` changelog sections created by Lerna are removed before a dev installs the PR.
 
 ### Steps to release
 
-For the most part the releases are automated in the CI (see the sections above). However, there are a few manual steps, which are described in the [[releasing]] documentation.
+For the most part the releases are automated in the CI (see the sections above). However, there are a few manual steps, which are described in the [releasing](Releasing.md) documentation.
