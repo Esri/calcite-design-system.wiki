@@ -84,8 +84,8 @@ This page provides a quick overview of the GitHub Actions workflows used in the 
 - **[Schedule Updates](../blob/dev/.github/workflows/schedule-updates.yml)**  
   On schedule/manual run, opens automated PRs for Browserslist DB updates and third-party notices updates.
 
-- **[Close stale PRs](../blob/dev/.github/workflows/stale.yml)**  
-  Marks inactive pull requests as stale after the configured inactivity period.
+- **[Handle stale issues and pull requests](../blob/dev/.github/workflows/stale.yml)**  
+  Marks inactive pull requests and issues as stale after the configured inactivity period.
 
 - **[Update Contributors](../blob/dev/.github/workflows/contributors.yml)**  
   Updates the contributor list in `README.md` and opens an automated PR.
