@@ -11,14 +11,10 @@ Deprecations should:
 
 ## Deprecation notices
 
-There are two ways to document deprecations, depending on the API reference. In both cases a deprecated chip will be displayed in the SDK site within the component's API reference section.
+The **`@deprecated`** JSDoc tag is used to deprecated APIs in the **`<component-name>.tsx`** file. Notes can accompany the JSDoc tag, such as "**use `<property>` instead**". The documentation site will render the notice as a chip alongside the note in the API reference section.
 
-- **Properties, events, and methods**: The **`@deprecated`** JSDoc tag is used for JavaScript properties, events, and methods in the **`<component-name>.tsx`** file. Notes can accompany the JSDoc tag, such as "**use `<property>` instead**".
-- **Slots** and ****Design tokens****: The **`[Deprecated]`** text is added at the beginning of the JSDoc description for slots (**`@slots`**) in a **`<component-name>.tsx`** file and design tokens in a **`<component-name>.scss`** file. The text is parsed and removed from the description in the SDK site.
-
-Deprecation and removal versions must be included when documenting deprecations in the following formats: 
+Deprecation and removal versions must be included when documenting deprecations: 
  - **@deprecated in v2.0.0, removal target v3.0.0 - Use the `<property|event|method>` instead**.
- - **[Deprecated] in v2.0.0, removal target v3.0.0 - Use the `<slot|token>` instead**.
 
 ## Recommended removal timelines
 

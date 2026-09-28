@@ -47,23 +47,33 @@ div {
     1. Do not set the Calcite Component Token CSS variables within the web-component code
 1. only set CSS style properties once
 1. Limit public tokens
-1. [document component tokens](tokens-documentation#tokens-component)
-1. old variables should be tagged with `[Deprecated]` and the new preferred token indicated in the documentation
+1. [Document component tokens](tokens-documentation)
+1. Old variables should be tagged with `@deprecated` and indicate the new preferred token
 
 ### Calcite Component Token Example
 
-This shows examples of documenting tokens, deprecating old tokens, and applying tokens as CSS variables using a fallback pattern. For a more robust example, refer to [PR 10058](https://github.com/Esri/calcite-design-system/pull/10058).
+This shows examples of documenting tokens, deprecating old tokens, and applying tokens as CSS variables using a fallback pattern.
+
+```tsx
+/* button.tsx */
+declare module "@arcgis/lumina" {
+  interface DeclareCssProperties {
+    /**
+     * Specifies the component's background color.
+     * @public
+     * @since 6.0.0
+     */
+    "--calcite-button-background-color": "*";
+    /**
+     * Specifies the component's background color.
+     * @deprecated in v5.2.0, removal target v7.0.0 - Use `--calcite-button-background-color` instead.
+     */
+    "--calcite-el-color-background": "*";
+  }
+}
+```
 
 ```scss
-/*
- * CSS Custom Properties
- *
- * These properties can be overridden using the component's tag as selector.
- *
- * @prop --calcite-button-background-color: Specifies the component's background color.
- * @prop --calcite-el-color-background: [Deprecated] Specifies the component's background color. Use `--calcite-button-background-color` instead.
- */
-
 /* button.scss */
 button, a {
     background-color: var(--calcite-button-background-color, var(--calcite-el-color-background, var(--calcite-internal-button-background-color)));

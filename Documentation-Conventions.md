@@ -1,6 +1,34 @@
 ---
 tags: [documentation, conventions]
 ---
+
+## Required JSDoc
+
+Some JSDoc tags are required for all forms of API, to ensure accuracy and consistency for generated documentation. The following are required:
+
+### @public and @internal
+
+Use `@public` to expose API in public types and public documentation. If it is not present, API will not be publicly exposed.
+
+Use `@internal` for APIs that should:
+
+- Remain in type output
+- Appear in internal docs
+- Not appear in public docs
+
+### @since
+
+Use to declare the version the API was introduced. Only required for public APIs.
+
+```tsx
+/**
+ * Year of birth of the user.
+ *
+ * @since 4.32
+ */
+@property() yearOfBirth?: number;
+```
+
 ## Style guide
 
 Follow these conventions when adding or editing API reference:
@@ -96,6 +124,40 @@ To facilitate using a component-specific description either:
 
 For additional guidance, review the [Web GIS Resources `@copyDoc` documentation](https://webgis.esri.com/references/api-extractor/tags-reference#copydoc).
 
+## Slots
+
+To document slots for a component, declare a type-only property on the component:
+
+```tsx
+//#region Type-only metadata members
+
+override ["@slots"]!: ComponentSlots;
+
+//#endregion
+```
+
+Then, add an associated interface that defines the slot/s along with their descriptions and metadata, following the `<ComponentName>Slots` naming convention:
+
+```tsx
+interface ComponentSlots {
+  /**
+   * Default slot
+   * @public
+   * @since 5.2.0
+   */
+  "": Node[];
+  /** 
+   * Example description
+   * @public
+   * @deprecated in v4.0.0, removal target v6.0.0 - Use the `iconStart` property instead.
+   */
+  "icon-start": Icon;
+}
+```
+
+- The "default" slot name is an empty string: `""`
+- The types are not used for type checking, only for documentation
+- If the component permits slotting any kind of element, use the `Node[]` type. If it only permits slotting a single element, or some specific element, use a more specific type (like `Icon[]` or `HTMLButtonElement`).
 
 ## Storybook
 

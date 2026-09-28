@@ -86,4 +86,4 @@ A composite token is a map of string values representing a complex token like `S
 
 ## Token documentation
 
-Semantic and core token documentation is generated via the TokenTransformer for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens are documented via JSDocs style comments in the SCSS file for each relevant component. This is to support the existing component variables documentation process but will be moved to use the Calcite Design Tokens Transformer in the future. [Read more on the tokens documentation page.](tokens-documentation)
+Semantic and core token documentation is generated via the TokenTransformer for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens are documented via JSDocs style comments in the TSX file for each relevant component. [Read more on the tokens documentation page.](tokens-documentation)

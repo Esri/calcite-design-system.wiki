@@ -231,7 +231,7 @@ flowchart TD
 
 ### Example
 
-`--calcite-combobox-color-background` is used in both Combobox & ComboboxItem. This is documented in the JSDocs at the top of each component's SCSS file.
+`--calcite-combobox-color-background` is used in both Combobox & ComboboxItem. This is documented in the JSDocs at the top of each component's TSX file.
 
 This is also the case for elements in the component which share a pattern. In most use-cases icons in the components should reference the `-text-color` token. In rare cases when Icons should not follow the text color pattern, check if it can use the `-color-accent` pattern. If not, add an `-icon-` element to the naming schema.
 
