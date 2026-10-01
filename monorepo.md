@@ -4,21 +4,23 @@ tags: [ci, tooling, build]
 
 # Monorepo
 
-Calcite development occurs in a monorepo to simplify the continuous integration and issue management workflows. Calcite uses [`turbo`](https://turbo.build/repo) to manage packages, [`lerna` for versioning and `next` releases](https://lerna.js.org/docs/features/version-and-publish), and [`release-please`](https://github.com/googleapis/release-please) for `latest` releases.
+Calcite development occurs in a monorepo to simplify the continuous integration and issue management workflows. Calcite uses [`pnpm`](https://pnpm.io/) to manage workspaces, dependencies, and publishing, [`turbo`](https://turbo.build/repo) for task execution and caching, [`lerna` for versioning and `next` changelogs](https://lerna.js.org/docs/features/version-and-publish), and [`release-please`](https://github.com/googleapis/release-please) for `latest` releases.
 
-## NPM scripts
+## Package scripts
 
-The monorepo uses [NPM workspaces](https://docs.npmjs.com/cli/v8/using-npm/workspaces?v=true). You can run NPM scripts for specific packages from anywhere in the repo using the `--workspace` flag. Workspace names are specified in the "name" field in `package.json`. For example, to watch Calcite Component tests from the repo's root directory, run:
+The monorepo uses [pnpm workspaces](https://pnpm.io/workspaces), defined in `pnpm-workspace.yaml`. Use the Node and pnpm versions specified in `package.json`. Run `pnpm install` from the repo's root directory to install dependencies.
+
+You can run scripts for specific packages using the `--filter` flag. Workspace names are specified in the "name" field in `package.json`. For example, to watch Calcite Component tests from the repo's root directory, run:
 
 ```sh
-npm run --workspace=@esri/calcite-components test:watch
+pnpm --filter @esri/calcite-components test:watch
 ```
 
-If your PWD is within a package's directory, e.g. `packages/calcite-components`, you can run NPM scripts for that package without the `--workspace` flag.
+If your PWD is within a package's directory, e.g. `packages/components`, you can run scripts for that package without the `--filter` flag.
 
-However, make sure to always use the workspace flag when installing dependencies. This may not be necessary, but dependency hell is a scary place so better safe than sorry. Read the [dependencies](#dependencies) section for more info.
+When adding dependencies from the repo's root directory, use `--filter` to target the package that uses them. Read the [dependencies](#dependencies) section for more info.
 
-Many of the NPM scripts in the root `package.json` run turbo pipelines. See the [task-execution](#task-execution) section for more info.
+Many of the scripts in the root `package.json` run Turbo tasks. See the [task-execution](#task-execution) section for more info.
 
 > NOTE: In order to take advantage of Turbo's task execution, Calcite Component's `test` NPM script no longer has a baked in `build`. However, a `build` was added before the `test:watch` script, which is more commonly used by developers.
 
@@ -50,7 +52,7 @@ All packages published to NPM are in the `packages` directory. Once added, unpub
 
 ### Task execution
 
-Turbo Repo pipelines, such as build/test/lint, are specified in `turbo.json` and have their outputs cached to improve performance. Turbo uses a hash to determine if a package changed since storing the cached output. By default, Turbo will rerun the task when any file in a package changes. Glob patterns for files that should cause a cache miss when changed are specified in a task's "inputs" field in `turbo.json`. Calcite has not set inputs yet to prevent caching issues. If things run smoothly for a while inputs can be specified to improve performance.
+Turbo Repo tasks, such as build/test/lint, are specified in `turbo.json` and have their outputs cached to improve performance. Turbo uses a hash to determine if a package changed since storing the cached output. By default, Turbo will rerun the task when any file in a package changes. Glob patterns for files that should cause a cache miss when changed are specified in a task's "inputs" field in `turbo.json`. Calcite has not set inputs yet to prevent caching issues. If things run smoothly for a while inputs can be specified to improve performance.
 
 #### Remote caching
 
@@ -58,10 +60,10 @@ Turbo supports [remote caching](https://turbo.build/repo/docs/core-concepts/remo
 
 ### Dependencies
 
-Make sure to explicitly specify the workspace if you are installing a dependency to a non-root `package.json`. Workspace names are specified in the "name" field in `package.json` files. For example, to install `@stencil/core` to `packages/calcite-components`, run:
+When adding dependencies from the repo's root directory, explicitly specify the workspace. Workspace names are specified in the "name" field in `package.json` files. For example, to add `prettier` as a dev dependency to `packages/components`, run:
 
 ```sh
-npm install --workspace=@esri/calcite-components @stencil/core
+pnpm --filter @esri/calcite-components add -D prettier
 ```
 
 
@@ -74,11 +76,11 @@ A new package should not be added to the monorepo if the new package has deploya
 Make the following changes and submit a PR:
 
 1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable. GitHub Actions should follow the naming convention of `what-it-does_scope.yml`, e.g. `pr-tests_eslint-plugin-calcite-components.yml`
-1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-design-system/blob/main/.release-please-manifest.json).
-1. In [`release-please-config.json`](https://github.com/Esri/calcite-design-system/blob/main/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. The only required field is the package's name, taken from the `name` field in its `package.json`.
-1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.ts`](https://github.com/Esri/calcite-design-system/blob/main/support/syncLinkedPackageVersions.ts).
-1. Potentially rename the new package's NPM scripts so they match the pipeline names in `turbo.json` (build, test, clean, etc.). Note: having all of the NPM scripts that are specified in `turbo.json` is not required.
-1. If present and when possible, the `test` NPM script should _not_ build first. Turbo will make sure the `build` script runs first and will cache the results.
+1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-design-system/blob/dev/.release-please-manifest.json).
+1. In [`release-please-config.json`](https://github.com/Esri/calcite-design-system/blob/dev/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. Set `component` to the package's name, taken from the `name` field in its `package.json`.
+1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.mts`](https://github.com/Esri/calcite-design-system/blob/dev/support/syncLinkedPackageVersions.mts) and to the `linked-versions` plugin's `components` list in `release-please-config.json`.
+1. Potentially rename the new package's scripts so they match the task names in `turbo.json` (build, test, clean, etc.). Note: having all of the scripts that are specified in `turbo.json` is not required.
+1. If present and when possible, the `test` script should _not_ build first. Turbo will make sure the `build` script runs first and will cache the results.
 1. Potentially rename directories for consistency with the other packages:
 
 - `src/` - source code
@@ -93,7 +95,7 @@ Make the following changes once the PR is installed, which will ensure the relea
 
    ```sh
    git tag -a "<package_name>@<current_version>" "<git_sha>" -m "<package_name>@<current_version>"
-   npm run util:push-tags
+   pnpm util:push-tags
    ```
 
 1. Create a [GitHub release](#github-releases) using the git tag you created. The title should be the same as the git tag. The body can say: "Move package to the Calcite Design System monorepo"
@@ -143,28 +145,28 @@ Optionally, you can create a PR that fixes the changelog entry under the `next` 
 
 ### CI
 
-The release CI consists of three GitHub Actions and three scripts.
+The release CI uses GitHub Actions and scripts in `.github/scripts` and `support`.
 
 #### CI for next releases
 
-`next` releases happen in the `deploy-next.yml` GitHub Action, which runs on pushes to `main`. The Action runs the `isNextDeployable.ts` script to determine whether any fixes, feats, or breaking changes were installed since the most recent [git-tags](#git-tags) (aka release). If there are deployable changes, Lerna versions the relevant packages and generates the new changelog entries.
+`next` releases happen in the `deploy-prerelease.yaml` GitHub Action, which runs on pushes to `dev`. The Action runs `.github/scripts/publishPrerelease.sh`, which uses `support/isNextDeployable.mts` to determine whether any fixes, feats, or breaking changes were installed since the most recent [git-tags](#git-tags) (aka release). If there are deployable changes and next releases are enabled, Lerna versions the relevant packages and generates the new changelog entries.
 
-The `syncLinkedPackageVersions.ts` executes after Lerna versions the packages. The script makes sure CCR's (and potentially other packages in the future) semver version isn't greater or less than CC's version. CCR's version is bumped to CC's version if it is behind. If CCR's version is greater, `next` releases **for all packages** will be blocked until CC's version catches up.
+The `support/syncLinkedPackageVersions.mts` script executes after Lerna versions the packages. The script makes sure CCR's (and potentially other packages in the future) semver version isn't greater or less than CC's version. CCR's version is bumped to CC's version if it is behind. If CCR's version is greater, `next` releases **for all packages** will be blocked until CC's version catches up.
 
-After versioning, a commit is created, which is tagged for each released package. [Lerna publishes to NPM in topological order](https://github.com/lerna/lerna/tree/main/libs/commands/publish#lifecycle-scripts), which ensures local dependencies are published before the packages that depend on them. Lastly, the commit and tags are pushed to `main`.
+After versioning, a commit is created, which is tagged for each released package. Packages are built and tested, then `support/release.sh` publishes to NPM using `pnpm recursive publish`. pnpm resolves workspace and catalog references when packing and publishing. Lastly, the commit and tags are pushed to the release's source branch.
 
 #### CI for latest releases
 
-A `deploy-latest.yml` GitHub Action runs `release-please`, which creates the release PR and updates it when there are new deployable changes pushed to `main`. The PR contains the following changes:
+A `deploy-latest.yaml` GitHub Action runs `release-please`, which creates the release PR and updates it when there are new deployable changes pushed to a `releases/**` branch. The PR contains the following changes:
 
 - new [changelog](#changelog) section and entries
 - version updates in `package.json` for the package itself and/or local dependencies which were updated
 - version updates in `.release-please-manifest.json`
-- version update in the CDN link in `packages/calcite-components/readme.md`
+- version update in the CDN link in `packages/components/README.md`
 
-After installing the PR, the Action creates [git-tags](#git-tags) and [#github-releases](#github-releases) for each bumped package, and then deploys to NPM.
+After installing the PR, the Action creates [git-tags](#git-tags) and [GitHub releases](#github-releases) for each bumped package, and then builds and publishes packages to NPM with `pnpm publish:latest`.
 
-A `remove-prerelease-changelog-entries.yml` GitHub Action runs the `removePrereleaseChangelogEntries.ts` script every time `release-please` pushes changes to its branch. This ensures all `next`, `hotfix`, and `rc` changelog sections created by Lerna are removed before a dev installs the PR.
+A `remove-prerelease-changelog-entries.yaml` GitHub Action runs the `support/removePrereleaseChangelogEntries.mts` script when changes are pushed to a `release-please--branches--releases/**` branch. This ensures all `next`, `hotfix`, and `rc` changelog sections created by Lerna are removed before a dev installs the PR.
 
 ### Steps to release
 
