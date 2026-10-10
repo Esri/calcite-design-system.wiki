@@ -81,10 +81,10 @@ During verification, if you find acceptance criteria are not met or there is une
 In some cases, typically issues that are tracking a browser-related bug, it is useful to have the issue author verify that the problem has been resolved. In these cases, use the below steps as a guideline:
 
 1. Add a comment to the issue with:
-  - The browser or Calcite version used to test the issue.
-  - A reproduction example (CodePen), screenshot, etc. that shows the issue is resolved.
-  - A tag of the issue author, asking them to confirm that the issue has been resolved on their end.
+    - The browser or Calcite version used to test the issue.
+    - A reproduction example (CodePen), screenshot, etc. that shows the issue is resolved.
+    - A tag of the issue author, asking them to confirm that the issue has been resolved on their end.
 2. If the author confirms, or does not respond within 2 weeks:
-  - Change the lifecycle label from `4 - installed` to `5 - verified`
-  - Assign the milestone in which the issue was fixed (when the browser version released)
-  - Close the issue
+    - Change the lifecycle label from `4 - installed` to `5 - verified`
+    - Assign the milestone in which the issue was fixed (when the browser version released)
+    - Close the issue
