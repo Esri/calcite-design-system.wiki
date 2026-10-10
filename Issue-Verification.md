@@ -15,11 +15,12 @@ Use this list as a general, but not exact, guideline for verifying issues.
 2. Read through the issue to gain an full understanding of the situation and look for any possible side affects.
 3. Test the original state, looking at the incorrect behavior and general behavior to be aware of the full context.
 4. Test the new state, ensuring the fix or feature is in place and meets the acceptance criteria. Additionally, look carefully for any regressions or bugs. Think critically about what else the change could affect. See the [testing new state](#testing-new-state) section for more details.
-5. Once verified, change the lifecycle label from `4 - installed` to `5 - verified` and ensure the correct milestone is assigned.
+5. Sometimes, [supplementary author verification](#supplementary-author-verification) is helpful in confirming that the issue has been resolved. If so, follow the steps in that section.
+6. Once verified, change the lifecycle label from `4 - installed` to `5 - verified` and ensure the correct milestone is assigned.
 
    <img width="641" height="208" alt="image" src="https://github.com/user-attachments/assets/45d7e6fd-b19e-4fc8-af4f-636955d465cb" />
 
-6. Close the issue with a comment, providing what version it was verified with and as much context as possible. Typically, this may follow a format of "Verified with `X.X.X-next.XX` via {{CodePen URL}}" OR "Verified with `X.X.X-next.XX` locally" with the inclusion of a photo/video/GIF that shows the change.
+7. Close the issue with a comment, providing what version it was verified with and as much context as possible. Typically, this may follow a format of "Verified with `X.X.X-next.XX` via {{CodePen URL}}" OR "Verified with `X.X.X-next.XX` locally" with the inclusion of a photo/video/GIF that shows the change.
 
 ## Testing New State
 ### Where to Test
@@ -74,3 +75,16 @@ During verification, if you find acceptance criteria are not met or there is une
   - If needed, a question asking if the findings are expected or how to proceed.
 3. Removed the `4 - installed` label.
 4. Add the `3 - in development` and `bounce back` labels.
+
+## Supplementary author verification
+
+In some cases, typically issues that are tracking a browser-related bug, it is useful to have the issue author verify that the problem has been resolved. In these cases, use the below steps as a guideline:
+
+1. Add a comment to the issue with:
+  - The browser or Calcite version used to test the issue.
+  - A reproduction example (CodePen), screenshot, etc. that shows the issue is resolved.
+  - A tag of the issue author, asking them to confirm that the issue has been resolved on their end.
+2. If the author confirms, or does not respond within 2 weeks:
+  - Change the lifecycle label from `4 - installed` to `5 - verified`
+  - Assign the milestone in which the issue was fixed (when the browser version released)
+  - Close the issue
