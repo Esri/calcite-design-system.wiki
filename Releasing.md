@@ -33,7 +33,7 @@ When it's time to release:
 1. Follow the steps in [#prevent-merging-pull-requests](#prevent-merging-pull-requests).
 2. Ensure all workflows for the [most recent commit on `dev`](https://github.com/Esri/calcite-design-system/commits/dev) are complete, and `next` is deployed (if applicable).
 3. Create a release branch from the latest `dev`, following the conventions in [#branches](#branches).
-4. Once the release branch is pushed, it will trigger the ["Deploy Latest"](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/deploy-latest.yml#L14) workflow, which creates a release PR using `release-please`. This PR will be titled `chore: release main` and tagged `autorelease:pending`.
+4. Once the release branch is pushed, it will trigger the ["Deploy Latest"](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/deploy-latest.yml#L14) workflow, which creates a release PR using `release-please`. This PR will be titled `chore: release releases/YY.R{1,3}` and tagged `autorelease:pending`.
    - If the PR isn't created within a few minutes, try to trigger the workflow manually by following [these steps](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow) or by running `gh workflow run deploy-latest.yml`.
 5. Review the release PR:
    - Ensure the changelog(s) and package versioning look correct.
