@@ -162,9 +162,9 @@ For example, consumers may rely on `before-open`, `open`, `before-close`, and `c
 
 #### Internal events
 
-Internal events may be emitted as implementation details to coordinate component parts. They are not a public event contract.
+Internal events coordinate state between component parts and are not a public event contract. They may emit for both user-initiated and programmatic changes when that synchronization is needed.
 
-For example, `calcite-tab-title` emits `calciteInternalTabsActivate` to coordinate selection with `calcite-tab-nav`. The internal event may be emitted for programmatic activation because the components still need to synchronize state. The public `calciteTabsActivate` event emits only for user-triggered activation.
+For example, `calcite-tab-title` emits `calciteInternalTabsActivate` whenever a tab is activated so `calcite-tab-nav` and related tab components can update their selection. The public `calciteTabsActivate` event emits only when the user activates the tab.
 
 ## Properties
 
