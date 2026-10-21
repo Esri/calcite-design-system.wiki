@@ -11,7 +11,7 @@ Releases occur on special release branches, following the pattern: `releases/YY.
 
 For example, `releases/26.R2` would be the branch for the second release in 2026.
 
-## Monthly releases
+## Confirm Release
 
 Before performing a scheduled release, check in with Franco and/or Kitty to confirm we are ready to release 🚀 **and** determine if there are any pull requests that need to be merged prior to starting the release process. Once they confirm readiness, follow the steps below. If you encounter errors or issues, refer to the [troubleshooting](#troubleshooting) section for help.
 
