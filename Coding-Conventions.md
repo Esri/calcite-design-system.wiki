@@ -140,7 +140,7 @@ There are a few ways to add event listeners within our components:
 
 <img alt="status" src="https://img.shields.io/badge/status-draft-yellow?style=for-the-badge">
 
-#### Public interaction events
+#### User-Initiated Events
 
 Public interaction events communicate state changes caused by user interaction.
 
