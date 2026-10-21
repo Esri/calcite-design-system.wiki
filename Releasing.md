@@ -4,7 +4,7 @@ tags: [ci, release]
 
 ⚠️ To release, you **must have administrative privileges 🔐** for the [Calcite Design System](https://github.com/Esri/calcite-design-system) repository.
 
-## Branches
+### Branches
 Releases occur on special release branches, following the pattern: `releases/YY.R{1,3}` where:
   - `YY` is the last two digits of the year
   - `R{1,3}` is the release cycle for the year
