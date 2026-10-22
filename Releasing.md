@@ -34,15 +34,15 @@ During final verification for a release milestone, a major issue or bug may be d
 
 When a change is selected for a revert:
 
-1. Open a pull request to revert the change.
-2. Update the description of the **original pull request being reverted** with a Release Please commit override so the original change is not included in the changelog. Add this block to the PR description, using a `chore:` commit message so it's not included in the changelog:
+1. Communicate the decision in a team visible release discussion. Include links to the issue and revert pull request, explain what is being reverted and why, and identify any related work that should pause or be reverted (for example, corresponding Figma changes).
+2. Create new comments on the issue with the revert decision and status updates of the revert and tag the PEs and Design for visibility.
+3. Open a pull request to revert the change.
+4. Update the description of the **original pull request being reverted** with a Release Please commit override so the original change is not included in the changelog. Add this block to the PR description, using a `chore:` commit message so it's not included in the changelog:
    ```
    BEGIN_COMMIT_OVERRIDE
    chore: <brief description of the reverted change>
    END_COMMIT_OVERRIDE
    ```
-3. Communicate the decision in a team visible release discussion. Include links to the issue and revert pull request, explain what is being reverted and why, and identify any related work that should pause or be reverted (for example, corresponding Figma changes).
-4. Create new comments on the issue with the revert decision and status updates of the revert and tag the PEs and Design for visibility.
 5. During release readiness checks, make sure to check for `revert` commits and trace each one to its original pull request. Confirm that the revert is included in the release branch and that the released code and changelog reflect the intended outcome.
 
 ### Release steps
