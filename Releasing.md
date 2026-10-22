@@ -37,7 +37,7 @@ When a change is selected for a revert:
 1. Communicate the decision in a team visible release discussion. Include links to the issue and revert pull request, explain what is being reverted and why, and identify any related work that should pause or be reverted (for example, corresponding Figma changes).
 2. Create new comments on the issue with the revert decision and status updates of the revert and tag the PEs and Design for visibility.
 3. Open a pull request to revert the change.
-4. Update the description of the **original pull request being reverted** with a Release Please commit override so the original change is not included in the changelog. Add this block to the PR description, using a `chore:` commit message so it's not included in the changelog:
+4. Update the description of the **original pull request being reverted** with a [Release Please commit override](https://github.com/googleapis/release-please#how-can-i-fix-release-notes) so the original change is not included in the changelog. Add this block to the PR description, using a `chore:` commit message so it's not included in the changelog:
    ```
    BEGIN_COMMIT_OVERRIDE
    chore: <brief description of the reverted change>
