@@ -62,7 +62,7 @@ WCAG 2.2 adds criteria beyond WCAG 2.1, including [Focus Not Obscured (Minimum)]
 
 Large text equates 18pt or 14pt bold and greater. Regular sized text is anything less than that.
 
-> Note: Windows also provides a high contrast mode that is designed to improve text legibility and readability. It is often used by people with low-vision. High contrast mode will force a preset color palette on the browsing experience, but it also disables background images.
+> Note: Windows high contrast mode improves text legibility using a forced color palette. It can alter colors and suppress non-URL background images; it does not disable every background image. Verify that essential content remains visible rather than relying on background styling alone.
 
 ### Color and state
 
