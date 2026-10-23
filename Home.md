@@ -77,9 +77,3 @@ Release and planning guidance, with notes on estimation and common pitfalls.
 - [Milestone Estimate Tracking](https://github.com/Esri/calcite-design-system/wiki/milestone-estimate-tracking) — Planning and tracking milestones.
 - [Epics](https://github.com/Esri/calcite-design-system/wiki/Epics) — Large-scope tracking and planning.
 - [Gotchas](https://github.com/Esri/calcite-design-system/wiki/gotchas) — Known issues and pitfalls.
-
-### 🧩 Integrations
-
-Component usage notes, integrations, and platform-specific considerations.
-
-- [Calcite Components React](https://github.com/Esri/calcite-design-system/wiki/calcite-components-react) — React integration and usage notes.

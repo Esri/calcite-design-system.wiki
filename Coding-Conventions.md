@@ -10,7 +10,10 @@ Generally adhere to and follow these best practices for authoring components.
 
 - [Google Web Component Best Practices](https://developers.google.com/web/fundamentals/web-components/best-practices)
 - [Custom Element Conformance - W3C Editor's Draft](https://w3c.github.io/webcomponents/spec/custom/#custom-element-conformance)
-- [Internal Tooling and Guidelines for Building Components](webgis.esri.com/components/lumina/introduction)
+- [Web GIS coding conventions](https://webgis.esri.com/sdk/contributing/coding-conventions) for shared naming, formatting, and commenting guidance
+- [Lumina component authoring](https://webgis.esri.com/references/lumina/component) for component structure and runtime APIs
+
+Components use Lit through `@arcgis/lumina`, with TSX rendering compiled by `@arcgis/lumina-compiler`. The sections below retain Calcite-specific conventions and link to shared Web GIS guidance where applicable. Calcite keeps its `calcite` component/event prefixes and existing API names; Web GIS examples using `arcgis` prefixes are not instructions to rename Calcite APIs.
 
 ## Component Responsibilities
 
@@ -40,14 +43,14 @@ However components are allowed to:
 
 ## Events
 
-All public events should be documented with [JSDoc](https://jsdoc.app/).
+Follow the [Lumina events guide](https://webgis.esri.com/references/lumina/events) for event declaration, typing, and documentation.
 
 ### Event Names
 
 Event names should be treated like global variables since they can collide with any other event names and global variables. As such follow these guidelines when naming events.
 
-- Name events list `Component + Event name` for example the `change` event on `<calcite-tabs>` should be named `calciteTabsChange`.
-- Always prefix event names with `calcite` and never use an event name used by existing DOM standards <https://developer.mozilla.org/en-US/docs/Web/Events>.
+- Name events using `Component + Event name`; for example, a `change` event on `<calcite-tabs>` should be named `calciteTabsChange`.
+- Always prefix event names with `calcite` and never use an unprefixed [native DOM event name](https://developer.mozilla.org/en-US/docs/Web/Events).
 - For example:
   - Bad: `change`
   - Good: `calciteTabChange`
@@ -60,23 +63,11 @@ Event names should be treated like global variables since they can collide with 
 
 ### Private/Internal Events
 
-If you need to use events to pass information inside your components for example to communicate between parents and children make sure you call `event.stopPropagation();` and `event.preventDefault();` to prevent the event from reaching outside the component.
-
-Also, make sure to add the `@internal` JSDoc tag to hide an event from the generated doc or `@private` to hide it from both the doc and generated type declarations.
+Follow the [internal event guidance](https://webgis.esri.com/references/lumina/events#best-practices-around-emitting-events) for propagation and parent-child communication. Use the `calciteInternal` prefix for Calcite's internal events and follow the [API visibility tags](https://webgis.esri.com/references/api-extractor/tags-reference#special-tags) to control their exposure.
 
 ### Event Details
 
-Only attach additional data to your event if that data cannot be determined from the state of the component. This is because events also get a reference to the component that fired the event. For example you do not need to pass anything exposed as a `@Prop()` in the event details.
-
-```tsx
-@Listen("calciteCustomEvent") customEventHandler(
-  event: CustomEvent
-) {
-  console.log(event.target.prop); // event.target is the component that fired the event.
-}
-```
-
-`<calcite-tab-nav>` is also an example of this. The `event.details.tab` item contains the index of the selected tab or the tab name which cannot be easily determined from the state of `<calcite-tab-nav>` in some cases so it makes sense to include in the event.
+Follow the [event payload guidance](https://webgis.esri.com/references/lumina/events#emitting-events): prefer exposing values as component properties rather than duplicating them in event details. See [typed event listeners](https://webgis.esri.com/references/lumina/events#listening-to-events-on-children-components) for handling native and custom events.
 
 ### Native event cancellation
 
@@ -117,24 +108,7 @@ Pointer events should be used in favor of mouse events to maximize device compat
 
 ### Event listeners
 
-There are a few ways to add event listeners within our components:
-
-1. `@Listen` decorator
-   - automatically cleaned up by component lifecycle
-   - does not provide event type information
-   - event name is not type checked
-2. JSX event listener props
-   - automatically cleaned up by component lifecycle
-   - cannot specify event listener options (some events may have a matching capture prop)
-   - provides event type information
-   - event name is type checked
-3. `addListener`
-   - not removed by the component lifecycle, so the listener needs to be explicitly removed to prevent memory leaks
-   - provides total flexibility regarding event listener options
-   - provides event type information
-   - event name is not type checked
-
-1 and 2 should be used whenever possible (which one you use will depend on convenience). 3 should only be used whenever 1 and 2 are not possible or ideal.
+Follow [Lumina's listener guidance](https://webgis.esri.com/references/lumina/events#listening-to-events) for JSX handlers, listener options, lifecycle-managed listeners, and manual cleanup. Refer to the [List Item implementation](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/components/list-item/list-item.tsx) for Calcite examples.
 
 ### Event handling guidelines: Programmatic vs User-initiated actions.
 
@@ -168,7 +142,7 @@ For example, `calcite-tab-title` emits `calciteInternalTabsActivate` whenever a 
 
 ## Properties
 
-Private/internal properties should be annotated accordingly to avoid exposing them in the doc and/or API. You can do this by using the `@private`/`@internal` [JSDoc](https://jsdoc.app/) tags.
+Follow [Lumina's property guide](https://webgis.esri.com/references/lumina/properties) for declarations, conversion, and reactivity, and the [API visibility tags](https://webgis.esri.com/references/api-extractor/tags-reference#special-tags) for controlling documentation and type exposure.
 
 ### Property values
 
@@ -178,14 +152,7 @@ For instance: `placement: "start" | "end" = "start";` is preferred to `placement
 
 ### Reflecting to attributes
 
-It is recommended to reflect properties that fit the following criteria:
-
-- are static or will not be updated frequently during the component lifespan (e.g., a number that represents a range min or max would be reflected, but a number that represents a value that will constantly be updated by the user would not)
-- value represents non-rich data or booleans/numbers/strings that are not used as content (e.g., a string that represents a mode would be reflected, but a string that represents a placeholder, title or summary would not)
-- are public and belong to a public component
-- required for internal styling or would make internal styling easier
-
-Doing so will give developers more flexibility when querying the DOM. This is important in framework environments where we can't safely assume components will have their attributes set vs properties.
+Follow [Lumina's reflected-property guidance](https://webgis.esri.com/references/lumina/properties#reflected-properties). Limit reflection to useful state or styling attributes rather than frequently changing data or content.
 
 ## Focus support
 
@@ -193,67 +160,19 @@ Components with focusable content, must implement the following pattern:
 
 ```ts
 interface FocusableComponent {
-  setFocus(focusId?: FocusId): Promise<void>; // focusId should be supported if there is more than one supported focus target
+  setFocus(options?: FocusOptions): Promise<void>;
 }
-
-type FocusId = string;
 ```
 
-**Note**: Implementations can use the [`focusElement`](https://github.com/Esri/calcite-design-system/blob/f2bb61828f3da54b7dcb5fb1dade12b85d82331e/src/utils/dom.ts#L41-L47) helper to handle focusing both native and calcite components.
+**Note**: Implementations can use the [`focusElement`](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/utils/dom.ts) helper to handle focusing both native and Calcite components.
 
 Examples:
 
-- [`calcite-color`](https://github.com/Esri/calcite-design-system/blob/78a70a805324689d516130816a69f031e39c5338/src/components/color/color.tsx#L409-L413)
-- [`calcite-panel` (supports `focusId`)](https://github.com/Esri/calcite-design-system/blob/f2bb61828f3da54b7dcb5fb1dade12b85d82331e/src/components/panel/panel.tsx#L298-L311)
+- [`calcite-panel`](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/components/panel/panel.tsx)
 
 ## CSS Class Names
 
-Because most components utilize shadow DOM, there is far less concern over naming collisions in a global CSS namespace. In addition, it's better for file transfer times and easier to write if class names are shorter. For these reasons, full BEM is not necessary. Instead, we can omit the "Block", and use the host instead. Consider the following BEM markup:
-
-```html
-<div class="card">
-  <h3 class="card__title card__title--large">Title</h3>
-  <p class="card__text">Text</p>
-</div>
-```
-
-In a component using shadow DOM, this should instead be written as:
-
-```jsx
-<Host>
-  <h3 class="title title--large">Title</h3>
-  <p class="text">Text</p>
-</Host>
-```
-
-Notice `.card` does not appear anywhere. We would then apply styles to the host element itself:
-
-```scss
-:host {
-  // card styles here
-}
-
-.title {
-}
-.title--large {
-}
-.text {
-}
-```
-
-Modifier classes on the "block" (host element) can often be written by reflecting the prop and selecting it directly via an attribute selector:
-
-```scss
-:host([kind="success"]) {
-}
-```
-
-This builds a nice symmetry between the styling and the public API of a component.
-
-- <https://github.com/ArcGIS/calcite-components/issues/28>
-- <https://github.com/ArcGIS/calcite-components/pull/24#discussion_r287462934>
-- <https://github.com/ArcGIS/calcite-components/pull/24#issuecomment-495788683>
-- <https://github.com/ArcGIS/calcite-components/pull/24#issuecomment-497962263>
+Follow [Lumina's styling guide](https://webgis.esri.com/references/lumina/styling#introduction) for shadow-DOM scoping, host selectors, and style composition. Full BEM block names are unnecessary in shadow DOM; Calcite uses short element classes and modifiers, such as `title` and `title--large`.
 
 ### CSS lookup object
 
@@ -321,32 +240,30 @@ Using dynamic classes:
 Many times it is necessary for components to have a `id="something"` attribute for things like `<label>` and various `aria-*` properties. To safely generate a unique id for a component but to also allow a user supplied `id` attribute to work follow the following pattern:
 
 ```tsx
+import { LitElement, h, JsxNode } from "@arcgis/lumina";
 import { guid } from "../../utils/guid";
 
-@Component({
-  tag: "calcite-example",
-  styleUrl: "example.scss",
-  shadow: true,
-})
-export class Example {
-  // ...
+export class Example extends LitElement {
+  private fallbackId = `calcite-example-${guid()}`;
 
-  guid: string = `calcite-example-${guid()}`;
-
-  render() {
-    const id = this.el.id || this.guid;
-    return <Host id={id}></Host>;
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (!this.id) {
+      this.id = this.fallbackId;
+    }
   }
 
-  // ...
+  override render(): JsxNode {
+    return <slot />;
+  }
 }
 ```
 
-This will create a unique id attribute like `id="calcite-example-51af-0941-54ae-22c14d441beb"` which should have a VERY low collision change since `guid()` generates IDs with `window.crypto.getRandomValues`. If a user supplies an `id` this will respect the users `id`.
+This creates an ID such as `calcite-example-51af-0941-54ae-22c14d441beb` while preserving a consumer-supplied `id`. The `guid()` helper uses `Math.random()` and is intended for DOM identifiers, not security-sensitive identifiers. Host attributes are set on the element directly.
 
 ## Cleaning up resources
 
-Ensure all components clean up their resources.
+Follow [Lumina's disconnect/reconnect lifecycle guidance](https://webgis.esri.com/references/lumina/lifecycle#disconnectedcallback) for resource cleanup and [listener management](https://webgis.esri.com/references/lumina/events#manual-event-listener-management) for external event targets.
 
 ### Timeouts
 
@@ -357,7 +274,7 @@ Example:
 ```tsx
 menuFocusTimeout: number;
 
-focusMenu(): void => {
+private focusMenu(): void {
   clearTimeout(this.menuFocusTimeout);
   this.menuFocusTimeout = window.setTimeout(() => focusElement(this.menuEl), 100);
 }
@@ -365,62 +282,15 @@ focusMenu(): void => {
 
 ## Layering
 
-Avoid setting z-index ad hoc and instead use a contextual z-index layer from the [Tailwind z-index extension](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/tailwind.config.ts#L212-L222). This will ensure proper layering across components.
+Avoid setting z-index ad hoc and instead use a contextual z-index layer from the [Calcite Tailwind preset](https://github.com/Esri/calcite-design-system/blob/dev/packages/tailwind-preset/src/index.ts). This will ensure proper layering across components.
 
 ## Utils
 
-There are utilities for common workflows in [`src/utils`](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/src/utils).
-
-### Global attributes
-
-The [`globalAttributes`](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/src/utils/globalAttributes.ts) util was specifically made to access the `lang` global attribute when set on a Calcite component. However, it can be extended to allow additional [global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes#list_of_global_attributes) by adding to the [`allowedGlobalAttributes`](https://github.com/Esri/calcite-design-system/blob/a33aa0df0c5bf103f91187826e6b12b8ff266d90/src/utils/globalAttributes.ts#L4-L5) array. The util is used in [`calcite-pagination`](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/src/components/pagination/pagination.tsx), which you can use as a reference.
-
-#### Usage steps
-
-1. Import the interface and watch/unwatch methods
-
-   ```js
-   import {
-     GlobalAttrComponent,
-     watchGlobalAttributes,
-     unwatchGlobalAttributes,
-   } from "../../utils/globalAttributes";
-   ```
-
-2. Implement the interface
-
-   ```js
-   export class ComponentName implements GlobalAttrComponent {
-   ```
-
-3. Add `globalAttributes` state
-
-   ```js
-   @State() globalAttributes = {};
-   ```
-
-4. Add connect/disconnect callbacks
-
-   ```js
-   connectedCallback(): void {
-       watchGlobalAttributes(this, ["lang"]);
-   }
-
-   disconnectedCallback(): void {
-       unwatchGlobalAttributes(this);
-   }
-   ```
-
-5. Use the state to access `lang` (or another global attribute that may be allowed in the future).
-
-   ```js
-   const lang =
-     this.globalAttributes["lang"] || document.documentElement.lang || "en";
-   ```
+There are utilities for common workflows in [`src/utils`](https://github.com/Esri/calcite-design-system/tree/dev/packages/components/src/utils).
 
 ### BigDecimal
 
-`BigDecimal` is a [number util](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/src/utils/number.ts) that helps with [arbitrary precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic). The util is adopted from a [Stack Overflow answer](https://stackoverflow.com/a/66939244) with some small changes. There are some usage examples in [`number.spec.ts`](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/src/utils/number.spec.ts).
+`BigDecimal` is a [number util](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/utils/number.ts) that helps with [arbitrary precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic). The util is adopted from a [Stack Overflow answer](https://stackoverflow.com/a/66939244) with some small changes. There are usage examples in [`number.browser.spec.ts`](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/utils/number.browser.spec.ts).
 
 ### Custom child element support
 
@@ -431,50 +301,50 @@ For such cases, the following pattern will enable developers to create custom ch
 #### Parent component
 
 - Must provide a `customItemSelectors` property to allow querying for custom elements in addition to their expected children.
-- An interface for the class (used by custom item classes) and element (used by parent component APIs) must be created in the parent's `interfaces.d.ts` file, where the necessary child APIs must be extracted.
+- Extract the required child APIs into a shared type in the parent's type module. Lumina component classes extend `HTMLElement`, so they can be used directly as element types.
 
 ##### Example
 
-###### `parent/interfaces.d.ts`
+###### `parent/types.ts`
 
 ```ts
-type ChildComponentLike = Pick<
-  Components.CalciteChild,
+import type { Child } from "../child/child";
+
+export type ChildComponentLike = Pick<
+  Child,
   "required" | "props" | "from" | "parent"
 >;
-type ChildComponentLikeElement = ChilcComponentLike & HTMLElement;
+export type ChildComponentLikeElement = ChildComponentLike & HTMLElement;
 ```
 
 ###### `parent/parent.tsx`
 
 ```tsx
-  @Prop() selectedItem: HTMLChildComponentElement | ChildComponentLikeElement;
+  @property() selectedItem?: Child | ChildComponentLikeElement;
 ```
 
 ###### `custom-item/custom-item.tsx`
 
 ```tsx
-export class CustomItem implements ChildComponentLike {
-  private childComponentEl: HTMLChildComponentLikeElement;
+export class CustomItem extends LitElement implements ChildComponentLike {
+  private childComponentRef = createRef<Child>();
 
-  @Prop() required: boolean;
-  @Prop() props: string;
-  @Prop() from: number;
+  @property() required = false;
+  @property() props = "";
+  @property({ type: Number }) from = 0;
 
-  @Method() async parent(): Promise<string> {
-    await this.childComponentEl.parent();
+  @method() async parent(): Promise<string> {
+    return this.childComponentRef.value!.parent();
   }
 
-  render(): VNode {
+  override render(): JsxNode {
     return (
-      <Host>
-        <child-component
-          required={this.required}
-          props={this.props}
-          from={this.from}
-          ref={(el) => (this.childComponentEl = el)}
-        />
-      </Host>
+      <calcite-child
+        required={this.required}
+        props={this.props}
+        from={this.from}
+        ref={this.childComponentRef}
+      />
     );
   }
 }
@@ -532,7 +402,7 @@ This breaks when a wrapper component renders a Calcite parent component in its s
 In this example, the `calcite-action`s are rendered as part of the action bar's composed content, but they are not DOM descendants of `calcite-action-bar`. Code like this will miss them:
 
 ```ts
-const actions = Array.from(this.el.querySelectorAll("calcite-action"));
+const actions = Array.from(this.querySelectorAll("calcite-action"));
 ```
 
 When this happens, component state can drift from the rendered structure. For action components, this can affect overflow behavior, keyboard navigation, selection state, action text visibility, group state, and menu behavior.

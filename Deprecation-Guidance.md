@@ -2,17 +2,14 @@ This page outlines general guidance for deprecating and removing components, com
 
 ## General guidance
 
-Deprecations should:
+Follow the shared [Web GIS guidance for managing breaking changes](https://webgis.esri.com/sdk/resources/versioning#managing-breaking-changes) for preserving compatibility, providing migration paths, and communicating changes. Where an automated migration is practical, see the [codemod guidance](https://webgis.esri.com/sdk/resources/versioning#codemods).
 
-- Clearly communicate what is changing
-- Provide a migration path when possible
-- Include both the deprecation version and removal target version
-- Be documented consistently across implementation, documentation, and release notes
-- Have concise reasoning documented via the related GitHub Issue, JSDoc, etc.
+The support windows and notice format below are specific to Calcite.
 
 ## Deprecation notices
 
-The **`@deprecated`** JSDoc tag is used to deprecate APIs in the **`<component-name>.tsx`** file. Notes can accompany the JSDoc tag, such as "**use `<property>` instead**". The documentation site will render the notice as a chip alongside the note in the API reference section.
+Follow the [API Extractor `@deprecated` reference](https://webgis.esri.com/references/api-extractor/tags-reference#deprecated) for marking API declarations and linking alternatives. Apply the tag in the component's TSX file, including [slot-interface members](Documentation-Conventions#slots) and [component-token metadata](Tokens-Documentation#component-tokens).
+The documentation site will render the notice as a chip alongside the note in the API reference section.
 
 Deprecation and removal versions must be included when documenting deprecations:
 

@@ -77,7 +77,6 @@ Make the following changes and submit a PR:
 1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable. Match the existing workflow naming convention and `.yaml` extension.
 1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-design-system/blob/dev/.release-please-manifest.json).
 1. In [`release-please-config.json`](https://github.com/Esri/calcite-design-system/blob/dev/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. Set `component` to the package's name, taken from the `name` field in its `package.json`.
-1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.mts`](https://github.com/Esri/calcite-design-system/blob/dev/support/syncLinkedPackageVersions.mts) and to the `linked-versions` plugin's `components` list in `release-please-config.json`.
 1. Potentially rename the new package's scripts so they match the task names in `turbo.json` (build, test, clean, etc.). Note: having all of the scripts that are specified in `turbo.json` is not required.
 1. If present and when possible, the `test` script should _not_ build first. If tests require build artifacts, build explicitly or add the appropriate Turbo task dependency. The current `test` and `test:ci` tasks do not depend on `build`.
 1. Potentially rename directories for consistency with the other packages:
@@ -112,9 +111,7 @@ Calcite uses `release-please`, which creates release PRs that are automatically 
 
 Calcite has a slightly more complex versioning pattern than other monorepos. Commonly, monorepos either maintain all the packages under the same version, or all as different versions. When versioning separately, packages bump a patch version when a dependency updates, even if a major update for the dependency occurred. For example, if `calcite-components@1.3.2` depends on `calcite-design-tokens@2.4.0` and there is a major `design-tokens` release to `v3x`. `calcite-components` will be bumped to `v1.3.3` and released with the new `design-tokens`. This makes sense for most packages with the assumption that the consuming devs resolve breaking changes so they won't affect downstream users.
 
-`calcite-components-react` (CCR) is a wrapper of `calcite-components` (CC), which makes versioning trickier. When CC releases a breaking change, CCR also needs to release a breaking change. `release-please` has a plugin called [`linked-versions`](https://github.com/googleapis/release-please/blob/main/docs/customizing.md#updating-arbitrary-files), which makes sure the specified packages always stay the same version. It works by checking the conventional commits of the specified packages, and then bumps all linked packages to the highest version of the bunch. Moving forward, the CC and CCR versions will always be the same. The `design-tokens` and other packages can still be versioned separately.
-
-Using `linked-versions` means a bug fix in CCR will also bump CC a patch version, even if there are no deployable changes. This doesn't make sense because CC isn't dependent on CCR. To keep versions tidy, any deployable changes to CCR are not released until changes of the equivalent semver type are installed in CC. However, there has never been a deployable change to CCR that wasn't from CC, so this shouldn't be an issue.
+Packages are versioned independently unless they are explicitly configured to stay at the same version. The `design-tokens` and other packages can be versioned separately from Calcite Components.
 
 ### Prereleases
 
@@ -149,8 +146,6 @@ The release CI uses GitHub Actions and scripts in `.github/scripts` and `support
 #### CI for next releases
 
 `next` releases happen in the `deploy-prerelease.yaml` GitHub Action, which runs on pushes to `dev`. The Action runs `.github/scripts/publishPrerelease.sh`, which uses `support/isNextDeployable.mts` to determine whether any fixes, feats, or breaking changes were installed since the most recent [git-tags](#git-tags) (aka release). If there are deployable changes and next releases are enabled, Lerna versions the relevant packages and generates the new changelog entries.
-
-The `support/syncLinkedPackageVersions.mts` script executes after Lerna versions the packages. The script makes sure CCR's (and potentially other packages in the future) semver version isn't greater or less than CC's version. CCR's version is bumped to CC's version if it is behind. If CCR's version is greater, `next` releases **for all packages** will be blocked until CC's version catches up.
 
 After versioning, a commit is created, which is tagged for each released package. Packages are built and tested, then `support/release.sh` publishes to NPM using `pnpm recursive publish`. pnpm resolves workspace and catalog references when packing and publishing. Lastly, the commit and tags are pushed to the release's source branch.
 

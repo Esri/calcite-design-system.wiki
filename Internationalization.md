@@ -4,42 +4,28 @@ Typically, components allow users to supply text values via slots and attributes
 
 ## Formatting
 
-Formatting of values, such as numbers and dates, for display should use the [`Intl` APIs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl).
+Follow the [Web GIS Intl guide](https://webgis.esri.com/references/toolkit/intl) for locale-aware APIs and utilities. Use the component's current locale when formatting values; the [`useT9n` locale guidance](https://webgis.esri.com/references/lumina/controllers/useT9n#accessing-current-locale-information) explains the distinction between the requested locale and the translation-bundle locale.
 
 ### Styling/Layout
 
-To add right-to-left (RTL) support to your components you should use [CSS Logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Logical_Properties) within CSS. If you need to know direction in JavaScript, use the internal `getElementDir` helper in the dom utility.
-
-Some CSS properties do not have logical equivalents. Such as...
-
-- box-shadow
-- text-shadow
-- transform
-- background-position
-
-For these properties, you should use the internal `getElementDir` helper to apply the `CSS_UTILITY.rtl` class to your component.
+Follow the [Lumina direction guide](https://webgis.esri.com/references/lumina/controllers/useDirection): prefer logical CSS properties and `:dir()` selectors, and use a direction controller only when JavaScript needs direction information. Existing Calcite implementations may use the internal `getElementDir` helper and `CSS_UTILITY.rtl` for direction-dependent styles.
 
 ## Translation (t9n)
 
 The following section covers how to add built-in translation support to components.
 
-### `useT9nController` pattern
+### `useT9n` pattern
 
-This pattern enables components to support built-in translations. In order to support this, a component must:
+Follow the [Lumina `useT9n` guide](https://webgis.esri.com/references/lumina/controllers/useT9n) for bundle layout, loading, overrides, and locale changes, including [sharing strings with internal sub-components](https://webgis.esri.com/references/lumina/controllers/useT9n#sharing-strings-between-parent-and-sub-component). See the [Web GIS translation process](https://webgis.esri.com/sdk/contributing/translations) for shared coordination and string-freeze guidance.
 
-1. Implement the `useT9nController`. Refer to [useT9n](https://qawebgis.esri.com/components/lumina/controllers/useT9n) doc for implementation specifications.
-2. Add the translation bundles as described in the [documentation](https://qawebgis.esri.com/components/lumina/controllers/useT9n#_2-create-an-english-t9n-strings-file).
-3. Add an appropriate E2E test by using the `t9n` common test helper.
-4. For internal components that support public t9n components
-   1. Do not implement the `useT9n` controller
-   2. Use an internal `messages` property and its type should correspond to the parent component's messages type as described [here](https://qawebgis.esri.com/components/lumina/controllers/useT9n#sharing-strings-between-parent-and-sub-component).
-5. Refer to the Calcite [Translation Build Process](https://devtopia.esri.com/WebGIS/calcite-design-system/wiki/Calcite-Translations-Build-Process) for a comprehensive guide to implementing built-in translation.
+For Calcite:
+
+1. Use Calcite's package-specific [`useT9n` controller](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/controllers/useT9n.ts) and an existing translated component as a reference.
+2. Add coverage with the `t9n` common test helper.
+3. Follow the Calcite [Translation Build Process](https://devtopia.esri.com/WebGIS/calcite-design-system/wiki/Calcite-Translations-Build-Process) for repository-specific bundle and manifest steps. Do not assume Web GIS SDK's automatic manifest generation applies to this repository.
 
 #### Notes
 
-- The internal `messages` property should be used as the source of truth for translations during rendering.
 - List of supported locales can be found on our [Localization support page](https://developers.arcgis.com/calcite-design-system/localization/#locale-support).
-- Placeholders in message bundle strings should:
-  - Use the following syntax: `{placeholder}` (e.g., `Hello {userName}, my old friend. 👋`).
-  - Have an expressive name to provide context regarding its use.
-- All Pull Requests related to t9n in Calcite Design System should follow [commit message format](https://github.com/Esri/calcite-design-system/blob/8a48508d1ed0edde2e7cade327d00db0df4150bd/CONTRIBUTING.md#commit-message-format).
+- For placeholder substitution and formatting, follow the [Intl string-substitution guidance](https://webgis.esri.com/references/toolkit/intl#performing-string-substitution). Use expressive placeholder names to give translators context.
+- Use [Conventional Commit PR titles](https://webgis.esri.com/sdk/contributing/commits#conventional-commits), retaining [Calcite's release-aware types and scopes](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#commit-message-format).

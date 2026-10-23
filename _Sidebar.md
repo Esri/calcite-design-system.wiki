@@ -63,7 +63,3 @@
 - **[Milestone Estimate Tracking](https://github.com/Esri/calcite-design-system/wiki/milestone-estimate-tracking)**
 - **[Epics](https://github.com/Esri/calcite-design-system/wiki/Epics)**
 - **[Gotchas](https://github.com/Esri/calcite-design-system/wiki/gotchas)**
-
-## Components & Integrations
-
-- **[Calcite Components React](https://github.com/Esri/calcite-design-system/wiki/calcite-components-react)**

@@ -139,9 +139,7 @@ pnpm util:push-tags
 git add packages/*/CHANGELOG.md
 git commit --amend --no-edit
 git tag -d "@esri/calcite-components@1.2.3"
-git tag -d "@esri/calcite-components-react@1.2.3"
 git tag -a "@esri/calcite-components@1.2.3" -m "@esri/calcite-components@1.2.3" HEAD
-git tag -a "@esri/calcite-components-react@1.2.3" -m "@esri/calcite-components-react@1.2.3" HEAD
 # Now you can publish and push tags.
 ```
 
