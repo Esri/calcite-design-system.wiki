@@ -28,7 +28,7 @@ Calcite Components leverages the [W3C Accessibility Standards](https://www.w3.or
 - Forms have helpful and accessible error and verification messages - <mark>design</mark>
 - Labels and help text should be programmatically associated with form fields - <mark>development</mark>
 - Use correct HTML5 input types - <mark>development</mark>
-- Content does not loose context when zoomed/enlarged - <mark>development</mark>
+- Content does not lose context when zoomed/enlarged - <mark>development</mark>
 - Site should not time out unexpectedly - <mark>design</mark>, <mark>development</mark>
 - Pages are understandable with no styles enabled - <mark>development</mark>
 - Web page size should not exceed 500k - <mark>development</mark>
@@ -61,6 +61,6 @@ SVGs are visual elements. When rendering them in a component, assess if the SVG 
 
 If the SVG has no semantic meaning or the semantic meaning is described elsewhere, make sure to set `aria-hidden="true"` on it so that screen readers can ignore it.
 
-If the SVG has some semantic meaning that needs to be described to an end user, set the role to `img` and ensure that it has an `aria-label` or `aria-lablledby`.
+If the SVG has some semantic meaning that needs to be described to an end user, set the role to `img` and ensure that it has an `aria-label` or `aria-labelledby`.
 
 More information can be found here: <https://www.deque.com/blog/creating-accessible-svgs/>

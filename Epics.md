@@ -78,7 +78,7 @@ Epic owners should:
 * Ensure issues have clear descriptions
 * Confirm the issue scope fits the epic’s goals
 
-Not every "related" issue needs to be included, but issues that fit the scope and is similar to the work being done in the epic should be tracked there.
+Not every "related" issue needs to be included, but issues that fit the scope and are similar to the work being done in the epic should be tracked there.
 
 ---
 

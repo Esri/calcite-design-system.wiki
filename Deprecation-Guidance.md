@@ -11,7 +11,7 @@ Deprecations should:
 
 ## Deprecation notices
 
-The **`@deprecated`** JSDoc tag is used to deprecated APIs in the **`<component-name>.tsx`** file. Notes can accompany the JSDoc tag, such as "**use `<property>` instead**". The documentation site will render the notice as a chip alongside the note in the API reference section.
+The **`@deprecated`** JSDoc tag is used to deprecate APIs in the **`<component-name>.tsx`** file. Notes can accompany the JSDoc tag, such as "**use `<property>` instead**". The documentation site will render the notice as a chip alongside the note in the API reference section.
 
 Deprecation and removal versions must be included when documenting deprecations: 
  - **@deprecated in v2.0.0, removal target v3.0.0 - Use the `<property|event|method>` instead**.

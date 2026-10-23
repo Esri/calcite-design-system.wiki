@@ -15,7 +15,7 @@ Design tokens are the building blocks of design - they represent decisions like 
 * Communication and collaboration of shared design decisions across teams and modalities
 * Management and documentation of the Calcite Design System
 
-### Design tokens helps achieve
+### Design tokens help achieve
 
 * Unique source of truth to improve better communication and collaboration from design to development
 * Design consistency across any product UI

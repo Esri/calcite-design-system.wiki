@@ -31,7 +31,7 @@ These are typically straightforward and only require approval before merging.
 #### If a follow-up issue is needed during the PR review
 
 - Tag the [`Esri/calcite-pes`](https://github.com/orgs/Esri/teams/calcite-pes) group in a comment so a related issue can be created, estimated, and prioritized for an upcoming milestone
-- Provide context and details for the new issue(s) to better we prepare ourselves for future follow-up work
+- Provide context and details for the new issues to better prepare for future follow-up work
 
 #### If PR checks are failing unexpectedly
 

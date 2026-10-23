@@ -65,7 +65,7 @@ Tokens on this tier may be specific to a component's variants and/or states.
 
 ### Domain
 
-The sets of tokens under a team name. *Calcite reserves 'internal' for internal team tokens.* Domain tokens should within the system should still follow Calcite Design System best practices.
+The sets of tokens under a team name. *Calcite reserves 'internal' for internal team tokens.* Domain tokens should still follow Calcite Design System best practices.
 
 ## Object
 
@@ -75,7 +75,7 @@ A specific custom component the token is applied to.
 
 ### Element
 
-Element(s) within the component with it’s own internal state.
+Elements within the component with their own internal state.
 
 ### Type
 
@@ -91,7 +91,7 @@ Tokens are used across all the system and can be found in all of the token tiers
 
 #### Corner-radius
 
-Defines the "roundness" of a components edges. Can be applied to all corners, or to a specific corner like “top-right”, “top-left”, “bottom-right”, “bottom-left”.
+Defines the "roundness" of a component's edges. Can be applied to all corners or a specific corner, such as “top-right”, “top-left”, “bottom-right”, or “bottom-left”.
 
 #### Font-Family
 
@@ -141,7 +141,7 @@ A variant of tokens belonging to a specific group.
 
 ### Appearance
 
-A variant of tokens belonging to s specific visual group.
+A variant of tokens belonging to a specific visual group.
 
 ## Modifier
 

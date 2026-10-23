@@ -14,7 +14,7 @@ related content. The goal is to replace the tree-like hierarchy of most
 knowledge bases with an interconnected web. This is how information and our
 brains actually work, which explains why I always wonder "should I put Storybook
 in the documentation or testing convention file?". The answer is it belongs to
-both, but we have to pick one so we don't repeat ourself. In a Zettelkasten,
+both, but we have to pick one so we don't repeat ourselves. In a Zettelkasten,
 Storybook documentation would be in its own file and linked to in the general
 testing and documentation files.
 
@@ -92,7 +92,7 @@ Most of the team uses VSCode so that's where I focused (sucks for me and Franco,
 I know). I found an awesome VSCode plugin called
 [Foam](https://github.com/foambubble/foam), which provides IntelliSense for the
 knowledge base, contains features for navigation, and generates a static site.
-Oh, did I forgot to mention the [interactive graph](https://foambubble.github.io/foam/user/features/graph-visualization)?
+Oh, did I forget to mention the [interactive graph](https://foambubble.github.io/foam/user/features/graph-visualization)?
 This will be the main tool people use, so we would restrict any features in
 other tools that don't exist in Foam from our knowledge base.
 
@@ -110,7 +110,7 @@ I found GUI markdown editors that have varying levels of Zettelkasten support,
 the best one being [Zettlr](https://github.com/Zettlr/Zettlr). It's a WYSIWYG
 markdown editor created with Electron, so cross platform. Here is their
 [Zettelkasten doc section](https://docs.zettlr.com/en/academic/zkn-method/),
-they the link following/creation utilities and a fancy graph for browsing.
+with link following/creation utilities and a graph for browsing.
 Engineers probably won't use this one, but it's nice to know it exists in case
 Brittney or designers ever need to spend a non-trivial amount of time
 contributing to the doc.
@@ -161,7 +161,7 @@ reformat wikilinks.
 #### Neuron and Emanote
 
 [Neuron](https://github.com/srid/neuron) and its successor [emanote](https://emanote.srid.ca/)
-look pretty cool. Emanote has text search functionality and I like it's
+look pretty cool. Emanote has text search functionality and I like its
 [neuron style template](https://emanote.srid.ca/guide/html-template/neuron-layout),
 which uses a tree to show ancestor notes instead of the usual side panel with
 nested directories. The combination of those features fit nicely with the
@@ -169,7 +169,7 @@ Zettelkasten method. It's also customizable if we ever need to make any tweaks.
 
 I'd also like to create a `D3` or `three.js` graph for our hosted documentation
 at some point. Emanote generates a JSON file and I've seen a couple graphs in
-the wild. Here is are [2d](https://marklucernas.dev/computer-science) and
+the wild. Here are [2d](https://marklucernas.dev/computer-science) and
 [3d](https://marklucernas.dev) graphs on some guy's personal blog (his server is
 slow to respond and the graphs are meh, but it's a starting point).
 
@@ -191,7 +191,7 @@ their editor apps to write doc.
 #### Tiddlywiki
 
 [Tiddlywiki](https://tiddlywiki.com/#Philosophy%20of%20Tiddlers) is a
-Zettelkasten-style wiki framework. It has it's own markup syntax, but there is a
+Zettelkasten-style wiki framework. It has its own markup syntax, but there is a
 [markdown plugin](https://tiddlywiki.com/plugins/tiddlywiki/markdown/) that
 should work for us after some simple scripting. Unfortunately they call notes
 "tiddlers", so this option is out of the question.

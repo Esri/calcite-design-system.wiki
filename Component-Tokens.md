@@ -25,7 +25,7 @@ Most component tokens use the following schema parts: [System](tokens-naming-sch
 * `[component]` and `[type]` parts are always required.
 * `[state]` is only required when targeting styles of a sub-component or element within the component.
 * When a pattern is shared between related components a single token may be used.
-* If components are grouped in Figma they should share a design pattern. Tokens shared between these components should use the name of the top-level parent. Tokens defining only design decisions for a sub-elements of a specific component may use that specific component name.
+* If components are grouped in Figma they should share a design pattern. Tokens shared between these components should use the name of the top-level parent. Tokens defining only design decisions for sub-elements of a specific component may use that specific component name.
 * Any tokens used in a component should be documented in the component they affect.
 
 
@@ -280,7 +280,7 @@ The most common token styles are colors, shadow, and radius. However some compon
 
 `[property]: var([component-token], var([semantic-token/fallback]));`
 
-Sometimes it's useful to utilize `-internal-` domain tokens. These are not considered official Calcite Design Tokens and are for developer convenience. If a pattern is observed in `-internal-` tokens. Bring it up to the team for consideration to be move to a Calcite Design Token. [Read more about internal tokens here](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started#internal-variables).
+Sometimes it's useful to utilize `-internal-` domain tokens. These are not considered official Calcite Design Tokens and are for developer convenience. If a pattern is observed in `-internal-` tokens. Bring it up to the team for consideration to be moved to a Calcite Design Token. [Read more about internal tokens here](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started#internal-variables).
 
 ### 6. Write tests
 
@@ -469,12 +469,12 @@ https://github.com/Esri/calcite-design-system/pull/9861
 
 ### Action
 
-All Action components, Action, Action Bar, Action Group, Action Menu, and Action Pad share many of the same design patterns and therefor should share a lot of the base action tokens. However, several of the more complex action components have their own additional tokens on top of Action.
+All Action components, Action, Action Bar, Action Group, Action Menu, and Action Pad share many of the same design patterns and therefore should share a lot of the base action tokens. However, several of the more complex action components have their own additional tokens on top of Action.
 
 https://github.com/Esri/calcite-design-system/pull/10058
 
 ### Icon
 
-Icon is used in all kinds of places. Here most of the work was a quick find-replace of the old `--calcite-ui-icon-color` token in favor of `--calcite-icon-color` including in the Calcite Tailwind presets file. This also including removal of some overrides of the `--calcite-icon-color` token where it was unnecessary and was blocking theming when Storybook tests were run.
+Icon is used in all kinds of places. Here most of the work was a quick find-replace of the old `--calcite-ui-icon-color` token in favor of `--calcite-icon-color` including in the Calcite Tailwind presets file. This also included removal of some overrides of the `--calcite-icon-color` token where it was unnecessary and was blocking theming when Storybook tests were run.
 
 https://github.com/Esri/calcite-design-system/pull/10062
