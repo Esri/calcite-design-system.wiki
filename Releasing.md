@@ -4,14 +4,20 @@ tags: [ci, release]
 
 ⚠️ To release, you **must have administrative privileges 🔐** for the [Calcite Design System](https://github.com/Esri/calcite-design-system) repository.
 
-### Branches
+## GitHub CLI
 
-Releases occur on special release branches that follow the pattern `releases/YY.R{1,3}`, where:
+Examples using `gh` require the [GitHub CLI](https://cli.github.com/), a command-line tool for working with GitHub repositories, pull requests, and Actions workflows. Install it and authenticate to `github.com` with `gh auth login`; check the active account with `gh auth status`.
+
+CLI authentication does not grant repository permissions: release actions still require the privileges noted above. Run examples from a Calcite checkout, or specify `--repo Esri/calcite-design-system` so they target the correct repository. Workflow-dispatch examples also need `--ref <release-branch>` to run on the intended branch. The linked GitHub web-interface instructions remain an alternative to the CLI.
+
+## Branches
+
+Releases occur on special release branches that follow the pattern `releases/YY.R<cycle>`, where:
 
 - `YY` is the last two digits of the year
-- `R{1,3}` is the release cycle for the year
+- `<cycle>` is the numeric release cycle for the year, such as `1`, `2`, or `3`
 
-For example, `releases/26.R2` would be the branch for the second release in 2026.
+For example, `releases/26.R2` is the branch for the second release in 2026.
 
 ## Confirm Release
 
@@ -38,7 +44,7 @@ When a change is selected for a revert:
 2. Create new comments on the issue with the revert decision and status updates of the revert and tag the PEs and Design for visibility.
 3. Open a pull request to revert the change.
 4. Update the description of the **original pull request being reverted** with a [Release Please commit override](https://github.com/googleapis/release-please#how-can-i-fix-release-notes) so the original change is not included in the changelog. Add this block to the PR description, using a `chore:` commit message so it's not included in the changelog:
-   ```
+   ```text
    BEGIN_COMMIT_OVERRIDE
    chore: <brief description of the reverted change>
    END_COMMIT_OVERRIDE
@@ -52,15 +58,15 @@ When it is time to release:
 1. Follow the steps in [#prevent-merging-pull-requests](#prevent-merging-pull-requests).
 2. Ensure all workflows for the [most recent commit on `dev`](https://github.com/Esri/calcite-design-system/commits/dev) are complete and that `next` is deployed, if applicable.
 3. Create a release branch from the latest `dev`, following the conventions in [#branches](#branches).
-4. Once the release branch is pushed, it will trigger the ["Deploy Latest"](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/deploy-latest.yml#L14) workflow, which creates a release PR using `release-please`. This PR will be titled `chore: release releases/YY.R{1,3}` and tagged `autorelease:pending`.
-   - If the PR isn't created within a few minutes, try to trigger the workflow manually by following [these steps](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow) or by running `gh workflow run deploy-latest.yml`.
+4. Once the release branch is pushed, it triggers the ["Deploy Latest"](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/deploy-latest.yaml) workflow, which creates a release PR using `release-please`. The PR title includes the release branch and is tagged `autorelease: pending`.
+   - If the PR isn't created within a few minutes, trigger the workflow manually on the **release branch**, following [these steps](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow) or by running `gh workflow run deploy-latest.yaml --repo Esri/calcite-design-system --ref <release-branch>`.
 5. Review the release PR:
    - Ensure the changelog(s) and package versioning look correct.
    - Wait for a changelog-cleaning commit titled `docs: remove prerelease changelog entries` to be pushed **after** the most recent commit on the release branch. This is done by the `remove-prerelease-changelog-entries.yml` action, which runs automatically on changes to a release branch.
    - If the changelog needs to be manually updated, add a commit to the `release-please` PR **as well** as in the PR body (used for the GitHub release).
 6. Make sure all PR checks pass.
 7. Approve and merge the PR once all checks pass. You will need administrative privileges 🔐 to override the 6-approval rule.
-8. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
+8. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yaml) action to finish.
 9. Ensure the released package(s) were deployed to NPM and that [GitHub Releases were created](https://github.com/Esri/calcite-design-system/releases).
    - _Note_ sometimes the NPM site is cached, you can confirm via an incognito browser.
    - You can check the NPM version(s) on the website (e.g., [calcite-components](https://www.npmjs.com/package/@esri/calcite-components?activeTab=versions)) or with the CLI:
@@ -69,12 +75,18 @@ When it is time to release:
      ```
 10. Once the `Deploy Latest` workflow finishes, a new PR should be created to cherry-pick 🍒 the release commit to `dev` and update the package version and changelog section.
 
-- If the cherry-pick PR 🍒 was not created successfully, cherry-pick the release commit from the release branch to `dev` manually and create a PR. If there are merge conflicts, accept the release-branch side.
-  ```sh
-  git checkout -b ci/cherry-pick-release-commits origin/dev
-  git cherry-pick origin/<release-branch>
-  gh pr create --fill
-  ```
+    - If the cherry-pick PR 🍒 was not created successfully, inspect the workflow logs before retrying. From a clean working tree, fetch the latest branches and cherry-pick the actual release commit onto a new branch based on `origin/dev`:
+      ```sh
+      git fetch origin
+      git checkout -b ci/cherry-pick-release-commit origin/dev
+      git cherry-pick <release-commit-sha>
+      ```
+    - Resolve changelogs using the release commit. For package versions and `pnpm-lock.yaml`, retain `dev` when its Components version is newer than the release; otherwise use the release version. Do not blindly accept the release side for every conflict. This matches the [workflow's conflict handling](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/deploy-latest.yaml).
+    - Finish the cherry-pick if conflicts occurred, then push the branch and open a PR targeting `dev`:
+      ```sh
+      git push -u origin HEAD
+      gh pr create --fill --base dev --label "skip visual snapshots"
+      ```
 
 11. Review and merge the cherry-pick PR.
 12. Change the `dev` branch's required approvals back to 1 and save (see [#prevent-merging-pull-requests](#prevent-merging-pull-requests)).
@@ -86,16 +98,16 @@ Refer to the [#troubleshooting](#troubleshooting) section if something went wron
 
 If a release is unsuccessful, try the following steps:
 
-1. Find the workflow run for the release in the [`deploy-latest.yml` action](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml), and view the logs to find the error message.
+1. Find the workflow run for the release in the [`deploy-latest.yaml` action](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yaml), and view the logs to find the error message.
 2. Fix the error. In some cases, you can resolve the issue with a temporary solution and fix the CI after the release is complete. For example, if a generated file prevents the release because it leaves the working tree unclean, build locally and submit a PR with the updated file. This avoids the time pressure of determining a permanent fix during the release. Reach out to Franco if the solution is unclear.
 3. Once the PR with the fix is merged, make sure the new workflow run passes.
-4. **IMPORTANT:** If the new release appears in [GitHub releases](https://github.com/Esri/calcite-design-system/releases) but not on NPM, you'll need to release locally. This means the error involved publishing to NPM, which happens after releases and tags are created on GitHub. To release locally, run:
+4. **IMPORTANT:** If the new release appears in [GitHub releases](https://github.com/Esri/calcite-design-system/releases) but not on npm, inspect the logs and confirm which packages failed to publish. GitHub releases and tags are created before npm publishing. If local publishing is required, check out the exact release commit on its release branch, use a clean working tree and the configured Node/pnpm versions, and authenticate to npm with publishing privileges. Then run:
 
    ```sh
-   npm install && npm run build && npm test && npm run publish:latest
+   pnpm install --frozen-lockfile && pnpm build && pnpm test && pnpm publish:latest
    ```
 
-If anything else comes up, please reach out to Franco for help.
+Verify all package versions and dist-tags after recovery, and complete any remaining release-asset upload or cherry-pick steps from the failed workflow. If anything else comes up, reach out to Franco for help.
 
 ## next releases
 
@@ -107,15 +119,17 @@ If anything else comes up, please reach out to Franco for help.
 To disable `next` releases, set the `NEXT_RELEASE_ENABLED` GitHub secret to anything other than `true`. To release `next` manually, run the following commands from the monorepo's root directory on the `dev` branch:
 
 ```sh
-# Make sure you do not have any unsaved work.
+# Start with a clean working tree; clean also removes untracked files.
 git checkout dev
-npm run clean
-npm install
-npm test
-npm run version:next
+git pull --ff-only
+pnpm clean
+pnpm install --frozen-lockfile
+pnpm version:next
 # Verify that the changelog and package versions look correct.
-npm run publish:next
-npm run util:push-tags
+pnpm build
+pnpm test
+pnpm publish:next
+pnpm util:push-tags
 ```
 
 **IMPORTANT:** If you need to change anything after running `version:next` (e.g., a changelog entry), amend the previous commit and recreate all tags using the new SHA (or `HEAD`) before continuing. For example:
