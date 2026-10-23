@@ -58,6 +58,8 @@ tags: [design, a11y, conventions]
 
 Esri targets WCAG 2.1 AA compliance, so large text and graphical elements need to pass a luminance contrast ratio of 3:1 and regular text needs to pass 4.5:1.
 
+WCAG 2.2 adds criteria beyond WCAG 2.1, including [Focus Not Obscured (Minimum)](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum) and [Target Size (Minimum)](https://www.w3.org/TR/WCAG22/#target-size-minimum). Review the current requirements with the accessibility team when establishing an application's conformance target; this page does not replace a full WCAG review.
+
 Large text equates 18pt or 14pt bold and greater. Regular sized text is anything less than that.
 
 > Note: Windows also provides a high contrast mode that is designed to improve text legibility and readability. It is often used by people with low-vision. High contrast mode will force a preset color palette on the browsing experience, but it also disables background images.
@@ -73,7 +75,7 @@ Approximately 300 million people in the world have some type of color vision def
 ### Color resources
 
 - [Color Contrast Checker](https://coolors.co/contrast-checker/000000-73777d)
-- [Adobe Color](https://coolors.co/contrast-checker/000000-73777d)
+- [Adobe Color](https://color.adobe.com/create/color-wheel)
 - [Color Oracle](https://colororacle.org/)
 
 ### WCAG Success Criteria for Color
@@ -82,7 +84,7 @@ Approximately 300 million people in the world have some type of color vision def
 - [1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG21/#contrast-minimum)
 - [1.4.11 Non-Text Contrast](https://www.w3.org/TR/WCAG21/#non-text-contrast)
 
-[scroll to top](#design-quick-start-guide)
+[scroll to top](#accessibility-design-conventions)
 
 ## 2. Typography
 
@@ -104,7 +106,7 @@ Smart typography choices can improve readability for individuals with dyslexia, 
 - [Magnifier](https://support.microsoft.com/en-us/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198)
 - Zoom: [Firefox](https://support.mozilla.org/en-US/kb/font-size-and-zoom-increase-size-of-web-pages) | [Chrome](https://support.google.com/chrome/answer/96810) | [Edge](https://support.microsoft.com/en-us/microsoft-edge/accessibility-features-in-microsoft-edge-4c696192-338e-9465-b2cd-bd9b698ad19a) | [Safari](https://support.apple.com/guide/safari/zoom-in-on-webpages-ibrw1068/mac)
 
-[scroll to top](#design-quick-start-guide)
+[scroll to top](#accessibility-design-conventions)
 
 ## 3. Information hierarchy
 
@@ -118,7 +120,7 @@ Headings allow assistive technologies to automatically identify section headings
 
 ### Links
 
-Link text should be meaningful and inform the individual where the link will take them. For example, “Learn more about WCAG 4.1.3” instead of “Learn More”. Links should be associated with a unique identifier, such as an item title using aria-labelledby.
+Link text should be meaningful and inform the individual where the link will take them. For example, “Learn more about WCAG 4.1.3” instead of “Learn More”. Links should have an accessible name from their text content. Use `aria-labelledby` when additional context, such as an item title, is needed to distinguish repeated links.
 
 Body links should be denoted with a style other than color and should either avoid opening in a new tab or display an indicator, such as an icon or supporting text, that communicates it as such.
 
@@ -152,7 +154,7 @@ A well thought out page structure helps all users, especially those who navigate
 - [3.2.4 Consistent Identification](https://www.w3.org/TR/WCAG21/#consistent-identification)
 - [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG21/#labels-or-instructions)
 
-[scroll to top](#design-quick-start-guide)
+[scroll to top](#accessibility-design-conventions)
 
 ## 4. Forms
 
@@ -181,7 +183,7 @@ Elements that are grouped need to be associated with related form controls, such
 
 #### Disabled buttons
 
-It may not always be clear to an individual why a button is disabled. Due to its disabled state, an individual cannot interact with the button to use error messaging to inform their understanding. When disabling a button is necessary, it's recommended to add a tooltip or supporting text explaining why.
+It may not always be clear why a button is disabled. When disabling a button is necessary, provide persistent supporting text explaining why. A tooltip alone is insufficient when the disabled control cannot receive keyboard focus.
 
 ### User notifications
 
@@ -221,7 +223,7 @@ A well-designed form can be helpful to all users. Whereas poorly designed forms 
 - [3.3 Input Assistance](https://www.w3.org/TR/WCAG21/#input-assistance)
 - [4.1.2 Name, Role, Value](https://www.w3.org/TR/WCAG21/#name-role-value)
 
-[scroll to top](#design-quick-start-guide)
+[scroll to top](#accessibility-design-conventions)
 
 ## 5. Images
 
@@ -231,15 +233,15 @@ When adding images to content, use alt text to provide a succinct description th
 
 Background images do not support the application of alt text in the same manner as images do because they are rendered with CSS. They can be marked up to communicate as an image, but it requires role="img" and an aria-label rather than an alt attribute.
 
-> Tip: Remember Windows High Contrast Mode will disable background images, so if using them to convey information, add an aria-label.
+> Tip: Windows forced-colors modes may suppress non-URL background images and alter colors. An `aria-label` does not provide a visible replacement; do not rely on a CSS background alone to convey essential information.
 
 ### Icons
 
-If an icon has a functional purpose, such as indicating a menu expands, it should have alt text. For vector-based icons such as iconfonts or SVGs, the alt text should be added via an aria-label.
+If an icon conveys information not already provided by its control's accessible name, provide an accessible text alternative. Name icon-only buttons on the button itself and hide redundant SVGs from assistive technologies.
 
-To support the screen reader, NVDA, SVGs must also have role="img" to be read.
+For standalone informative SVGs, use `role="img"` and an accessible name.
 
-If the icon is decorative and describing it would be redundant to surrounding content, then it should be marked as decorative. To hide SVGs from screen readers, use aria-hidden="true". Do not use aria-hidden="false" as screen reader support is inconsistent.
+If the icon is decorative or redundant with surrounding content, hide it from screen readers using `aria-hidden="true"`. Setting `aria-hidden="false"` does not override a hidden ancestor.
 
 While not always possible due to mobile or internationalization, it is best practice to include a visible label with icons in buttons as this reduces the guesswork of an icon's label when using voice dictation software.
 
@@ -253,9 +255,9 @@ Adding alternative text to graphics benefits anyone who may be using a screen re
 - [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG21/#info-and-relationships)
 - [1.3.3 Sensory Characteristics](https://www.w3.org/TR/WCAG21/#sensory-characteristics)
 - [1.4.5 Images of Text](https://www.w3.org/TR/WCAG21/#images-of-text)
-- [1.4.11 Non-Text Content](https://www.w3.org/TR/WCAG21/#non-text-contrast)
+- [1.4.11 Non-Text Contrast](https://www.w3.org/TR/WCAG21/#non-text-contrast)
 
-[scroll to top](#design-quick-start-guide)
+[scroll to top](#accessibility-design-conventions)
 
 ## 6. Animation
 
@@ -274,7 +276,7 @@ For individuals who have motion sensitivities, whether that rooted in a vestibul
 - [2.3.1 Three Flashes or Below Threshold](https://www.w3.org/TR/WCAG21/#three-flashes-or-below-threshold)
 - [2.5.4 Motion Actuation](https://www.w3.org/TR/WCAG21/#motion-actuation)
 
-[scroll to top](#design-quick-start-guide)
+[scroll to top](#accessibility-design-conventions)
 
 ## 7. Writing and labels
 
@@ -298,7 +300,7 @@ Providing clear and unambiguous content, instructions and/or labels benefits eve
 - [3.3.1 Error Identification](https://www.w3.org/TR/WCAG21/#error-identification)
 - [3.3.2 Labels or Instructions](https://www.w3.org/TR/WCAG21/#labels-or-instructions)
 - [3.3.3 Error Suggestion](https://www.w3.org/TR/WCAG21/#error-suggestion)
-- [3.3.4 Error Prevention (Legal, Financial, Data)](https://www.w3.org/TR/WCAG21/#error-suggestion)
+- [3.3.4 Error Prevention (Legal, Financial, Data)](https://www.w3.org/TR/WCAG21/#error-prevention-legal-financial-data)
 - [3.3.5 Help](https://www.w3.org/TR/WCAG21/#help)
 
-[scroll to top](#design-quick-start-guide)
+[scroll to top](#accessibility-design-conventions)

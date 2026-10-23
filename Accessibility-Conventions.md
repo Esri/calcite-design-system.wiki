@@ -2,7 +2,7 @@
 tags: [a11y, conventions]
 ---
 
-Calcite Components leverages the [W3C Accessibility Standards](https://www.w3.org/WAI/standards-guidelines) to ensure the applications and experiences are usable by a wide range of audiences. There also pages for [[accessibility-design-conventions]] and [[accessibility-developer-conventions]]. Additional considerations in designing for individuals include:
+Calcite Components leverages the [W3C Accessibility Standards](https://www.w3.org/WAI/standards-guidelines) to help make applications and experiences usable by a wide range of audiences. There are also pages for [[accessibility-design-conventions]] and [[accessibility-developer-conventions]]. Additional considerations in designing for individuals include:
 
 | Designing for Individuals                  | Do                                                                                                                                                                               | Don't                                                                                                                                                                                  |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,7 +31,7 @@ Calcite Components leverages the [W3C Accessibility Standards](https://www.w3.or
 - Content does not lose context when zoomed/enlarged - <mark>development</mark>
 - Site should not time out unexpectedly - <mark>design</mark>, <mark>development</mark>
 - Pages are understandable with no styles enabled - <mark>development</mark>
-- Web page size should not exceed 500k - <mark>development</mark>
+- Keep page weight and loading times appropriate for users on slower connections; WCAG does not prescribe a fixed page-size limit - <mark>development</mark>
 
 ### Keyboard & assistive technology
 
@@ -42,7 +42,7 @@ Calcite Components leverages the [W3C Accessibility Standards](https://www.w3.or
 - Allow keyboard users to skip navigation - <mark>development</mark>
 - Offer multiple ways to find pages on your website - <mark>design</mark>
 - Use ARIA landmarks where applicable - <mark>development</mark>
-- Set focus on modals, popovers, alerts, etc. - <mark>development</mark>
+- Manage focus according to the interaction pattern: move focus into modal dialogs and restore it on close; do not move focus to non-modal alerts or status messages solely to announce them - <mark>development</mark>
 
 ### Multimedia & data visualization
 

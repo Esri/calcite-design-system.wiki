@@ -2,6 +2,10 @@
 tags: [a11y, conventions]
 ---
 
+# Roles
+
+Use native HTML controls where possible. These role examples illustrate semantics, not complete interactive widgets: ARIA does not add keyboard behavior. Implement the corresponding [ARIA Authoring Practices patterns](https://www.w3.org/WAI/ARIA/apg/patterns/), including focus management and state updates, before using custom widgets.
+
 <details>
     <summary>Table of Contents</summary>
 
@@ -55,26 +59,26 @@ Standalone user interface widgets or as part of larger, composite widgets.
 
 | Widget Role Name             | Description                                                                                                                                                                    | Resources                                                                                                                                                       |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| button                       | An `input` that allows for user-triggered actions when activated. Reference related `link` widget role.                                                               | [W3C](https://www.w3.org/TR/wai-aria-1.1/#button), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role)                     |
-| checkbox                     | A checkable `input` that has three possible values: `true`, `false`, or `mixed`.                                                                                               | [W3C](https://www.w3.org/TR/wai-aria-1.1/#checkbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/checkbox_role)                 |
-| gridcell                     | A cell in a `grid` or `treegrid`.                                                                                                                                              | [W3C](https://www.w3.org/TR/wai-aria-1.1/#gridcell), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/gridcell_role)                 |
-| link                         | An interactive reference to an internal or external resource that, when activated, causes the user agent to navigate to that resource. Reference related `button` widget role. | [W3C](https://www.w3.org/TR/wai-aria-1.1/#link), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/link_role)                         |
-| menuitem                     | An option in a set of choices contained by a `menu` or `menubar`.                                                                                                              | [W3C](https://www.w3.org/TR/wai-aria-1.1/#menuitem), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menuitem_role)                 |
-| menuitemcheckbox             | A `menuitem` with a checkable state whose possible values are `true`, `false`, or `mixed`.                                                                                     | [W3C](https://www.w3.org/TR/wai-aria-1.1/#menuitemcheckbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menuitemcheckbox_role) |
-| menuitemradio                | A checkable `menuitem` in a set of elements with the same role, only one of which can be checked at a time.                                                                    | [W3C](https://www.w3.org/TR/wai-aria-1.1/#menuitemradio), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menuitemradio_role)       |
-| option                       | A selectable item in a `select` list.                                                                                                                                          | [W3C](https://www.w3.org/TR/wai-aria-1.1/#option), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/option_role)                     |
-| progressbar                  | An element that displays the progress status for tasks that take a long time.                                                                                                  | [W3C](https://www.w3.org/TR/wai-aria-1.1/#progressbar), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role)           |
-| radio                        | A checkable input in a group of elements with the same role, only one of which can be checked at a time.                                                                       | [W3C](https://www.w3.org/TR/wai-aria-1.1/#radio), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/radio_role)                       |
-| scrollbar                    | A graphical object that controls the scrolling of content within a viewing area, regardless of whether the content is fully displayed within the viewing area.                 | [W3C](https://www.w3.org/TR/wai-aria-1.1/#scrollbar), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/scrollbar_role)               |
-| searchbox                    | A type of textbox intended for specifying search criteria. See related `textbox` and `search`.                                                                                 | [W3C](https://www.w3.org/TR/wai-aria-1.1/#searchbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/searchbox_role)               |
-| separator (_when focusable_) | A divider that separates and distinguishes sections of content or groups of menuitems.                                                                                         | [W3C](https://www.w3.org/TR/wai-aria-1.1/#separator), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/separator_role)               |
-| slider                       | A user input where the user selects a value from within a given range.                                                                                                         | [W3C](https://www.w3.org/TR/wai-aria-1.1/#slider), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/slider_role)                     |
-| spinbutton                   | A form of `range` that expects the user to select from among discrete choices.                                                                                                 | [W3C](https://www.w3.org/TR/wai-aria-1.1/#spinbutton), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/spinbutton_role)             |
-| switch                       | A type of checkbox that represents on/off values, as opposed to checked/unchecked values. Reference related `checkbox` widget role.                                            | [W3C](https://www.w3.org/TR/wai-aria-1.1/#switch), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/switch_role)                     |
-| tab                          | A grouping label providing a mechanism for selecting the tab content that is to be rendered to the user.                                                                       | [W3C](https://www.w3.org/TR/wai-aria-1.1/#tab), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tab_role)                           |
-| tabpanel                     | A container for the resources associated with a `tab`, where each `tab` is contained in a `tablist`.                                                                           | [W3C](https://www.w3.org/TR/wai-aria-1.1/#tabpanel), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tabpanel_role)                 |
-| textbox                      | A type of input that allows free-form text as its value.                                                                                                                       | [W3C](https://www.w3.org/TR/wai-aria-1.1/#textbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/textbox_role)                   |
-| treeitem                     | An option item of a `tree`. This is an element within a tree that may be expanded or collapsed if it contains a sub-level group of tree item elements.                         | [W3C](https://www.w3.org/TR/wai-aria-1.1/#treeitem), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/treeitem_role)                 |
+| button                       | An interactive control that performs an action when activated. Reference related `link` widget role.                                                               | [W3C](https://www.w3.org/TR/wai-aria-1.2/#button), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role)                     |
+| checkbox                     | A checkable `input` that has three possible values: `true`, `false`, or `mixed`.                                                                                               | [W3C](https://www.w3.org/TR/wai-aria-1.2/#checkbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/checkbox_role)                 |
+| gridcell                     | A cell in a `grid` or `treegrid`.                                                                                                                                              | [W3C](https://www.w3.org/TR/wai-aria-1.2/#gridcell), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/gridcell_role)                 |
+| link                         | An interactive reference to an internal or external resource that, when activated, causes the user agent to navigate to that resource. Reference related `button` widget role. | [W3C](https://www.w3.org/TR/wai-aria-1.2/#link), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/link_role)                         |
+| menuitem                     | An option in a set of choices contained by a `menu` or `menubar`.                                                                                                              | [W3C](https://www.w3.org/TR/wai-aria-1.2/#menuitem), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menuitem_role)                 |
+| menuitemcheckbox             | A `menuitem` with a checkable state whose possible values are `true`, `false`, or `mixed`.                                                                                     | [W3C](https://www.w3.org/TR/wai-aria-1.2/#menuitemcheckbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menuitemcheckbox_role) |
+| menuitemradio                | A checkable `menuitem` in a set of elements with the same role, only one of which can be checked at a time.                                                                    | [W3C](https://www.w3.org/TR/wai-aria-1.2/#menuitemradio), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menuitemradio_role)       |
+| option                       | A selectable item in a `select` list.                                                                                                                                          | [W3C](https://www.w3.org/TR/wai-aria-1.2/#option), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/option_role)                     |
+| progressbar                  | An element that displays the progress status for tasks that take a long time.                                                                                                  | [W3C](https://www.w3.org/TR/wai-aria-1.2/#progressbar), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role)           |
+| radio                        | A checkable input in a group of elements with the same role, only one of which can be checked at a time.                                                                       | [W3C](https://www.w3.org/TR/wai-aria-1.2/#radio), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/radio_role)                       |
+| scrollbar                    | A graphical object that controls the scrolling of content within a viewing area, regardless of whether the content is fully displayed within the viewing area.                 | [W3C](https://www.w3.org/TR/wai-aria-1.2/#scrollbar), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/scrollbar_role)               |
+| searchbox                    | A type of textbox intended for specifying search criteria. See related `textbox` and `search`.                                                                                 | [W3C](https://www.w3.org/TR/wai-aria-1.2/#searchbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/searchbox_role)               |
+| separator (_when focusable_) | A divider that separates and distinguishes sections of content or groups of menuitems.                                                                                         | [W3C](https://www.w3.org/TR/wai-aria-1.2/#separator), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/separator_role)               |
+| slider                       | A user input where the user selects a value from within a given range.                                                                                                         | [W3C](https://www.w3.org/TR/wai-aria-1.2/#slider), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/slider_role)                     |
+| spinbutton                   | A form of `range` that expects the user to select from among discrete choices.                                                                                                 | [W3C](https://www.w3.org/TR/wai-aria-1.2/#spinbutton), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/spinbutton_role)             |
+| switch                       | A type of checkbox that represents on/off values, as opposed to checked/unchecked values. Reference related `checkbox` widget role.                                            | [W3C](https://www.w3.org/TR/wai-aria-1.2/#switch), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/switch_role)                     |
+| tab                          | A grouping label providing a mechanism for selecting the tab content that is to be rendered to the user.                                                                       | [W3C](https://www.w3.org/TR/wai-aria-1.2/#tab), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tab_role)                           |
+| tabpanel                     | A container for the resources associated with a `tab`, where each `tab` is contained in a `tablist`.                                                                           | [W3C](https://www.w3.org/TR/wai-aria-1.2/#tabpanel), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tabpanel_role)                 |
+| textbox                      | A type of input that allows free-form text as its value.                                                                                                                       | [W3C](https://www.w3.org/TR/wai-aria-1.2/#textbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/textbox_role)                   |
+| treeitem                     | An option item of a `tree`. This is an element within a tree that may be expanded or collapsed if it contains a sub-level group of tree item elements.                         | [W3C](https://www.w3.org/TR/wai-aria-1.2/#treeitem), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/treeitem_role)                 |
 
 [scroll to top](#3-composite-roles)
 
@@ -84,18 +88,18 @@ Defining general role concepts, used for existence purposes only. **Authors must
 
 | Abstract Role Name | Description                                                                                                                                                                                                                                                                                                                                       | Resources                                                                                                                                             |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| command            | A form of widget that performs an action but does not receive input data.                                                                                                                                                                                                                                                                         | [W3C](https://www.w3.org/TR/wai-aria-1.1/#command), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/composite_role)       |
-| composite          | A widget that may contain navigable descendants or owned children.                                                                                                                                                                                                                                                                                | [W3C](https://www.w3.org/TR/wai-aria-1.1/#composite), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/composite_role)     |
-| input              | A generic type of widget that allows user input.                                                                                                                                                                                                                                                                                                  | [W3C](https://www.w3.org/TR/wai-aria-1.1/#input), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/input_role)             |
-| landmark           | A perceivable section containing content that is relevant to a specific, author-specified purpose and sufficiently important that users will likely want to be able to navigate to the section easily and to have it listed in a summary of the page. Such a page summary could be generated dynamically by a user agent or assistive technology. | [W3C](https://www.w3.org/TR/wai-aria-1.1/#landmark), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/landmark_role)       |
-| range              | An input representing a range of values that can be set by the user.                                                                                                                                                                                                                                                                              | [W3C](https://www.w3.org/TR/wai-aria-1.1/#range), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/range_role)             |
-| roletype           | The base role from which all other roles in this taxonomy inherit.                                                                                                                                                                                                                                                                                | [W3C](https://www.w3.org/TR/wai-aria-1.1/#roletype), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/roletype_role)       |
-| section            | A renderable structural containment unit in a document or application.                                                                                                                                                                                                                                                                            | [W3C](https://www.w3.org/TR/wai-aria-1.1/#section), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/section_role)         |
-| sectionhead        | A structure that labels or summarizes the topic of its related section.                                                                                                                                                                                                                                                                           | [W3C](https://www.w3.org/TR/wai-aria-1.1/#sectionhead), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/sectionhead_role) |
-| select             | A form widget that allows the user to make selections from a set of choices.                                                                                                                                                                                                                                                                      | [W3C](https://www.w3.org/TR/wai-aria-1.1/#select), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/select_role)           |
-| structure          | A document structural element.                                                                                                                                                                                                                                                                                                                    | [W3C](https://www.w3.org/TR/wai-aria-1.1/#structure), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/structure_role)     |
-| widget             | An interactive component of a graphical user interface (GUI).                                                                                                                                                                                                                                                                                     | [W3C](https://www.w3.org/TR/wai-aria-1.1/#widget), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/widget_role)           |
-| window             | A browser or application window.                                                                                                                                                                                                                                                                                                                  | [W3C](https://www.w3.org/TR/wai-aria-1.1/#window), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/window_role)           |
+| command            | A form of widget that performs an action but does not receive input data.                                                                                                                                                                                                                                                                         | [W3C](https://www.w3.org/TR/wai-aria-1.2/#command), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/composite_role)       |
+| composite          | A widget that may contain navigable descendants or owned children.                                                                                                                                                                                                                                                                                | [W3C](https://www.w3.org/TR/wai-aria-1.2/#composite), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/composite_role)     |
+| input              | A generic type of widget that allows user input.                                                                                                                                                                                                                                                                                                  | [W3C](https://www.w3.org/TR/wai-aria-1.2/#input), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/input_role)             |
+| landmark           | A perceivable section containing content that is relevant to a specific, author-specified purpose and sufficiently important that users will likely want to be able to navigate to the section easily and to have it listed in a summary of the page. Such a page summary could be generated dynamically by a user agent or assistive technology. | [W3C](https://www.w3.org/TR/wai-aria-1.2/#landmark), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/landmark_role)       |
+| range              | An input representing a range of values that can be set by the user.                                                                                                                                                                                                                                                                              | [W3C](https://www.w3.org/TR/wai-aria-1.2/#range), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/range_role)             |
+| roletype           | The base role from which all other roles in this taxonomy inherit.                                                                                                                                                                                                                                                                                | [W3C](https://www.w3.org/TR/wai-aria-1.2/#roletype), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/roletype_role)       |
+| section            | A renderable structural containment unit in a document or application.                                                                                                                                                                                                                                                                            | [W3C](https://www.w3.org/TR/wai-aria-1.2/#section), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/section_role)         |
+| sectionhead        | A structure that labels or summarizes the topic of its related section.                                                                                                                                                                                                                                                                           | [W3C](https://www.w3.org/TR/wai-aria-1.2/#sectionhead), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/sectionhead_role) |
+| select             | A form widget that allows the user to make selections from a set of choices.                                                                                                                                                                                                                                                                      | [W3C](https://www.w3.org/TR/wai-aria-1.2/#select), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/select_role)           |
+| structure          | A document structural element.                                                                                                                                                                                                                                                                                                                    | [W3C](https://www.w3.org/TR/wai-aria-1.2/#structure), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/structure_role)     |
+| widget             | An interactive component of a graphical user interface (GUI).                                                                                                                                                                                                                                                                                     | [W3C](https://www.w3.org/TR/wai-aria-1.2/#widget), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/widget_role)           |
+| window             | A browser or application window.                                                                                                                                                                                                                                                                                                                  | [W3C](https://www.w3.org/TR/wai-aria-1.2/#window), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/window_role)           |
 
 [scroll to top](#3-composite-roles)
 
@@ -104,9 +108,9 @@ Defining general role concepts, used for existence purposes only. **Authors must
 ### i. combobox
 
 The `combobox` role is for input that controls another element, such as a listbox or grid, that can dynamically pop up to help the user set the value of the input.
-The popup can be a `listbox`, `grid`, `tree`, or `dialog`. Superclass role of `select`.
+The popup can be a `listbox`, `grid`, `tree`, or `dialog`.
 
-Learn more about the combobox role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#combobox) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/combobox_role).
+Learn more about the combobox role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#combobox) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/combobox_role).
 
 #### Combobox example
 
@@ -125,7 +129,7 @@ Learn more about the combobox role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#
   aria-expanded="false"
   aria-controls="season-listbox"
 />
-<ul id="season-listbox" role="listbox" aria-label="Seasons">
+<ul id="season-listbox" role="listbox" aria-label="Seasons" hidden>
   <li id="opt-winter" role="option">Winter</li>
   <li id="opt-spring" role="option">Spring</li>
   <li id="opt-summer" role="option">Summer</li>
@@ -139,7 +143,7 @@ Learn more about the combobox role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `↓`                      | Moves focus to the next option, or to the first option if none was selected.                                                                                                                                                                                                                                                                                                                                                                    |
 | `Alt` + `↓` (_Optional_) | If the popup is available but not displayed, displays the popup without moving focus.                                                                                                                                                                                                                                                                                                                                                           |
-| `↑`                      | Moves focus to the previous option. Moving focus to the first option if focus was originally on the last option.                                                                                                                                                                                                                                                                                                                                |
+| `↑`                      | Moves to the previous option; when the popup is closed, may open it and move to the last option. DOM focus remains on the input for a listbox popup using `aria-activedescendant`.                                                                                                                                                                                                                                                                                                                                |
 | `Alt` + `↑` (_Optional_) | If the popup has focus, returns focus to the combobox, otherwise it closes the popup.                                                                                                                                                                                                                                                                                                                                                           |
 | `Enter`                  | If the combobox is editable and an autocomplete suggestion is selected in the popup, accepts the suggestion either by placing the input cursor at the end of the accepted value in the combobox or by performing a default action on the value. For example, in a messaging application, the default action may be to add the accepted value to a list of message recipients and then clear the combobox so the user can add another recipient. |
 
@@ -149,7 +153,7 @@ Learn more about the combobox role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#
 
 The `grid` role contains one or more rows of cells. The position of each cell is significant and can be focused using keyboard input.
 
-Learn more about the grid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#grid) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/grid_role).
+Learn more about the grid role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#grid) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/grid_role).
 
 #### Grid Example
 
@@ -175,7 +179,7 @@ Learn more about the grid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#grid
   <tbody role="rowgroup">
     <tr role="row">
       <th scope="row" role="rowheader" class="sr-only">Item 1</th>
-      <!-- Note: for keyboard accessibility, all td elements, such as an input must contain a tabindex of 0 -->
+      <!-- Script a single tab stop and move focus between cells with arrow keys. -->
       <!-- example 1:
            <input tabindex="0" type="checkbox" id="{{WCAG 2.0 1.4.1}}-select">
            <label for="{{WCAG 2.0 1.4.1}}-select">{{WCAG 2.0 1.4.1}}</label>
@@ -183,7 +187,7 @@ Learn more about the grid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#grid
       <!-- example 2:
            <button tabindex="0">Success Criterion <span class="sr-only">{{WCAG 2.0 1.4.1}}</span></button>
       -->
-      <td role="gridcell" tabindex="-1">1.4.1</td>
+      <td role="gridcell" tabindex="0">1.4.1</td>
       <td role="gridcell" tabindex="-1">WCAG 2.0</td>
     </tr>
     <tr role="row">
@@ -224,9 +228,9 @@ To activate the interactive component, they will use the `return` and `space` ke
 
 ### iii. listbox
 
-The `listbox` role is used for lists from which a user may select one or more items which are static, unlike HTML `<select>` elements, may contain images.
+The `listbox` role identifies a widget from which users select one or more options. Prefer native `<select>` where it meets the requirements. Listbox options may include decorative images but must not contain independently interactive controls; use a grid pattern for those.
 
-Learn more about the listbox role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#listbox) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/listbox_role).
+Learn more about the listbox role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#listbox) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/listbox_role).
 
 #### Listbox Example
 
@@ -236,21 +240,13 @@ Learn more about the listbox role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#l
 
 ```html
 <!-- Listbox role example -->
-<p id="listbox-label" role="label">Season</p>
-<input
-  type="text"
-  aria-labelledby="listbox-label"
-  role="combobox"
-  aria-expanded="true"
-  aria-autocomplete="list"
-  aria-owns="season-listbox"
-  aria-activedescendant="selected-option"
-/>
-<ul role="listbox" id="season-listbox">
-  <li role="option">Winter</li>
-  <li role="option" id="selected-option">Spring</li>
-  <li role="option">Summer</li>
-  <li role="option">Autumn</li>
+<p id="listbox-label">Season</p>
+<ul role="listbox" id="season-listbox" aria-labelledby="listbox-label"
+    tabindex="0" aria-activedescendant="selected-option">
+  <li role="option" id="season-winter" aria-selected="false">Winter</li>
+  <li role="option" id="selected-option" aria-selected="true">Spring</li>
+  <li role="option" id="season-summer" aria-selected="false">Summer</li>
+  <li role="option" id="season-autumn" aria-selected="false">Autumn</li>
 </ul>
 ```
 
@@ -271,7 +267,7 @@ _Multiple selection_:
 
 If none of the options are selected before the `listbox` receives focus, focus is set on the first option and there is no automatic change in the selected state. If one or more options are selected before the `listbox` receives focus, focus is set on the first option in the list that is selected.
 
-Recommended selection model, holding modifier keys, such as `Shift` or `ctrl`, is not necessary:
+Recommended multiple-selection model: modifier keys such as `Shift` or `Ctrl` are not required for basic selection.
 
 | Key                                    | Function                                                                                                        |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -291,7 +287,7 @@ The `menu` role offers a list of choices to the user, often a list of common act
 
 For keyboard accessibility, authors **should** manage focus of descendants for all instances of this role. Elements within the role menu have an implicit `aria-orientation` value of `vertical`.
 
-Learn more about the menu role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#menu) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menu_role).
+Learn more about the menu role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#menu) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menu_role).
 
 #### Menu Example
 
@@ -302,27 +298,28 @@ Learn more about the menu role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#menu
 ```html
 <!-- Menu role example -->
 <div class="dropdown">
-  <button type="button" id="dropdown-menu">
+  <button type="button" id="dropdown-menu" aria-haspopup="menu"
+          aria-expanded="false" aria-controls="actions-menu">
     Actions
     <span class="caret"></span>
   </button>
-  <!-- Selection mode: Single -->
-  <ul role="menu">
-    Create
-    <li><a role="menuitemradio" class="dropdown-item">Event</a></li>
-    <li>
-      <a role="menuitemradio" class="dropdown-item" aria-checked="true"
-        >Survey</a
-      >
+  <ul role="menu" id="actions-menu" aria-labelledby="dropdown-menu" hidden>
+    <li role="none">
+      <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false">Event</button>
     </li>
-    <li><a role="menuitemradio" class="dropdown-item">Poll</a></li>
-  </ul>
-  <ul class="dropdown-separator" role="separator"></ul>
-  <!-- Selection mode: Multi -->
-  <ul role="menu">
-    Save
-    <li><a role="menuitemcheckbox" class="dropdown-item">Save</a></li>
-    <li><a role="menuitemcheckbox" class="dropdown-item">Duplicate</a></li>
+    <li role="none">
+      <button type="button" role="menuitemradio" tabindex="-1" aria-checked="true">Survey</button>
+    </li>
+    <li role="none">
+      <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false">Poll</button>
+    </li>
+    <li role="separator"></li>
+    <li role="none">
+      <button type="button" role="menuitemcheckbox" tabindex="-1" aria-checked="false">Save</button>
+    </li>
+    <li role="none">
+      <button type="button" role="menuitemcheckbox" tabindex="-1" aria-checked="false">Duplicate</button>
+    </li>
   </ul>
 </div>
 ```
@@ -332,7 +329,7 @@ Learn more about the menu role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#menu
 | Key                   | Function                                                                                                                                                   |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `space` <br/> `enter` | Activates the menu item, which is equivalent to activating the link element from which the menu item is made.                                              |
-| `Esc`                 | - Closes the menu. <br/> - Sets focus to the menu.                                                                                                         |
+| `Esc`                 | - Closes the menu and returns focus to the menu button or parent menu item.                                                                                                         |
 | `↑`                   | - Moves focus to the previous menu item. <br/> - Focus is on the first menu item, moves focus to the last menu item.                                       |
 | `↓`                   | - Moves focus to the next menu item. <br/> - If focus is on the last menu item, moves focus to the first menu item.                                        |
 | `Home`                | Moves focus to the first menu item.                                                                                                                        |
@@ -343,9 +340,9 @@ Learn more about the menu role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#menu
 
 ### v. menubar
 
-The `menubar` role is a presentation of a menu that usually remains visible and usually is presented horizontally. Superclass role of `menu`, and related to `toolbar`.
+The `menubar` role is a presentation of a menu that usually remains visible and is presented horizontally. It is a subclass of `menu` and is related to `toolbar`.
 
-Learn more about the menubar role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#menubar) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menubar_role).
+Learn more about the menubar role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#menubar) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/menubar_role).
 
 #### Menubar Example
 
@@ -409,9 +406,9 @@ Learn more about the menubar role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#m
 
 The `radiogroup` role is a group of radio buttons.
 
-**Note**: Some situations can be written using semantic HTML, which requires no CSS or JavaScript. Below are two examples, one with the `radiogroup` role, and the other with semantic HTML.
+**Note**: Native radio inputs provide selection semantics and keyboard behavior without custom JavaScript. The ARIA example needs scripted focus and selection management; the native example does not.
 
-Learn more about the radiogroup role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#radiogroup) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/radiogroup_role).
+Learn more about the radiogroup role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#radiogroup) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/radiogroup_role).
 
 #### Radiogroup Example
 
@@ -468,7 +465,8 @@ Learn more about the radiogroup role on [W3C](https://www.w3.org/TR/wai-aria-1.1
 | Key             | Function                            |
 | --------------- | ----------------------------------- |
 | `tab`           | Moves keyboard focus to radiogroup. |
-| `←` `→` `↑` `↓` | Moves up and down radio options.    |
+| `←` `→` `↑` `↓` | Moves to and checks the previous/next radio option, wrapping at either end. |
+| `space` | Checks the focused radio option. |
 
 [scroll to top](#roles)
 
@@ -478,7 +476,7 @@ The `tablist` role identifies the element that serves as the container for a set
 
 Each `tab` in a `tablist` serves as a label for one `tabpanel` and can be activated to display that panel. The `tablist` is the containing element for the set of tab elements contained.
 
-Learn more about the tablist role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#tablist) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tablist_role).
+Learn more about the tablist role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#tablist) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tablist_role).
 
 #### Tablist Example
 
@@ -489,49 +487,27 @@ Learn more about the tablist role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#t
 ```html
 <!-- Tablist role example -->
 <!-- tablist > tab roles -->
-<ul role="tablist">
-  <li
-    role="tab"
-    aria-selected="false"
-    aria-setsize="3"
-    aria-posinset="2"
-    tabindex="0"
-  >
-    Maps
-  </li>
-  <li
-    class="active"
-    role="tab"
-    aria-selected="true"
-    aria-setsize="3"
-    aria-posinset="1"
-    tabindex="0"
-  >
-    Layers
-  </li>
-  <li
-    role="tab"
-    aria-selected="false"
-    aria-setsize="3"
-    aria-posinset="3"
-    tabindex="0"
-  >
-    Data
-  </li>
-</ul>
+<div role="tablist" aria-label="Content">
+  <button type="button" id="tab-maps" role="tab" aria-selected="false"
+          aria-controls="panel-maps" tabindex="-1">Maps</button>
+  <button type="button" id="tab-layers" role="tab" aria-selected="true"
+          aria-controls="panel-layers" tabindex="0">Layers</button>
+  <button type="button" id="tab-data" role="tab" aria-selected="false"
+          aria-controls="panel-data" tabindex="-1">Data</button>
+</div>
 <!-- Tabpanel roles -->
 <div class="panels">
-  <article role="tabpanel" aria-hidden="true">..Maps panel content..</article>
-  <article class="active-panel" role="tabpanel" aria-hidden="false">
+  <article id="panel-maps" role="tabpanel" aria-labelledby="tab-maps" hidden>..Maps panel content..</article>
+  <article id="panel-layers" role="tabpanel" aria-labelledby="tab-layers" tabindex="0">
     ..Layers panel content..
   </article>
-  <article role="tabpanel" aria-hidden="true">..Data panel content..</article>
+  <article id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>..Data panel content..</article>
 </div>
 ```
 
 #### Keyboard functionality for Tablist
 
-If the `tablist` is horizontal, it does not listen for `↓` or `↑` so those keys can provide their normal browser scrolling functions even when focus is inside the `tablist`.
+If the `tablist` is horizontal, it does not listen for `↓` or `↑` so those keys can provide their normal browser scrolling functions even when focus is inside the `tablist`. The `↑` and `↓` rows below apply only to a vertical tablist.
 
 | Key                   | Function                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -552,7 +528,7 @@ If the `tablist` is horizontal, it does not listen for `↓` or `↑` so those k
 
 A `tree` is a widget that allows the user to select one or more items from a hierarchically organized collection. Any item in the hierarchy may have child tree items, `treeitem`. Tree items can be expanded or collapsed, showing and hiding their children.
 
-Learn more about the tree role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#tree) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tree_role).
+Learn more about the tree role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#tree) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tree_role).
 
 #### Tree Example
 
@@ -587,7 +563,7 @@ Learn more about the tree role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#tree
         </li>
         <!-- Tile layers subtree item (child), selected via aria-current -->
         <li role="none">
-          <a role="treeitem" aria-current>
+          <a role="treeitem" aria-current="page">
             <span class="label">Tile layers</span>
           </a>
         </li>
@@ -640,7 +616,7 @@ For a vertically oriented `tree`, which is the default orientation:
 | `↓`                | Moves focus to the next node that is focusable without opening or closing a node.                                                                                                                                                              |
 | `↑`                | Moves focus to the previous node that is focusable without opening or closing a node.                                                                                                                                                          |
 | `Home`             | Moves focus to the first node in the tree without opening or closing a node.                                                                                                                                                                   |
-| `End`              | Moves focus to the first node in the tree without opening or closing a node.                                                                                                                                                                   |
+| `End`              | Moves focus to the last node in the tree without opening or closing a node.                                                                                                                                                                    |
 | `Enter`            | Performs the default action of the currently focused node. For parent nodes, it opens or closes the node. In single-select trees, if the node has no children, selects the current node if not already selected (which is the default action). |
 | Type a character\* | - Focus moves to the next node with a name that starts with the typed character. <br/> - If multiple characters are typed in rapid succession, focus moves to the next node with a name that starts with the string of characters typed.       |
 | `*` (_optional_)   | Expands all siblings that are at the same level as the current node.                                                                                                                                                                           |
@@ -655,7 +631,7 @@ The `treegrid` role identifies an element as being grid whose rows can be expand
 
 It is important for all cells to be able to receive or contain keyboard focus because screen readers are generally in application reading mode, rather than their document reading mode, when users are interacting with the grid. While in application mode, a screen reader user hears only focusable elements and content that labels focusable elements. If content can't receive focus, screen reader users may unknowingly overlook elements contained in the `treegrid`.
 
-Learn more about the treegrid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#treegrid) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/treegrid_role).
+Learn more about the treegrid role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#treegrid) and [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/treegrid_role).
 
 #### Treegrid Example
 
@@ -664,7 +640,7 @@ Learn more about the treegrid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#
 ##### Treegrid Code
 
 ```html
-<!-- Treegrid role example -->
+<!-- Treegrid role example; JavaScript must manage focus and expanded rows. -->
 <table id="treegrid" role="treegrid" aria-label="Project hours">
   <colgroup>
     <col id="treegrid-column1" />
@@ -684,7 +660,7 @@ Learn more about the treegrid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#
       aria-setsize="1"
       aria-expanded="true"
     >
-      <td role="gridcell">All Projects</td>
+      <td role="gridcell" tabindex="0">All Projects</td>
       <td role="gridcell">360</td>
     </tr>
     <tr
@@ -747,7 +723,7 @@ Learn more about the treegrid role on [W3C](https://www.w3.org/TR/wai-aria-1.1/#
 
 #### Keyboard functionality for Treegrid
 
-Recommended selection model, holding modifier keys, such as `Shift` or `ctrl`, is not necessary:
+Selection behavior depends on the treegrid's supported selection model. `Home` and `End` move within the current row in a cell-focus model; `Ctrl+Home` and `Ctrl+End` move to the first and last row respectively.
 
 | Key                          | Function                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -759,8 +735,10 @@ Recommended selection model, holding modifier keys, such as `Shift` or `ctrl`, i
 | `↑`                          | If focus is on a row, moves focus one row up. If focus is on the first row, focus does not move. If focus is on a cell, moves focus one cell up. If focus is on the top cell in the column, focus does not move.                                                                                                                                                                                                                                                                                                                                        |
 | `Page Down`                  | If focus is on a row or cell, moves focus down a predetermined number of rows or cells. Usually, it moves down the equivalent of the height of the treegrid, scrolling so the bottom row in the currently visible set of rows becomes one of the first visible rows. If focus is in the last row , focus does not move.                                                                                                                                                                                                                                 |
 | `Page Up`                    | If focus is on a row or cell, moves focus up an predetermined number of rows. Usually, it moves up the equivalent of the height of the treegrid, scrolling so the top row in the currently visible set of rows becomes one of the last visible rows. If focus is in the first row, focus does not move.                                                                                                                                                                                                                                                 |
-| `Home` /<br> `Ctrl` + `Home` | If focus is on a row, moves focus to the first row. If focus is in the first row, focus does not move. If focus is on a cell, moves focus to the first cell in the row. If focus is in the first cell of the row, focus does not move.                                                                                                                                                                                                                                                                                                                  |
-| `End` /<br> `Ctrl` + `End`   | If focus is on a row, moves focus to the last row. If focus is in the last row, focus does not move. If focus is on a cell, moves focus to the last cell in the row. If focus is in the last cell of the row, focus does not move. If not all rows are present in the DOM, this can be used to focus on the last row present in the DOM, or on the last row available if the entire database were present in the DOM. <br/><br/> If a treegrid supports selection of cells, rows, or columns, the following keys are commonly used for these functions. |
+| `Home` | Moves to the first cell in the current row, or the first row when row focus is used.
+| `Ctrl` + `Home` | Moves to the first cell of the first row, or the first row when row focus is used.                                                                                                                                                                                                                                                                                                                  |
+| `End` | Moves to the last cell in the current row, or the last row when row focus is used.
+| `Ctrl` + `End` | Moves to the last cell of the last row, or the last row when row focus is used. With virtualized data, this may be the last rendered row rather than the last available row. |
 | `Ctrl` + `space`             | If focus is on a row, selects all cells. If focus is on a cell, selects the column that contains the focus.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `Shift` + `space`            | If focus is on a row, select the row. If focus is on a cell, select the row that contains the focus. If the treegrid includes a column with checkboxes for selecting rows, this key can also be used as a shortcut for checking the box when focus is not on the checkbox.                                                                                                                                                                                                                                                                              |
 | `Ctrl` + `A`                 | Selects all cells.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |

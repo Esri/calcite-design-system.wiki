@@ -63,101 +63,91 @@ class UIInputBroken extends HTMLElement {
 customElements.define("ui-input-broken", UIInputBroken);
 ```
 
-As of today there are no great workarounds for associating elements across the Shadow DOM boundary. Either all the associated elements should exist in the light DOM or Shadow DOM.
+ID-based associations do not automatically cross shadow-root boundaries. Keep related elements in the same tree where possible, or use the component's supported labeling API. Form-associated custom elements and `ElementInternals` provide host-level form and accessibility semantics, while reflected element-reference APIs such as [`ariaLabelledByElements`](https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaLabelledByElements) can support references within their permitted scope. Check browser and assistive-technology support; changing an internal input's ID alone does not fix a cross-root `<label for>` association.
 
-However, you _could_ extend the native element to allow an association.
-
-[scroll to top](#developer-quick-start-guide)
+[scroll to top](#accessibility-developer-conventions)
 
 ## 2. Tests
 
-**The best tools only find 30% of known issues**, so they can't be relied upon. But they can be the first step towards accessibility.
+Automated checks catch only some accessibility issues. Combine them with keyboard, screen-reader, and visual review; a passing automated test does not establish WCAG conformance.
 
-Calcite Components uses the [axe-core](https://github.com/dequelabs/axe-core) and [jest-axe](https://github.com/nickcolley/jest-axe) accessibility engines throughout its components. `axe-core` contains a number of best practices to help identify accessibility practices, such as ensuring every page has an h1 heading, and to help avoid "gotchas" in ARIA like where an ARIA attribute you used will get ignored. `axe-core` can mitigate over half of WCAG issues automatically. Additionally, it will return elements as "incomplete" where it's not certain, and manual review is needed.
+Calcite Components uses [axe-core](https://github.com/dequelabs/axe-core) through its accessibility test helpers and the `toHaveNoViolations` matcher from [jest-axe](https://github.com/nickcolley/jest-axe), registered with Vitest. `axe-core` detects issues such as invalid ARIA usage and reports uncertain results as "incomplete" for manual review. It detects issues; it does not fix them automatically.
 
 When a new component is added, breaking changes are introduced, and/or as new functionality is added, accessibility tests must take place. **All components should have automated tests pertaining to accessibility.**
 
 ### Adding a test
 
-To add a test, add the following to the `<component>.e2e.ts` file:
+Add accessibility coverage to a component's `<component>.browser.e2e.tsx` file using the browser-mode `accessible` helper:
 
 ```ts
-// Import the accessible test from commonTests
-import { accessible } from "../../tests/commonTests";
+import { h } from "@arcgis/lumina";
+import { mount } from "@arcgis/lumina-compiler/testing";
+import { describe } from "vitest";
+import { accessible } from "../../tests/common";
 
-// describe function, identify the component
 describe("calcite-tree", () => {
+  describe("default", () => {
+    accessible(() => mount("calcite-tree"));
+  });
 
-   // accessible() will test for a11y
-   it("is accessible", async () => accessible(`<calcite-tree></calcite-tree>`));
-
-   // Multiple a11y tests can be present in a component
-   it("is accessible: with nested children", async () =>
-    accessible(`
+  describe("with nested children", () => {
+    accessible(() =>
+      mount(
         <calcite-tree lines>
-            <calcite-tree-item>
+          <calcite-tree-item>
             <a href="#">Child 2</a>
             <calcite-tree slot="children">
-                <calcite-tree-item>
-                <a href="http://www.google.com">Grandchild 1</a>
-                </calcite-tree-item>
+              <calcite-tree-item>
+                <a href="https://www.esri.com">Grandchild 1</a>
+              </calcite-tree-item>
             </calcite-tree>
-            </calcite-tree-item>
+          </calcite-tree-item>
         </calcite-tree>
-    `));
+      ),
+    );
+  });
+});
 ```
 
-Multiple accessibility tests can be present in a component and be added to over time, which can be useful if the component contains many initiations. In the example above we're able to test `calcite-checkbox` with a `calcite-label` present and without. Note the tests will indicate which fails so we're able to mitigate if an error surfaces.
+The helper creates the `is accessible` test and runs axe-core against the mounted component. Add separate setups for meaningful component states and content.
 
 #### Failed test example
 
-An example of a failed test:
+The following abbreviated example is adapted from a historical nested-tree failure. The exact runner output may differ, but the matcher identifies the affected element, rule, and invalid attribute:
 
-```sh
-FAIL src/components/tree/tree.e2e.ts (23.34 s)
-  ● calcite-tree › is accessible: with nested children
+```text
+FAIL src/components/tree/tree.browser.e2e.tsx
+  calcite-tree > with nested children > is accessible
 
-    expect(received).toHaveNoViolations(expected)
+  expect(received).toHaveNoViolations()
 
-    Expected the HTML found at $('calcite-tree[slot="children"]') to have no violations:
+  Expected the HTML found at $('calcite-tree[slot="children"]') to have no violations:
+  <calcite-tree slot="children" aria-multiselectable="false" ...>
 
-    <calcite-tree slot="children" aria-multiselectable="false" tabindex="-1" lines="" child="" scale="m" selection-mode="single" calcite-hydrated="">
+  Received:
+  "Elements must only use allowed ARIA attributes (aria-allowed-attr)"
 
-    Received:
-
-    "Elements must only use allowed ARIA attributes (aria-allowed-attr)"
-
-    Fix any of the following:
-      ARIA attribute is not allowed: aria-multiselectable="false"
-
-    You can find more information on this issue here:
-    https://dequeuniversity.com/rules/axe/4.4/aria-allowed-attr?application=axeAPI
-
-      54 |       getTag(componentTagOrHTML)
-      55 |     )
-    > 56 |   ).toHaveNoViolations();
-         |     ^
-      57 | }
-      58 |
-      59 | export async function renders(
-
-      at Object.accessible (src/tests/commonTests.ts:56:5)
-          at runMicrotasks (<anonymous>)
+  Fix any of the following:
+    ARIA attribute is not allowed: aria-multiselectable="false"
 ```
+
+Check the element's computed accessibility role and whether that role permits the reported attribute. In this example, a nested tree exposed as a group must not carry a tree-only `aria-multiselectable` attribute. Correct the component's semantics rather than disabling the rule or adding a role only to silence the test. Rerun the focused test and verify the relevant keyboard and screen-reader behavior.
+
+See the [axe `aria-allowed-attr` rule](https://dequeuniversity.com/rules/axe/4.11/aria-allowed-attr) for explanation and remediation guidance.
 
 ### How to test
 
-- `npm test` runs the current test suite
-- `npm run test:watch` will retest on file changes
-- [Learn more on testing](https://github.com/Esri/calcite-design-system/blob/main/CONTRIBUTING.md#running-the-tests) from our contributing docs
+- `pnpm --filter @esri/calcite-components test` runs the component test suites
+- `pnpm --filter @esri/calcite-components test:watch:browser` reruns browser tests on file changes
+- [Learn more on testing](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#running-the-tests) from our contributing docs
 
-[scroll to top](#developer-quick-start-guide)
+[scroll to top](#accessibility-developer-conventions)
 
 ## 3. Storybook
 
 We've already added the a11y add on, [storybook-addon-a11y](https://storybook.js.org/addons/@storybook/addon-a11y) which uses `axe-core`, the same accessibility engine used for automated testing in CC. As new components and enhancements are added, **ensure stories are updated to test accessibility**. This includes as properties are added to components, to ensure we're upholding high standards to fit our audience's needs.
 
-[Learn more on writing stories](https://github.com/Esri/calcite-design-system/blob/main/CONTRIBUTING.md#writing-stories) from our contributing docs.
+[Learn more on writing stories](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#writing-stories) from our contributing docs.
 
 ### Adding a new story
 
@@ -182,4 +172,4 @@ For instance, when the `inaccessibleExample` from above is depicted in a story S
 
 ![Storybook inaccessible example with accessibility contrast issue error depicted](https://user-images.githubusercontent.com/5023024/165529845-bbcbb139-f642-49d4-80a7-e8916e808278.png)
 
-[scroll to top](#developer-quick-start-guide)
+[scroll to top](#accessibility-developer-conventions)
