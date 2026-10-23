@@ -25,6 +25,7 @@
 * **[Internationalization](https://github.com/Esri/calcite-design-system/wiki/Internationalization)**
 
 ## Design Tokens
+* **[Overview](https://github.com/Esri/calcite-design-system/wiki/Tokens)**
 * **[Introduction](https://github.com/Esri/calcite-design-system/wiki/tokens-introduction)**
 * **[Getting Started](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started)**
 * **[Naming Schema](https://github.com/Esri/calcite-design-system/wiki/tokens-naming-schema)**
@@ -47,6 +48,7 @@
 ## Documentation & Content Standards
 * **[Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions)**
 * **[General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources)**
+* **[Documentation Tooling (historical)](https://github.com/Esri/calcite-design-system/wiki/Documentation-Tooling)**
 * **[PR Review Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Review-Guidelines)**
 
 ## Release, Planning & Quality

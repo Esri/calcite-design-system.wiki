@@ -1,2 +1,3 @@
 *.db
 .obsidian/
+node_modules/

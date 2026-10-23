@@ -31,6 +31,7 @@ Design and CSS patterns, interaction guidance, and component behavior notes.
 
 ### 🎨 Design Tokens
 Token naming, build tooling, and contribution guidance for styling consistency.
+- [Overview](https://github.com/Esri/calcite-design-system/wiki/Tokens) — Design token guide index.
 - [Introduction](https://github.com/Esri/calcite-design-system/wiki/tokens-introduction) — The token system and why it matters for Calcite.
 - [Getting Started](https://github.com/Esri/calcite-design-system/wiki/tokens-getting-started) — How to begin using Calcite tokens.
 - [Naming Schema](https://github.com/Esri/calcite-design-system/wiki/tokens-naming-schema) — Naming best practices and standards.
@@ -55,6 +56,7 @@ Accessibility rules, ARIA usage, and UX considerations to ensure inclusive compo
 Standards for writing, reviewing, and organizing docs and wiki content.
 - [Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions) — How Calcite docs should be written.
 - [General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources) — General documentation resources.
+- [Documentation Tooling](https://github.com/Esri/calcite-design-system/wiki/Documentation-Tooling) — Historical tooling proposal; see Wiki Conventions for the current setup.
 - [PR Review Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Review-Guidelines) — Review expectations and processes.
 
 ### 🚀 Release, Planning & Quality

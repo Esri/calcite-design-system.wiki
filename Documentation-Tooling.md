@@ -2,6 +2,9 @@
 tags: [tooling]
 ---
 
+> [!NOTE]
+> This page preserves the original documentation-tooling proposal and its research. It is historical context, not a description of the current setup. Use [Wiki Conventions](Wiki-Conventions) for the supported workflow.
+
 Our current internal documentation setup is confusing and unergonomic. We have
 content in the `conventions` directory and Wikis in three separate repos, making
 it unclear where documentation needs to go. I did a lot of research and found a
