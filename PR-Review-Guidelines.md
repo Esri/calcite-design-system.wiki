@@ -23,7 +23,7 @@ These are typically straightforward and only require approval before merging.
 
 #### If there are visual changes associated with a PR
 
-- Make sure to apply the `pr ready for screenshot tests` label
+- Make sure to apply the `pr ready for visual snapshots` label
   - If there are additional visual changes since the last screenshot test run, this label will need to be removed then added again to schedule another test run
 - Assign the [`Esri/calcite-designers`](https://github.com/orgs/Esri/teams/calcite-designers) group to review screenshot diffs, and optionally mention them to increase visibility (especially for design-driven updates)
 - Wait for design review prior to accepting new or updated screenshot diffs. Obvious false positives can be accepted prior to design review.
@@ -122,4 +122,8 @@ You can approve a review if there are a couple required changes, as long as they
 
 Be explicit in your recommendation of approval. Communicate if a PR is good to merge once comments are addressed or if a follow-up review request should be made prior to merging.
 
-Getting extra pairs of eyes on reviews is always a good idea, but not necessary. If you'd like to get someone else to take a look, please mention them or add them as reviewers. Similarly, if you are unfamiliar with the changes, please call this out to give a better idea on whether additional reviewers may be needed. If you're unsure on who to contact, refer to the [Areas of Focus page](https://confluencewikidev.esri.com/display/Calcite/Areas+of+focus) for guidance.
+### Additional reviewers
+
+An extra pair of eyes can help, but is not required for every review. Mention someone or add them as a reviewer when another perspective would be useful. If you are unfamiliar with part of the change, say so in your review so the author can judge whether additional reviewers are needed.
+
+Use the [Areas of Focus page](https://confluencewikidev.esri.com/display/Calcite/Areas+of+focus) when you are unsure who to contact.

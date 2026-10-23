@@ -84,9 +84,10 @@ Not every "related" issue needs to be included, but issues that fit the scope an
 
 ## Labels
 
-- Apply the appropriate [lifecycle label](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#lifecycle) (e.g., `1 - in design`, `3 - in development`, etc.) based on the overall state of the work. 
-- Do not apply estimate labels to the epic itself, to avoid duplicate estimation.
-- Individual issues under the epic should follow the [normal workflow labels](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#issue-management) used by the team.
+* Apply the `epic` label to the epic issue.
+* Apply the appropriate [lifecycle label](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#lifecycle) (e.g., `1 - in design`, `3 - in development`, etc.) based on the overall state of the work.
+* Do not apply estimate labels to the epic itself, to avoid duplicate estimation.
+* Individual issues under the epic should follow the [normal workflow labels](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#issue-management) used by the team.
 
 ---
 

@@ -12,7 +12,7 @@ To view issues that are installed and need to be picked up for verification alon
 Use this list as a general, but not exact, guideline for verifying issues.
 
 1. Assign the issue to yourself.
-2. Read through the issue to gain an full understanding of the situation and look for any possible side affects.
+2. Read through the issue to gain a full understanding of the situation and look for any possible side effects.
 3. Test the original state, looking at the incorrect behavior and general behavior to be aware of the full context.
 4. Test the new state, ensuring the fix or feature is in place and meets the acceptance criteria. Additionally, look carefully for any regressions or bugs. Think critically about what else the change could affect. See the [testing new state](#testing-new-state) section for more details.
 5. Sometimes, [supplementary author verification](#supplementary-author-verification) is helpful in confirming that the issue has been resolved. If so, follow the steps in that section.
@@ -24,13 +24,13 @@ Use this list as a general, but not exact, guideline for verifying issues.
 
 ## Testing New State
 ### Where to Test
-There are a a few common methods used to test behavior changes:
-1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any requires code changes.
-2. **Locally**: if CodePen is not a good environment for the situation, you can test changes with the [Component Demos](https://github.com/Esri/calcite-design-system/tree/3815a5094602de8bea0758cf159382fd16ad9aed/packages/calcite-components/src/demos) pages on the `dev` branch and include a photo/video in the closing comment that displays the change.
-3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using a `@next` version of Calcite. To do so, adjust the `@esri/calcite-components--internal-doc` version in the `package.json` file to a specific `"X.X.X.-next.XX"` version and run `npm install`. This will fetch the specified version of documentation and set the version for Component Samples. To revert, undo the version change in the `package.json` file and run `npm install` again.
+There are a few common methods used to test behavior changes:
+1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any required code changes.
+2. **Locally**: if CodePen is not a good environment for the situation, run `pnpm start:components` on `dev` and add the scenario to [`packages/components/index.html`](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/index.html). Include a photo/video in the closing comment that displays the change.
+3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using a specific `X.X.X-next.XX` version of Calcite. Follow that repository's current setup and documentation-ingestion instructions; current Components API metadata is published under `@esri/calcite-components/docs/*`, rather than the historical `@esri/calcite-components--internal-doc` package. Undo only your temporary version changes after verification.
 
 > [!NOTE]
-Package deployments (available via NPM/CDN) are only triggered by merging commits that use the `fix` and `feat` conventional commit types. If the commit for the PR to be verified is not of one of these types, check if a Tag version is displayed at the top of the PR or refer to the [Calcite Repo Tags page](https://github.com/Esri/calcite-design-system/tags) to see if a Tag release has happened since the PR merge. See images below for examples of each method.
+Package deployments (available via NPM/CDN) are only triggered by merging commits that use the `fix` or `feat` conventional commit types or introduce a breaking change. If the commit for the PR to be verified is not one of these, check if a Tag version is displayed at the top of the PR or refer to the [Calcite Repo Tags page](https://github.com/Esri/calcite-design-system/tags) to see if a Tag release has happened since the PR merge. See images below for examples of each method.
 > 
 > If the PR is not included in a release, verification can be done locally or be delayed until the next Tag release.
 > 
@@ -40,9 +40,9 @@ Package deployments (available via NPM/CDN) are only triggered by merging commit
 ### Testing Checklist
 1. Using exclusively mouse interactions, test acceptance criteria and prior behavior.
 2. Using exclusively keyboard interactions, test acceptance criteria and prior behavior.
-3. Test for any possible regressions newly introduced bugs.
+3. Test for any possible regressions or newly introduced bugs.
 4. When it might be affected, test with assistive technologies. For VM access, see [requesting a VM](https://devtopia.esri.com/WebGIS/calcite-design-system/wiki/Product-Engineer-FAQs#how-do-i-request-a-vm).
-5. If a new component property is introduced, ensure that the property has been added to the possible arguments configuration in the component's Storybook `stories.ts` file.
+5. If a new component property is introduced, ensure that the property has been added to the possible arguments configuration in the component's Storybook `*.stories.ts` file.
 6. For code refactoring changes with no intended change in behavior, there is no specific proof to display, but ensure that the component functions as expected without any regressions or bugs.
 7. If impacted, test right to left languages.
 
@@ -53,7 +53,7 @@ When testing/verifying new components, the process changes. Use the list below a
 2. Compare styling/visual behavior with the final Figma specifications.
 3. Confirm the properties, attributes, methods, and events are working as intended.
 4. Make sure there are tests covering any required props/attributes.
-5. Have 1 or 2 other PEs do a pass over the component to reduce the changes of missing anything.
+5. Have 1 or 2 other PEs do a pass over the component to reduce the chances of missing anything.
 
  
 ## Missing Criteria or Unexpected Behavior (bounce back)
@@ -73,7 +73,7 @@ During verification, if you find acceptance criteria are not met or there is une
   - A tag of the developer and/or designer who worked on the issue, along with `@Esri/calcite-pes`.
   - CodePens, screenshots, or recordings where applicable.
   - If needed, a question asking if the findings are expected or how to proceed.
-3. Removed the `4 - installed` label.
+3. Remove the `4 - installed` label.
 4. Add the `3 - in development` and `bounce back` labels.
 
 ## Supplementary author verification
