@@ -4,7 +4,9 @@ tags: [tokens]
 
 # Calcite Design Tokens
 
-Why are you reading this introduction? You're likely on this page because you are trying to solve an immediate problem. You need to [use](tokens-getting-started), [update](tokens-contributing#update-tokens), or [add](tokens-contributing#add-tokens) Calcite tokens or need to understand how to [use tokens in your project](tokens-getting-started#importing-tokens-in-other-contexts). It likely feels overwhelming. You want to do this one little thing and get back to what you were doing. However, Design Tokens are more than a variable, they are a methodology for storing and sharing distinct design decisions in an enterprise design system.
+Calcite Design Tokens give teams a shared vocabulary for design decisions such as color, spacing, and typography. They connect design intent to reusable values in code, helping products stay consistent while supporting themes and customization. A shared source of truth also makes it easier to communicate and apply design changes across products.
+
+Start with [using tokens in components](Tokens-Getting-Started), [adding or updating tokens](Tokens-Contributing), or [using tokens in another project](Tokens-Getting-Started#importing-tokens-in-other-contexts). This introduction explains the concepts behind those workflows.
 
 ## What are Design Tokens?
 
@@ -24,10 +26,10 @@ Design tokens are the building blocks of design - they represent decisions like 
 
 ## Naming tokens
 
-In Calcite’s Design Token names must be unique, meaningful, easy-to understand, modular, and consistent. We have simple rules that allows the team to keep creating design tokens consistently and we provide template token sets to move work forward ensuring consistency and scalability. [Read more about the Calcite Design Tokens naming schema.](tokens-naming-schema).
+Calcite Design Token names must be unique, meaningful, easy to understand, modular, and consistent. The naming rules help the team create tokens consistently and keep the system scalable. [Read more about the Calcite Design Tokens naming schema.](Tokens-Naming-Schema)
 
-When the TokenTransformer is run, each token's unique identifier in the naming schema is parsed and converted to a variable name for the appropriate platform context. [Read more about platform output](tokens-platforms).
-Component tokens currently only exist in Calcite Components because that was the domain they were built for but will be moved to the Calcite Design Tokens package in a future update.
+When the token build runs, each token's unique identifier in the naming schema is converted to a variable name for the appropriate platform context. [Read more about platform output](Tokens-Web-Platform).
+Component tokens are CSS custom properties exposed by Calcite Components.
 
 ```mermaid
 flowchart LR
@@ -36,10 +38,10 @@ flowchart LR
     semanticToken-->transformer
 
     subgraph transformer
-        tokenTransformer{{ Token Transformer }}
-        cssToken1("--calcite-color-foreground-1: ffffff;")
-        cssToken2("--calcite-button-background-color: var(--calcite-color-foreground-1);")
-        tokenTransformer -- semantic.css --> cssToken1
+        tokenTransformer{{ Token build }}
+        cssToken1("--calcite-color-surface-2: light-dark(#35;ffffff, #35;2b2b2b);")
+        cssToken2("--calcite-button-background-color: var(--calcite-color-surface-2);")
+        tokenTransformer -- light-dark.css --> cssToken1
     end
 
     subgraph coreToken[Core]
@@ -53,12 +55,12 @@ flowchart LR
     end
 
     subgraph semanticToken[Semantic]
-        value2("value: {calcite.core.color.neutral.blk.000}")
+        value2("value: {core.color.neutral.blk-000}")
         system2(system: calcite)
         tier2(tier: semantic)
         type2(type: color)
-        group2(group: foreground)
-        scale2(scale: 1)
+        group2(group: surface)
+        scale2(scale: 2)
     end
 ```
 
@@ -78,12 +80,12 @@ flowchart LR
 
 ### Basic values
 
-Core tier tokens are always strings representing a raw value. All other token tiers should be string references to higher tier tokens.
+Core tokens store raw values appropriate to their type, including primitive and composite values. Semantic tokens reference or compose other tokens; component tokens use CSS variable fallbacks. Do not assume every token value is a string.
 
 ### Composite values
 
-A composite token is a map of string values representing a complex token like `Shadow`.  [read more about composite tokens from the W3C Community Group](https://design-tokens.github.io/community-group/format/#composite-design-token). These are currently used by tokens in the core tier and are converted to a string by the TokenTransformer when generating CSS output. [Learn more about web-platform support](tokens-platforms).
+A composite token contains structured data representing a complex value, such as a shadow or typography style. [Read more about composite tokens from the W3C Community Group](https://www.designtokens.org/tr/2025.10/format/#composite-types). The token build converts supported composites into the appropriate platform output. [Learn more about web-platform support](Tokens-Web-Platform).
 
 ## Token documentation
 
-Semantic and core token documentation is generated via the TokenTransformer for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens are documented via JSDocs style comments in the TSX file for each relevant component. [Read more on the tokens documentation page.](tokens-documentation)
+Semantic and core token documentation is generated by the Style Dictionary build for the [Esri Developer Docs](https://developers.arcgis.com/calcite-design-system/foundations/tokens/reference/). Component tokens use JSDoc metadata in each component's TSX file. [Read more on the tokens documentation page.](Tokens-Documentation)

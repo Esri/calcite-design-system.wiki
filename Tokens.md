@@ -1,16 +1,16 @@
 # Calcite Tokens
 
-[Intro](tokens-intro)
+[Intro](Tokens-Introduction)
 
 [Getting Started](tokens-getting-started)
 
 [Naming Schema](tokens-naming-schema)
 
-[Semantic Tokens](tokens-semantic)
+[Semantic Tokens](Semantic-Tokens)
 
-[Tokens on the web platform](tokens-web-platform)
+[Tokens on the web platform](Tokens-Web-Platform)
 
-[Component Tokens](tokens-component)
+[Component Tokens](Component-Tokens)
 
 [Documenting Tokens](tokens-documentation)
 

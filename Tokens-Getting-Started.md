@@ -11,43 +11,49 @@ In the following section you will see the words `CSS variables` and `Calcite tok
 Apply semantic tokens directly when only the semantic theming API should apply.
 
 ```css
-background-color: var(--calcite-color-foreground-1);
+background-color: var(--calcite-color-surface-2);
 ```
 
 ### Custom theming
 
-Or to allow more customization provide a public component token using the [CSS variable fallback pattern](tokens-platforms#css-variable-fallback-pattern). If you are providing a component token, be sure to [document it](tokens-documention).
+Or, to allow more customization, provide a public component token using the [CSS variable fallback pattern](Tokens-Web-Platform#css-variable-fallback-pattern). If you are providing a component token, be sure to [document it](Tokens-Documentation).
 
 ```css
-background-color: var(--calcite-component-background-color, var(--calcite-color-foreground-1));
+background-color: var(
+  --calcite-component-background-color,
+  var(--calcite-color-surface-2)
+);
 ```
 
 ### Internal variables
 
-If multiple modifiers on the host should share a value or you a variable will improve readability and developer experience but it is not a property or element we want to encourage theming of, use an `-internal-` variable. This follows the best practice "only set a CSS style property once.Unless you are setting the value of an `-internal-` variable, all default values should reference semantic tokens. If you come across a static value which does not align to our design patterns make sure to double check with design that the value is necessary to meet an edge-case.
+If multiple modifiers on the host should share a value, or a variable would improve readability and developer experience but is not a property or element we want to encourage theming of, use an `-internal-` variable. This follows the best practice "only set a CSS style property once." Unless you are setting the value of an `-internal-` variable, all default values should reference semantic tokens. If you come across a static value which does not align to our design patterns, double-check with design that the value is necessary to meet an edge case.
 
 ```css
 div {
-    background-color: var(--calcite-component-background-color, var(--calcite-internal-component-background-color));
+  background-color: var(
+    --calcite-component-background-color,
+    var(--calcite-internal-component-background-color)
+  );
 }
 
-:host[modifier1] {
-    --calcite-internal-component-background-color: var(--calcite-color-foreground-1);
+:host([modifier1]) {
+  --calcite-internal-component-background-color: var(--calcite-color-surface-2);
 }
 
-:host[modifier2] {
-    --calcite-internal-component-background-color: var(--calcite-color-foreground-3);
+:host([modifier2]) {
+  --calcite-internal-component-background-color: var(--calcite-color-surface-4);
 }
 ```
 
 ### Best practices
 
 1. Consider the theming experience for our customers
-    1. Follow a [CSS variable fallback pattern](tokens-platforms#css-variable-fallback-pattern)
-    1. Do not set the Calcite Component Token CSS variables within the web-component code
-1. only set CSS style properties once
+   1. Follow a [CSS variable fallback pattern](Tokens-Web-Platform#css-variable-fallback-pattern)
+   1. Do not set the Calcite Component Token CSS variables within the web-component code
+1. Only set CSS style properties once
 1. Limit public tokens
-1. [Document component tokens](tokens-documentation)
+1. [Document component tokens](Tokens-Documentation#component-tokens)
 1. Old variables should be tagged with `@deprecated` and indicate the new preferred token
 
 ### Calcite Component Token Example
@@ -75,97 +81,114 @@ declare module "@arcgis/lumina" {
 
 ```scss
 /* button.scss */
-button, a {
-    background-color: var(--calcite-button-background-color, var(--calcite-el-color-background, var(--calcite-internal-button-background-color)));
-
-    &:hover,
-    &:focus {
-        --calcite-internal-button-background-color: var(--calcite-button-background-color-hover, var(--calcite-internal-button-background-color));
-    }
-
-    &:active, {
-        --calcite-internal-button-background-color: var(--calcite-button-background-color-active, var(--calcite-internal-button-background-color));
-    }
-}
-
-:host {
-    button, a {
-        --calcite-internal-button-background-color: var(--calcite-color-foreground-1);
-    }
+button,
+a {
+  background-color: var(
+    --calcite-button-background-color,
+    var(
+      --calcite-internal-button-background-color,
+      var(--calcite-color-transparent)
+    )
+  );
 }
 
 :host([kind="brand"]) {
-    button, a {
-        --calcite-internal-button-background-color: var(--calcite-color-brand);
+  --calcite-internal-button-background-color: var(--calcite-color-brand);
 
-        &:hover,
-        &:focus {
-            --calcite-internal-button-background-color: var(--calcite-color-brand-hover);
-        }
-
-        &:active {
-            --calcite-internal-button-background-color: var(--calcite-color-brand-press);
-        }
+  button,
+  a {
+    &:hover {
+      --calcite-internal-button-background-color: var(
+        --calcite-color-brand-hover
+      );
     }
+
+    &:active {
+      --calcite-internal-button-background-color: var(
+        --calcite-color-brand-press
+      );
+    }
+  }
+}
 ```
 
 ### Calcite Component Token E2E Test Example
 
-Test component tokens using the themed common test helper. Read more about testing here.
+Test component tokens using the `themed` common test helper. Read more about testing [here](Tokens-Testing#component-tokens).
 
-```ts
+```tsx
+import { h } from "@arcgis/lumina";
+import { mount } from "@arcgis/lumina-compiler/testing";
+import { describe } from "vitest";
+import { themed } from "../../tests/common";
+import { CSS } from "./resources";
+
 describe("theme", () => {
-    themed('calcite-button', {
-       "--calcite-button-background-color": {
-            shadowSelector: 'button',
-            targetProp: "backgroundColor",
-        },
-        "--calcite-button-background-color-hover": {
-            shadowSelector: 'button',
-            targetProp: "backgroundColor",
-            state: 'hover'
-        }
-        "--calcite-button-background-color-active": {
-            shadowSelector: 'button',
-            targetProp: "backgroundColor",
-            state: { press: { attribute: "class", value: CSS.button } },
-        }
-    }
-}
+  themed(() => mount(<calcite-button iconStart="layer" iconEnd="layer" />), {
+    "--calcite-button-icon-color": [
+      {
+        shadowSelector: `.${CSS.iconStart}`,
+        targetProp: "color",
+      },
+      {
+        shadowSelector: `.${CSS.iconEnd}`,
+        targetProp: "color",
+      },
+    ],
+    "--calcite-button-background-color": {
+      shadowSelector: "button",
+      targetProp: "backgroundColor",
+      state: "hover",
+    },
+    "--calcite-button-border-color": {
+      shadowSelector: "button",
+      targetProp: "borderColor",
+      state: "focus",
+    },
+  });
+});
 ```
+
+An array checks multiple elements using the same token; `state` exercises a token during an interaction. See [more detailed state configuration](Tokens-Testing#e2e) and the [helper source](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/tests/common/themed.ts) for supported options.
 
 ### Calcite Component Token Demo Example
 
 ```html
-<demo-theme tokens="--calcite-button-background-color, --calcite-button-background-color-hover, --calcite-button-background-color-active"><calcite-button kind="inverse" scale="l"> Button </calcite-button></demo-theme>
+<demo-theme
+  tokens="--calcite-button-background-color, --calcite-button-border-color, --calcite-button-corner-radius, --calcite-button-icon-color, --calcite-button-loader-color, --calcite-button-shadow, --calcite-button-text-color"
+>
+  <calcite-button kind="inverse" scale="l">Button</calcite-button>
+</demo-theme>
 ```
 
 ## Importing tokens in other contexts
 
 ## Core & Semantic tokens
 
-If you are working outside the calcite-design-system, Core and Semantic Tokens are provided via a node module.
+If you are working outside `calcite-design-system`, core and semantic tokens are provided via a node module.
 
 ```bash
-npm install @esri/calcite-design-tokens;
+npm install @esri/calcite-design-tokens
 ```
 
 And you can use them in a project.
 
 ```css
-@import "@esri/calcite-design-tokens/dist/css/semantic.css";
+@import "@esri/calcite-design-tokens/dist/css/index.css";
 
-:root {   --my-custom-token: var(--calcite-color-brand); }
+:root {
+  --my-custom-token: var(--calcite-color-brand);
+}
 ```
 
 ```js
-import * as tokens from "@esri/calcite-design-tokens/dist/es6/semantic.css";
+import { calciteColorBrand } from "@esri/calcite-design-tokens/dist/es6/semantic.js";
 
-const myColor = calciteColorBrand;
+const myColor = calciteColorBrand.light;
 ```
 
 ## Component tokens
 
 Component tokens are available through Calcite Components.
 
-[Learn more about the supported platforms here.](tokens-platforms)
+[Learn more about the supported platforms here.](Tokens-Web-Platform)

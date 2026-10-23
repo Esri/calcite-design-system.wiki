@@ -6,7 +6,7 @@ tags: [tokens]
 
 Using the token naming schema we can define individual design decisions and catalogue them for consistency across team(s) or business(es).
 
-Calcite tokens extend the <a href="https://design-tokens.github.io/community-group/format/#design-token-properties" target="_blank">W3C Design Token Working Group model</a> and each token always has the following properties.
+Calcite token sources use the [Design Tokens Community Group format](https://www.designtokens.org/tr/2025.10/format/), with metadata for Calcite's build. The naming schema below describes naming concepts; not every segment is required for every token. See the current [token sources](https://github.com/Esri/calcite-design-system/tree/dev/packages/design-tokens/src/tokens) for concrete examples.
 
 [tier](#tier)
 [type](#type)
@@ -45,11 +45,11 @@ The categories of the design system that group tokens by their usage patterns.
 
 #### Core tier
 
-Core tier tokens (also known as foundation or base tokens). Their main role in the system are to store all raw values. This is the level that state all options available first and with it build the ground base options of the design system. This tier is responsible for the look of the final product by defining all the values that can be used across the whole tokens ecosystem. Tokens in this tier are intended to be used as references on semantic and component tier tokens.
+Core tier tokens, also known as foundation or base tokens, store the system's raw values. They define the foundational options available to semantic tokens and should not normally be consumed directly by components.
 
 #### Semantic tier
 
-Semantic tier tokens help associate meaning, context, and/or intent to the design tokens across an entire domain. Tokens in this tier do not use raw values like “16px” or “8%”, and so on. They should always reference a Core token instead. Their name represents the decisions the design system team made in regards to when to their intended use.
+Semantic tier tokens associate meaning, context, and intent with design decisions. They generally reference core values or other semantic tokens, and may compose those references into structured values. Their names express their intended use.
 
 #### Component tier
 
@@ -149,13 +149,13 @@ A variant of tokens belonging to a specific visual group.
 
 Regarding scales, we can use numeric, ordinal (especially helpful for small scales with around five items), or customized scales according to the needs.
 
-#### Enumerated:
+#### Enumerated
 
-Use for scales with a large number of tokens. Example -0, 1, 2, 3 ... [list tokens where scale is numerical]
+Use numeric scales for large sets, such as `0`, `1`, `2`, and `3`.
 
 #### Ordinal
 
-Used for scales of five tokens or less. Example - lg, md, sm, ... [list tokens where scale is ordinal]
+Use ordinal names for small sets, such as `sm`, `md`, and `lg`.
 
 #### Ordered
 

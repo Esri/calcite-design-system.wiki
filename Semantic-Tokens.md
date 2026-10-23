@@ -4,12 +4,12 @@ tags: [tokens]
 
 # Semantic Tokens
 
-Semantic and Semantic tier tokens define design patterns shared across the system. The calcite component background scale `color.foreground.1`, `color.foreground.2`, `color.foreground.3` is an example of Semantic tokens. While Semantic and Semantic tokens can be considered somewhat interchangeable, only Semantic tokens have compound values for specific context-modes like "light" and "dark". Semantic tokens always have a single value that is a reference to either a Semantic or Core token. The most common use case is for setting the system defaults. Semantic and Semantic tokens are used throughout the Calcite components either directly or through component tokens like `button.color.background`.
+Semantic tokens express shared design decisions, such as spacing, corner radius, typography, and color. They generally reference or compose core token values, allowing a core value to change without changing every semantic use.
 
-`corner-radius.default` = `corner-radius.none`
+Most semantic token sources are in `packages/design-tokens/src/tokens/semantic`. Color tokens are organized into light and dark theme sources and are built into the `light`, `dark`, and `index` platform assets.
 
-That way, if the system ever needs to adjust the exact value of `corner-radius.default` we can do so without causing major breaking changes.
+For example, `corner-radius.default` references `corner-radius.none`.
 
 ## New Semantic Tokens
 
-Due to the cascade of effects changes to Semantic tier tokens will cause, updates must go through a long approval process. Please loop in [Matt](https://github.com/matgalla), [Skye](https://www.github.com/SkyeSeitz), and [Franco](https://www.github.com/jcfranco).
+Because semantic token changes can affect many consumers, all token-file changes require review by the Calcite Design Team. Token pull requests require sign-off from a Calcite Designer and Engineer before merging into `dev`.

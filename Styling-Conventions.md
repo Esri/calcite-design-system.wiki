@@ -32,7 +32,7 @@ Add a class to handle the logic in the component class.
 
 ## Light Mode/Dark Mode
 
-In the [global CSS file](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/src/assets/styles/global.scss), we specify the values of each color for both light and dark mode. This enables theming to be inherited throughout a component tree. Consider this valid example:
+The [global styles file](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/styles/global/index.scss) imports the design-token styles, which define semantic colors for light and dark mode. This enables theming to be inherited throughout a component tree. Consider this example:
 
 ```html
 <body class="calcite-mode-dark">
@@ -53,7 +53,7 @@ To make this work, inside a component's SASS file, _you must use colors from the
 
 // 👍 using the CSS var will inherit correctly
 :host {
-  color: var(--calcite-ui-brand);
+  color: var(--calcite-color-brand);
 }
 ```
 
@@ -63,7 +63,7 @@ Since Calcite Components might be used in many different contexts such as config
 
 ```css
 :root {
-  --calcite-ui-brand: red;
+  --calcite-color-brand: red;
 }
 ```
 
@@ -71,7 +71,7 @@ You can apply these overrides to individual components as well:
 
 ```css
 calcite-slider {
-  --calcite-ui-brand: red;
+  --calcite-color-brand: red;
 }
 ```
 
@@ -79,7 +79,7 @@ Or, add a class to the specific instance:
 
 ```css
 .my-custom-theme {
-  --calcite-ui-brand: red;
+  --calcite-color-brand: red;
 }
 ```
 

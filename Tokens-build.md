@@ -4,46 +4,55 @@ tags: [tokens, build, style-dictionary, sd-transforms]
 
 This page describes the structure of the design tokens build comprising of [`style-dictionary`](https://styledictionary.com/), [`@tokens-studio/sd-transforms`](https://github.com/tokens-studio/sd-transforms/) and tokens source via Tokens Studio plugin for Figma.
 
+# Building token outputs
+
+From the repository root, build the core and semantic token outputs:
+
+```sh
+pnpm --filter @esri/calcite-design-tokens build
+```
+
+For iterative development, run `pnpm --filter @esri/calcite-design-tokens build:watch`. Wait for the initial build before running tests, which read the generated `dist` files. See [Tokens Testing](Tokens-Testing#core-and-semantic-tokens) for test and snapshot-update commands.
+
 # Structure
 
-* `calcite-design-tokens/`
-  * `src`
-      * `build` 
-      * `config`
-      * `tokens`
-      * `types` 
-  * `test`
+- `packages/design-tokens/`
+  - `src/`
+    - `build/`
+    - `config/`
+    - `tokens/`
+    - `types.ts`
+  - `tests/`
 
 ## `build`
 
 Custom tooling to generate the tokens build. These are based on `style-dictionary` and `@tokens-studio/sd-transforms`, so most of the information needed can be acquired via those sites (see [Additional resources](#additional-resources) below), with the exception of:
 
-* `overrides` – provides hooks to override built-in or 3rd-party utilities (e.g., preprocessors, transforms) if needed (e.g., preserve test snapshots for phased updates or to mitigate breaking changes)
-* `shared` – updated via preprocessors to store metadata prior to token merging for future reference
-* `utils` – custom utils (e.g., enums, dictionary manipulation, token type lookup)
+- `overrides` – provides hooks to override built-in or 3rd-party utilities (e.g., preprocessors, transforms) if needed (e.g., preserve test snapshots for phased updates or to mitigate breaking changes)
+- `shared` – updated via preprocessors to store metadata prior to token merging for future reference
+- `utils` – custom utils (e.g., enums, dictionary manipulation, token type lookup)
 
 ## `config`
 
-The configuration for each design tokens platform (e.g., css, sass, es6) output (breakpoints, core, semantic). 
+The configuration for each design tokens platform (e.g., css, sass, es6) output (breakpoints, core, semantic).
 
 ### Notes
 
-* The color configs (`light`/`dark`) are used as reference for other build utils (e.g., formats)
-* The `docs` and `js` outputs are considered internal and not supported from a public perspective
-* `index` and `component` output files are generated mainly for the `calcite-components` package and similar contexts
- * `component` is currently only generated as a CSS output and meant to be used within the component's shadow DOM (host)
+- The color configs (`light`/`dark`) are used as reference for other build utils (e.g., formats)
+- The `docs` output is internal.
+- The `index` output combines the base semantic assets with themed color assets for web consumers.
 
 ## `tokens`
 
-Source of truth for all design tokens. 
+Source of truth for all design tokens.
 
-These files are updated via the [Tokens Studio Figma plugin](https://tokens.studio/plugin), so **do not manually update these files**. Any changes need to come from the plugin.
+These files may be updated via the [Tokens Studio Figma plugin](https://tokens.studio/plugin) or directly in code. Any token-file changes must be reviewed by the Calcite Design Team.
 
 ## `types`
 
 This contains custom types from the build and extensions of `style-dictionary`.
 
-## `test`
+## `tests`
 
 Contains snapshot tests for the tokens build output.
 
@@ -51,15 +60,15 @@ For more details, see the [tokens testing guide](https://github.com/Esri/calcite
 
 # Additional resources
 
-* https://styledictionary.com/
-  * https://styledictionary.com/info/architecture/
-  * https://styledictionary.com/reference/api/
-  * https://styledictionary.com/getting-started/examples/
-  * https://styledictionary.com/reference/config/
-  * https://styledictionary.com/reference/config/#expand
-* https://github.com/tokens-studio/sd-transforms/
+- [Style Dictionary](https://styledictionary.com/)
+  - [Architecture](https://styledictionary.com/info/architecture/)
+  - [API reference](https://styledictionary.com/reference/api/)
+  - [Examples](https://styledictionary.com/getting-started/examples/)
+  - [Configuration](https://styledictionary.com/reference/config/)
+  - [Composite token expansion](https://styledictionary.com/reference/config/#expand)
+- [Tokens Studio transformations](https://github.com/tokens-studio/sd-transforms/)
 
 # Notes
 
-* Use the provided APIs as much as possible
-* The order of transforms matters
+- Use the provided APIs as much as possible
+- The order of transforms matters

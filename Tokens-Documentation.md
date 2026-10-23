@@ -4,15 +4,16 @@ tags: [tokens]
 
 # Documenting tokens
 
-Design tokens should be self documenting through their [naming schema](tokens-intro#naming-tokens), however it is often important to include additional details useful to customers and contributors. 
+Design tokens should be self-documenting through their [naming schema](Tokens-Introduction#naming-tokens); however, it is often important to include additional details useful to customers and contributors.
 
 ## Semantic tokens
 
-Additional details can be added to a token's optional `description` property in `calcite-design-tokens.
+Additional details can be added to a token's optional `$description` property in `@esri/calcite-design-tokens`.
 
-```yml
-name: "calcite.semantic.color.foreground.1"
-description: "Usually defines the default background color of neutral components."
+```json
+{
+  "$description": "Usually defines the default background color of neutral components."
+}
 ```
 
 ## Component tokens
@@ -51,9 +52,9 @@ The type of the token follows the [CSS syntax](https://developer.mozilla.org/en-
 ### Preferred Formats
 
 Often token behavior depends on specific properties or states. Follow the formats below.
-* For specific properties: `When `[prop]` and/or `[prop]`, [token behavior]`
+* For specific properties: `When [prop] and/or [prop], [token behavior]`
 * For specific states (e.g., active, hover, etc.): `[token behavior] when [state]`
-* For specific properties and specific states combined: `When `[prop]` and/or [state], [token behavior]`
+* For specific properties and specific states combined: ``When `[prop]` and/or [state], [token behavior]``
 
 ### Example
 
