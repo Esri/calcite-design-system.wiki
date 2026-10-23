@@ -4,7 +4,7 @@ tags: [ci]
 
 # GitHub Secrets
 
-Explanations for the [repo's GitHub Secrets](https://github.com/Esri/calcite-design-system/settings/secrets/actions).
+Explanations for selected [repo GitHub Actions secrets](https://github.com/Esri/calcite-design-system/settings/secrets/actions).
 
 ## ADMIN_TOKEN
 
@@ -16,18 +16,12 @@ This is a user's NPM token. The user needs to be a member of Esri's NPM org. The
 
 ## NEXT_RELEASE_ENABLED
 
-An easy way to disable next releases without having to change code. [Next releases will only occur if this value is `true`](https://github.com/Esri/calcite-design-system/blob/main/.github/workflows/deploy-next.yml#L31).
+An easy way to disable next releases without having to change code. [Next releases will only occur if this value is `true`](https://github.com/Esri/calcite-design-system/blob/dev/.github/scripts/publishPrerelease.sh).
 
 ## TEAMS_WEBHOOK_URI_BUILD
 
-A [Teams webhook URI](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook) for the private Calcite Components Build channel. It is [used in the next release workflow](https://github.com/Esri/calcite-design-system/blob/main/.github/workflows/deploy-next.yml#L36-L44).
-
-## TEAMS_WEBHOOK_URI_RELEASE
-
-A [Teams webhook URI](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook) which notifies the Calcite Components channel after releases. It is [used in this workflow](https://github.com/Esri/calcite-design-system/blob/main/.github/workflows/teams-release-msg.yml).
+A [Teams webhook URI](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook) for the private Calcite Components Build channel. It is [used in the prerelease workflow](https://github.com/Esri/calcite-design-system/blob/dev/.github/workflows/deploy-prerelease.yaml).
 
 ## ISSUE_VERIFIERS
 
-A comma separated list of GitHub usernames containing the users who verify installed issues. The workload will be split evenly.
-
-- Current value: `geospatialem`
+A comma-separated list of GitHub usernames to notify when issues are installed for verification. The notification script clears the issue's assignees and mentions these users; it does not assign or evenly distribute verification work. See the [verification process](Issue-Verification).

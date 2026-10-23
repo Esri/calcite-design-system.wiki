@@ -1,54 +1,70 @@
-# NPM intro
+# pnpm FAQ
 
-## What is NPM?
+## What is pnpm, and how is it different from npm?
 
-NPM is a web development tool for installing a project's dependencies and running scripts for building, testing, starting dev server, etc.
+[pnpm](https://pnpm.io/) is the package manager used to install dependencies, run scripts, and publish packages in the Calcite Design System monorepo. The **npm registry** hosts the published packages; using pnpm does not change where consumers obtain Calcite.
 
-### how does it manage files and changes, how do users access it and interact with releases there?
+GitHub hosts the source and its Git history. The npm registry hosts versioned packages built from that source.
 
-When installing a pack
+## Which versions should I use?
 
-### how does it differ from Github? How does NPM integrate with GitHub (and other tools?)
+Use the Node and pnpm versions declared in the root `package.json` and `mise.toml`, rather than choosing versions independently. See the [monorepo guide](monorepo).
 
-GitHub is used to host the source code for a development project, and uses Git behind the scenes for version tracking. NPM is used for hosting the build files that are produced from the source code. The build files are for consumers, and the source code is for the developers.
+The Calcite monorepo enforces pnpm and tracks `pnpm-lock.yaml`. Do not run `npm install` there or generate a `package-lock.json`. This separate wiki repository still uses npm and `package-lock.json` for its documentation tooling.
 
-### What teams in Esri rely on NPM for calcite updates?
+## How do I install dependencies and run scripts?
 
-The vast majority of Calcite consumers work on web projects, since we don't offer components for other platforms. Almost all web development projects use NPM; either through NodeJS or a Content Delivery Network (CDN) that's published via NPM deployments.
+From the monorepo root:
 
-### What are packages, and key components making up a package?
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm start:components
+```
 
-Packages are reusable bits of code that are published to NPM. Developers can install packages and use them as building blocks in their projects/applications. All packages need a `package.json`. For more info, see [NPM's documentation](https://docs.npmjs.com/about-packages-and-modules).
+`--frozen-lockfile` installs the versions recorded in the lockfile without updating it. If an intentional dependency change requires a lockfile update, use `pnpm install` and commit the manifest and lockfile changes together.
 
-### Do you have to use terminal to interact with NPM? If so what commands would we need to know?
+Use [package filtering](https://pnpm.io/filtering) to run a script in one workspace package:
 
-Terminal is required to run NPM commands. The most important command is `npm install`. A few other common commands are `npm start`, `npm test`, and `npm run build`.
+```sh
+pnpm --filter @esri/calcite-components test:browser
+pnpm --filter @esri/calcite-design-tokens build
+```
 
-## Getting started in NPM
+See [monorepo package scripts](monorepo#package-scripts) for workspace and task-runner details. Dependencies between workspace packages are declared using the [`workspace:` protocol](https://pnpm.io/workspaces#workspace-protocol-workspace).
 
-### How does one create and publish a package on NPM?
+## How do I add or update a dependency?
 
-The Calcite monorepo has automated publishing packages to NPM using [release-please](https://github.com/googleapis/release-please) and [lerna](https://lerna.js.org/) for prereleases. To publish a new package outside of the Calcite monorepo, follow [NPM's documentation](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages).
+Add it to the package that needs it, not automatically to the workspace root:
 
-### Could you walk us through pulling the latest version of calcite from NPM?
+```sh
+pnpm --filter @esri/calcite-components add <package-name>
+pnpm --filter @esri/calcite-components add --save-dev <package-name>
+```
 
-The Calcite consumer would run `npm install @esri/calcite-ui-icons@latest` to install the latest version. For more info, see the [`npm install` documentation](https://docs.npmjs.com/cli/v10/commands/npm-install).
+Calcite also uses [catalogs](https://pnpm.io/catalogs) in `pnpm-workspace.yaml` to share dependency versions. Follow the existing catalog and dependency patterns, review the resulting diff, and include the affected manifests, catalog entries, and lockfile in the change.
 
-### How can we handle versioning and updates effectively to avoid compatibility issues?
+For upgrades, review release notes, compatibility, and migration guidance, then run the relevant tests. Automated dependency-update PRs still require review.
 
-### How do things differ using NPM for a Monorepo vs a regular repository
+## How are Calcite packages published?
 
-## Resources and Next Steps
+Publishing is normally automated. [release-please](https://github.com/googleapis/release-please) manages latest release PRs, while Lerna versions prereleases and generates their changelogs. Follow [Releasing](Releasing) rather than publishing a workspace package independently.
 
-### What resources (documentation, tutorials, courses) would you recommend for learning more about NPM?
+## Do consumers need pnpm?
 
-- https://docs.npmjs.com/about-npm
-- https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager
+No. Consumers can use npm, pnpm, or another compatible package manager:
 
-### Are there any recommended practices for staying up-to-date with changes or improvements in NPM?
+```sh
+npm install @esri/calcite-components@latest
+pnpm add @esri/calcite-components@latest
+```
 
-A lot of teams (including Calcite) use tools like [Renovate](https://docs.renovatebot.com/) or [Dependabot](https://docs.github.com/en/code-security/getting-started/dependabot-quickstart-guide), which automatically create pull requests to update NPM packages.
+Commit the consuming project's own lockfile and test upgrades before deploying. Use an exact prerelease version for a reproducible `next` test case.
 
-### Who do we contact for questions about NPM?
+## Where can I learn more or ask questions?
 
-You can reach out to Ben directly, or ask questions in one of the Calcite Teams channels.
+- [pnpm commands](https://pnpm.io/cli/install)
+- [pnpm workspaces](https://pnpm.io/workspaces)
+- [About npm packages and modules](https://docs.npmjs.com/about-packages-and-modules)
+- Ask development-workflow questions in the Calcite Teams channels.

@@ -22,7 +22,7 @@ When adding dependencies from the repo's root directory, use `--filter` to targe
 
 Many of the scripts in the root `package.json` run Turbo tasks. See the [task-execution](#task-execution) section for more info.
 
-> NOTE: In order to take advantage of Turbo's task execution, Calcite Component's `test` NPM script no longer has a baked in `build`. However, a `build` was added before the `test:watch` script, which is more commonly used by developers.
+> NOTE: Calcite Components' `test` and `test:watch` scripts do not build first. Run the package's `build` script when build artifacts are needed.
 
 ## Monorepo management
 
@@ -32,7 +32,7 @@ Monorepos are difficult to manage manually, especially at scale. Management tool
 
 #### Turbo
 
-Turbo is a package-based monorepo tool that simplifies workspace dependency management and improves build and task execution using [caching](https://turbo.build/repo/docs/core-concepts/caching), [multitasking](https://turbo.build/repo/docs/core-concepts/monorepos/running-tasks#turborepo-can-multitask), and other strategies. Here is a breakdown of the difference between [package-based and integrated monorepos](https://nx.dev/concepts/integrated-vs-package-based) by Turbo's competitor, `nx`. Checkout [Turbo's monorepo handbook](https://turbo.build/repo/docs/handbook) to learn more.
+Turbo is a package-based monorepo tool that simplifies task execution using [caching](https://turborepo.dev/docs/crafting-your-repository/caching) and [task dependencies](https://turborepo.dev/docs/crafting-your-repository/configuring-tasks). See the [Turborepo documentation](https://turborepo.dev/docs) for details.
 
 #### Lerna
 
@@ -48,7 +48,7 @@ If Turbo adds the ability to generate a dependency graph between workspaces in N
 
 ### Structure
 
-All packages published to NPM are in the `packages` directory. Once added, unpublished packages will live in a different directories, such as `documentation`.
+All workspaces are in the `packages` directory. Workspaces with `"private": true` are not published to npm. Calcite Components' internal Storybook configuration is in `packages/components/.storybook`; its generated `packages/components/docs` output is not committed.
 
 ### Task execution
 
@@ -56,7 +56,7 @@ Turbo Repo tasks, such as build/test/lint, are specified in `turbo.json` and hav
 
 #### Remote caching
 
-Turbo supports [remote caching](https://turbo.build/repo/docs/core-concepts/remote-caching#a-single-shared-cache) which can improve performance in GitHub Actions and other CI that runs in containers or has an ephemeral filesystem. Calcite is not using remote caching right now since it appears to be a paid service. There is [internal documentation for self hosted remote caching](https://confluencewikidev.esri.com/display/~rene8209@esri.com/TurboRepo+Remote+Cache), which may be implemented for Calcite in the future.
+Turbo supports [remote caching](https://turbo.build/repo/docs/core-concepts/remote-caching#a-single-shared-cache), which can improve performance in GitHub Actions and other CI that runs in containers or has an ephemeral filesystem. Calcite has no remote-cache configuration in the repository. Enabling one would require deciding on a shared cache provider and credentials.
 
 ### Dependencies
 
@@ -75,12 +75,12 @@ A new package should not be added to the monorepo if the new package has deploya
 
 Make the following changes and submit a PR:
 
-1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable. GitHub Actions should follow the naming convention of `what-it-does_scope.yml`, e.g. `pr-tests_eslint-plugin-calcite-components.yml`
+1. Move GitHub Actions, git hooks, or other CI to the root directory, if applicable. Match the existing workflow naming convention and `.yaml` extension.
 1. Add the path to the package and its current version to [`.release-please-manifest.json`](https://github.com/Esri/calcite-design-system/blob/dev/.release-please-manifest.json).
 1. In [`release-please-config.json`](https://github.com/Esri/calcite-design-system/blob/dev/release-please-config.json) under the `packages` field, add the new package's path as well as any package-specific configurations. Set `component` to the package's name, taken from the `name` field in its `package.json`.
 1. If the new package needs to be linked to Calcite Component's version, add its name to the `LINKED_VERSIONS_TRACKING_PACKAGES` array in [`support/syncLinkedPackageVersions.mts`](https://github.com/Esri/calcite-design-system/blob/dev/support/syncLinkedPackageVersions.mts) and to the `linked-versions` plugin's `components` list in `release-please-config.json`.
 1. Potentially rename the new package's scripts so they match the task names in `turbo.json` (build, test, clean, etc.). Note: having all of the scripts that are specified in `turbo.json` is not required.
-1. If present and when possible, the `test` script should _not_ build first. Turbo will make sure the `build` script runs first and will cache the results.
+1. If present and when possible, the `test` script should _not_ build first. If tests require build artifacts, build explicitly or add the appropriate Turbo task dependency. The current `test` and `test:ci` tasks do not depend on `build`.
 1. Potentially rename directories for consistency with the other packages:
 
 - `src/` - source code
@@ -145,7 +145,7 @@ Optionally, you can create a PR that fixes the changelog entry under the `next` 
 
 ### CI
 
-The release CI uses GitHub Actions and scripts in `.github/scripts` and `support`.
+The release CI uses GitHub Actions and scripts in `.github/scripts` and `support`. Workflow filenames use the `.yaml` extension.
 
 #### CI for next releases
 

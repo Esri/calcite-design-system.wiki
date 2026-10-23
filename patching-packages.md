@@ -6,15 +6,15 @@ tags: [conventions, dependency, npm, patch, upstream]
 
 When working with external dependencies, it’s not unusual to encounter bugs or missing features while working on milestone issues. If the fix or feature is straightforward, we can patch it locally to avoid blocking progress.
 
-To do this, we use [`patch-package`](https://github.com/ds300/patch-package) to apply patches in our releases. Please follow their [usage steps](https://github.com/ds300/patch-package#usage) to create and include a patch.
+The root `postinstall` script runs [`patch-package`](https://github.com/ds300/patch-package) during `pnpm install` to apply repository patches. Follow its [usage steps](https://github.com/ds300/patch-package#usage) where applicable, and verify the patch applies after a clean install with Calcite's pnpm layout. Do not introduce `package-lock.json` into the monorepo.
 
 Additionally, it’s a best practice to notify the dependency maintainers by opening an issue or submitting a PR. This helps us remove patches in the future and rely on the upstream version.
 
 ## Notes
 
 * ***Patching should be done sparingly***, as they introduce maintenance overhead, especially when dependencies are updated.
-* Patches should be placed in the [top `patches` directory](https://github.com/Esri/calcite-design-system/tree/dev/patches).
-* `patch-packages`'s README also has additional great information, including updating and applying patches.
+* Patches should be placed in the top-level `patches` directory.
+* `patch-package`'s README also has additional information about updating and applying patches.
 
 ## Examples
 
