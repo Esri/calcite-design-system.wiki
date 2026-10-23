@@ -12,14 +12,14 @@ Additionally, it’s a best practice to notify the dependency maintainers by ope
 
 ## Notes
 
-* ***Patching should be done sparingly***, as they introduce maintenance overhead, especially when dependencies are updated.
-* Patches should be placed in the top-level `patches` directory.
-* `patch-package`'s README also has additional information about updating and applying patches.
+- **_Patching should be done sparingly_**, as they introduce maintenance overhead, especially when dependencies are updated.
+- Patches should be placed in the top-level `patches` directory.
+- `patch-package`'s README also has additional information about updating and applying patches.
 
 ## Examples
 
-* [`sortablejs` patch (add)](https://github.com/Esri/calcite-design-system/pull/8751)
-* [`sortablejs` patch (update)](https://github.com/Esri/calcite-design-system/pull/9532)
-* [`sortablejs` patch (remove)](https://github.com/Esri/calcite-design-system/pull/10205)
-* [`@types/jsdom` patch (add)](https://github.com/Esri/calcite-design-system/pull/9341)
-* [`@types/jsdom` patch (update)](https://github.com/Esri/calcite-design-system/pull/10231)
+- [`sortablejs` patch (add)](https://github.com/Esri/calcite-design-system/pull/8751)
+- [`sortablejs` patch (update)](https://github.com/Esri/calcite-design-system/pull/9532)
+- [`sortablejs` patch (remove)](https://github.com/Esri/calcite-design-system/pull/10205)
+- [`@types/jsdom` patch (add)](https://github.com/Esri/calcite-design-system/pull/9341)
+- [`@types/jsdom` patch (update)](https://github.com/Esri/calcite-design-system/pull/10231)

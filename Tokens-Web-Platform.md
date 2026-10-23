@@ -6,10 +6,10 @@ tags: [tokens]
 
 Calcite design tokens are published for the web as CSS, SCSS, and ES modules. Figma is a source of token data, managed through the Tokens Studio plugin.
 
-* Web
-  * [CSS](#css)
-  * SCSS
-  * JS
+- Web
+  - [CSS](#css)
+  - SCSS
+  - JS
 
 ## CSS
 
@@ -41,7 +41,7 @@ flowchart TD
 
 ### CSS variable fallback pattern
 
-CSS variables allow for fallbacks as the second optional argument. 
+CSS variables allow for fallbacks as the second optional argument.
 
 `[CSS style property]: var([calcite-component-variable], var([internal-variable], [semantic-token]));`
 

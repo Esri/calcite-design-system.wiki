@@ -37,7 +37,7 @@ This is a list of conceptual resources that may be helpful in the development of
 
 ### Web Development
 
-- https://github.com/labs42io/clean-code-typescript
+- <https://github.com/labs42io/clean-code-typescript>
 
 ### JS Concepts
 

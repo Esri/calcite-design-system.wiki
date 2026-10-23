@@ -10,19 +10,19 @@ The goal of epic ownership is **coordination and visibility**, not implementatio
 
 An **Epic** represents a larger body of work that contains multiple related issues. These issues may include:
 
-* Feature development
-* Refactors
-* Bug fixes
-* Design updates
-* Documentation updates
+- Feature development
+- Refactors
+- Bug fixes
+- Design updates
+- Documentation updates
 
 Epics help group related work together so the team can track progress on broader initiatives.
 
 Example epic scope:
 
-* Refactoring a component family
-* Implementing a design refresh
-* Introducing new functionality across multiple components
+- Refactoring a component family
+- Implementing a design refresh
+- Introducing new functionality across multiple components
 
 ---
 
@@ -38,12 +38,12 @@ Individual issues under the epic should still be **assigned to developers** as n
 
 Epic owners typically:
 
-* Monitor the issues contained in the epic
-* Ensure issues are progressing toward completion
-* Identify blockers or stalled work
-* Help create or organize new issues related to the epic
-* Coordinate discussions when design or technical decisions are needed
-* Keep the epic description updated as scope evolves
+- Monitor the issues contained in the epic
+- Ensure issues are progressing toward completion
+- Identify blockers or stalled work
+- Help create or organize new issues related to the epic
+- Coordinate discussions when design or technical decisions are needed
+- Keep the epic description updated as scope evolves
 
 Think of epic ownership as **project stewardship rather than task ownership**.
 
@@ -55,16 +55,16 @@ Epic owners should periodically review the issues within the epic to ensure prog
 
 Some helpful checks include:
 
-* Are issues assigned to someone?
-* Are issues moving through labels or workflow stages?
-* Are any issues blocked?
-* Are new issues emerging that should be added to the epic?
+- Are issues assigned to someone?
+- Are issues moving through labels or workflow stages?
+- Are any issues blocked?
+- Are new issues emerging that should be added to the epic?
 
 If work appears stalled, the epic owner may:
 
-* Ask for updates from the assigned developer
-* Raise the topic during team syncs
-* Help unblock discussions or decisions
+- Ask for updates from the assigned developer
+- Raise the topic during team syncs
+- Help unblock discussions or decisions
 
 ---
 
@@ -74,9 +74,9 @@ As work progresses, additional issues may be identified that relate to the epic.
 
 Epic owners should:
 
-* Add relevant issues to the epic
-* Ensure issues have clear descriptions
-* Confirm the issue scope fits the epic’s goals
+- Add relevant issues to the epic
+- Ensure issues have clear descriptions
+- Confirm the issue scope fits the epic’s goals
 
 Not every "related" issue needs to be included, but issues that fit the scope and are similar to the work being done in the epic should be tracked there.
 
@@ -84,10 +84,10 @@ Not every "related" issue needs to be included, but issues that fit the scope an
 
 ## Labels
 
-* Apply the `epic` label to the epic issue.
-* Apply the appropriate [lifecycle label](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#lifecycle) (e.g., `1 - in design`, `3 - in development`, etc.) based on the overall state of the work.
-* Do not apply estimate labels to the epic itself, to avoid duplicate estimation.
-* Individual issues under the epic should follow the [normal workflow labels](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#issue-management) used by the team.
+- Apply the `epic` label to the epic issue.
+- Apply the appropriate [lifecycle label](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#lifecycle) (e.g., `1 - in design`, `3 - in development`, etc.) based on the overall state of the work.
+- Do not apply estimate labels to the epic itself, to avoid duplicate estimation.
+- Individual issues under the epic should follow the [normal workflow labels](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#issue-management) used by the team.
 
 ---
 
@@ -103,8 +103,8 @@ Like standard issues, the epic can be assigned a Release Target in Monday.com to
 
 Epic management may involve things like:
 
-* Scheduling a discussion meeting to align on implementation direction
-* Monitoring related issues to ensure they move through the workflow
-* Adding newly discovered issues to the epic
-* Noticing related bugs or improvements that should be included
-* Tracking dependencies or blockers across multiple issues
+- Scheduling a discussion meeting to align on implementation direction
+- Monitoring related issues to ensure they move through the workflow
+- Adding newly discovered issues to the epic
+- Noticing related bugs or improvements that should be included
+- Tracking dependencies or blockers across multiple issues

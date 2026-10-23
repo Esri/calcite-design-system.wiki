@@ -7,7 +7,7 @@ Restricting user input **outside of native form control contexts** can lead to u
 ## Considerations
 
 1. Handling of data pasted, autofilled by browser extension or populated by a database
-    - data would be stripped without user knowledge
+   - data would be stripped without user knowledge
 2. Assuming user text workflows – related to 1, but some users might be working with an existing piece of text that can be edited down to the desired input
 
 ## Exceptions
@@ -17,5 +17,5 @@ Restricting user input **outside of native form control contexts** can lead to u
 
 ## Related issues
 
-- https://github.com/Esri/calcite-design-system/issues/10692#issuecomment-2458352241
-- https://ux.stackexchange.com/a/152270
+- <https://github.com/Esri/calcite-design-system/issues/10692#issuecomment-2458352241>
+- <https://ux.stackexchange.com/a/152270>

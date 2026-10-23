@@ -4,11 +4,12 @@ tags: [conventions]
 
 When an issue has been given the `4 - installed` lifecycle label, the next step is for the Product Engineers (PEs) to verify that the installed code fulfills the acceptance criteria without introducing any new bugs or regressions.
 
-To view issues that are installed and need to be picked up for verification along with those assigned to yourself, use [this GitHub filter](https://github.com/Esri/calcite-design-system/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20label%3A%224%20-%20installed%22%20(no%3Aassignee%20OR%20assignee%3A%40me)):
+To view issues that are installed and need to be picked up for verification along with those assigned to yourself, use [this GitHub filter](<https://github.com/Esri/calcite-design-system/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20label%3A%224%20-%20installed%22%20(no%3Aassignee%20OR%20assignee%3A%40me)>):
 
 `sort:updated-desc is:issue is:open label:"4 - installed" (no:assignee OR assignee:@me)`
 
 ## Process
+
 Use this list as a general, but not exact, guideline for verifying issues.
 
 1. Assign the issue to yourself.
@@ -23,21 +24,25 @@ Use this list as a general, but not exact, guideline for verifying issues.
 7. Close the issue with a comment, providing what version it was verified with and as much context as possible. Typically, this may follow a format of "Verified with `X.X.X-next.XX` via {{CodePen URL}}" OR "Verified with `X.X.X-next.XX` locally" with the inclusion of a photo/video/GIF that shows the change.
 
 ## Testing New State
+
 ### Where to Test
+
 There are a few common methods used to test behavior changes:
+
 1. **CodePen**: many times the issue author will include a link to a CodePen or Component Sample that displays the wrong/unexpected behavior. Cloning the CodePen or opening the Sample as a CodePen is often the easiest way to test the new state. In the new CodePen, change the Calcite CDN import to the `@next` version and make any required code changes.
 2. **Locally**: if CodePen is not a good environment for the situation, run `pnpm start:components` on `dev` and add the scenario to [`packages/components/index.html`](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/index.html). Include a photo/video in the closing comment that displays the change.
 3. **Documentation**: for changes affecting the public documentation of components, run the [Calcite Documentation Site](https://devtopia.esri.com/ArcGISDevelopers/calcite-documentation) locally using a specific `X.X.X-next.XX` version of Calcite. Follow that repository's current setup and documentation-ingestion instructions; current Components API metadata is published under `@esri/calcite-components/docs/*`, rather than the historical `@esri/calcite-components--internal-doc` package. Undo only your temporary version changes after verification.
 
 > [!NOTE]
-Package deployments (available via NPM/CDN) are only triggered by merging commits that use the `fix` or `feat` conventional commit types or introduce a breaking change. If the commit for the PR to be verified is not one of these, check if a Tag version is displayed at the top of the PR or refer to the [Calcite Repo Tags page](https://github.com/Esri/calcite-design-system/tags) to see if a Tag release has happened since the PR merge. See images below for examples of each method.
-> 
+> Package deployments (available via NPM/CDN) are only triggered by merging commits that use the `fix` or `feat` conventional commit types or introduce a breaking change. If the commit for the PR to be verified is not one of these, check if a Tag version is displayed at the top of the PR or refer to the [Calcite Repo Tags page](https://github.com/Esri/calcite-design-system/tags) to see if a Tag release has happened since the PR merge. See images below for examples of each method.
+>
 > If the PR is not included in a release, verification can be done locally or be delayed until the next Tag release.
-> 
+>
 > <img width="1168" height="76" alt="GitHub PR UI showing the release tag in the upper right-hand corner" src="https://github.com/user-attachments/assets/c91e6a6e-db43-4f87-9f2d-b1180b522c50" />
 > <img width="278" height="172" alt="GitHub Tags UI highlighting a recent Calcite Components package release" src="https://github.com/user-attachments/assets/eb018a8d-3b42-458f-b075-ce0edc0759a7" />
 
 ### Testing Checklist
+
 1. Using exclusively mouse interactions, test acceptance criteria and prior behavior.
 2. Using exclusively keyboard interactions, test acceptance criteria and prior behavior.
 3. Test for any possible regressions or newly introduced bugs.
@@ -47,6 +52,7 @@ Package deployments (available via NPM/CDN) are only triggered by merging commit
 7. If impacted, test right to left languages.
 
 ## Testing New Components
+
 When testing/verifying new components, the process changes. Use the list below as a general guide.
 
 1. Test the general functionality/behavior of the component.
@@ -55,24 +61,28 @@ When testing/verifying new components, the process changes. Use the list below a
 4. Make sure there are tests covering any required props/attributes.
 5. Have 1 or 2 other PEs do a pass over the component to reduce the chances of missing anything.
 
- 
 ## Missing Criteria or Unexpected Behavior (bounce back)
+
 During verification, if you find acceptance criteria are not met or there is unexpected behavior, follow the steps below:
 
 > [!NOTE]
 > The `bounce back` label indicates that work has been done (merged), but more work is needed to be verified and completed. It helps quickly identify the issue's state, allowing for easier and more successful planning when moving issues in/out of milestones.
 
 1. Investigate if the behavior was present prior to the PR merge.
-  - If yes, create a new issue and continue with verification, mentioning the finding and new issue in the verification comment.
-  - If no, continue through the steps.
+
+- If yes, create a new issue and continue with verification, mentioning the finding and new issue in the verification comment.
+- If no, continue through the steps.
+
 2. Add a comment with the following:
-  - The Calcite version number used to test the issue.
-  - What acceptance criteria has been met.
-  - What acceptance criteria has not been met.
-  - Any new behavior or findings that were discovered during testing.
-  - A tag of the developer and/or designer who worked on the issue, along with `@Esri/calcite-pes`.
-  - CodePens, screenshots, or recordings where applicable.
-  - If needed, a question asking if the findings are expected or how to proceed.
+
+- The Calcite version number used to test the issue.
+- What acceptance criteria has been met.
+- What acceptance criteria has not been met.
+- Any new behavior or findings that were discovered during testing.
+- A tag of the developer and/or designer who worked on the issue, along with `@Esri/calcite-pes`.
+- CodePens, screenshots, or recordings where applicable.
+- If needed, a question asking if the findings are expected or how to proceed.
+
 3. Remove the `4 - installed` label.
 4. Add the `3 - in development` and `bounce back` labels.
 
@@ -81,10 +91,10 @@ During verification, if you find acceptance criteria are not met or there is une
 In some cases, typically issues that are tracking a browser-related bug, it is useful to have the issue author verify that the problem has been resolved. In these cases, use the below steps as a guideline:
 
 1. Add a comment to the issue with:
-    - The browser or Calcite version used to test the issue.
-    - A reproduction example (CodePen), screenshot, etc. that shows the issue is resolved.
-    - A tag of the issue author, asking them to confirm that the issue has been resolved on their end.
+   - The browser or Calcite version used to test the issue.
+   - A reproduction example (CodePen), screenshot, etc. that shows the issue is resolved.
+   - A tag of the issue author, asking them to confirm that the issue has been resolved on their end.
 2. If the author confirms, or does not respond within 2 weeks:
-    - Change the lifecycle label from `4 - installed` to `5 - verified`
-    - Assign the milestone in which the issue was fixed (when the browser version released)
-    - Close the issue
+   - Change the lifecycle label from `4 - installed` to `5 - verified`
+   - Assign the milestone in which the issue was fixed (when the browser version released)
+   - Close the issue

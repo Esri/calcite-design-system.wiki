@@ -66,7 +66,6 @@ When adding dependencies from the repo's root directory, explicitly specify the 
 pnpm --filter @esri/calcite-components add -D prettier
 ```
 
-
 Dependencies should be installed to the specific workspace that uses them, rather than the monorepo root. The only exceptions are packages for monorepo related tooling, such as `lerna` or `husky`. This guideline follows Turbo Repo's best practices regarding [where to install dependencies](https://turborepo.dev/docs/crafting-your-repository/managing-dependencies#install-dependencies-where-theyre-used).
 
 ### Adding new packages

@@ -2,7 +2,7 @@
 tags: [conventions, cspell, spelling, warnings]
 ---
 
-We have configured https://www.npmjs.com/package/@cspell/eslint-plugin to help catch typos. This doc covers guidelines to prevent the plugin from impacting workflows.
+We have configured <https://www.npmjs.com/package/@cspell/eslint-plugin> to help catch typos. This doc covers guidelines to prevent the plugin from impacting workflows.
 
 ## Guidelines
 
@@ -14,5 +14,5 @@ We have configured https://www.npmjs.com/package/@cspell/eslint-plugin to help c
 - For dynamic terms, [add a pattern](https://cspell.org/configuration/patterns/) to our [`cspell` config file](https://github.com/Esri/calcite-design-system/blob/dev/.cspell.json).
 - For cases like hex color strings, where neither adding a word nor handling it dynamically is feasible, [disable the rule for the line and include an explainer](https://eslint.org/docs/latest/use/configure/rules#comment-descriptions).
 - Use hyphens for compound words (e.g., `grand-grandchild` instead of `grandgrandchild`).
-- For __random__ or __long__ text, use sequential letters (e.g., `abcdefg` instead of `asdfjkl`).
+- For **random** or **long** text, use sequential letters (e.g., `abcdefg` instead of `asdfjkl`).
 - For long blocks of text, use standard lorem ipsum or long sentences.

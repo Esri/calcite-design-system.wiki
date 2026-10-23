@@ -11,6 +11,7 @@ Now the code uses `itemHidden` internally to hide/display items, such as when fi
 The `itemHidden` property is only supported in the Combobox, Stepper, and Table components.
 
 ## Usage
+
 ```js
 item.itemHidden = true;
 ```

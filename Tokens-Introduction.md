@@ -14,15 +14,15 @@ Design tokens are the building blocks of design - they represent decisions like 
 
 ### Design tokens improve
 
-* Communication and collaboration of shared design decisions across teams and modalities
-* Management and documentation of the Calcite Design System
+- Communication and collaboration of shared design decisions across teams and modalities
+- Management and documentation of the Calcite Design System
 
 ### Design tokens help achieve
 
-* Unique source of truth to improve better communication and collaboration from design to development
-* Design consistency across any product UI
-* Improved management of the design system
-* Easier management of themes and white-labelling features
+- Unique source of truth to improve better communication and collaboration from design to development
+- Design consistency across any product UI
+- Improved management of the design system
+- Easier management of themes and white-labelling features
 
 ## Naming tokens
 
@@ -70,7 +70,7 @@ flowchart LR
     semanticToken(SEMANTIC TOKEN)
     coreToken(CORE TOKEN)
     raw(RAW VALUE)
-    
+
     componentToken --> semanticToken
     semanticToken --> coreToken
     coreToken --> raw

@@ -59,7 +59,7 @@ Standalone user interface widgets or as part of larger, composite widgets.
 
 | Widget Role Name             | Description                                                                                                                                                                    | Resources                                                                                                                                                       |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| button                       | An interactive control that performs an action when activated. Reference related `link` widget role.                                                               | [W3C](https://www.w3.org/TR/wai-aria-1.2/#button), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role)                     |
+| button                       | An interactive control that performs an action when activated. Reference related `link` widget role.                                                                           | [W3C](https://www.w3.org/TR/wai-aria-1.2/#button), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role)                     |
 | checkbox                     | A checkable `input` that has three possible values: `true`, `false`, or `mixed`.                                                                                               | [W3C](https://www.w3.org/TR/wai-aria-1.2/#checkbox), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/checkbox_role)                 |
 | gridcell                     | A cell in a `grid` or `treegrid`.                                                                                                                                              | [W3C](https://www.w3.org/TR/wai-aria-1.2/#gridcell), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/gridcell_role)                 |
 | link                         | An interactive reference to an internal or external resource that, when activated, causes the user agent to navigate to that resource. Reference related `button` widget role. | [W3C](https://www.w3.org/TR/wai-aria-1.2/#link), [MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/link_role)                         |
@@ -143,7 +143,7 @@ Learn more about the combobox role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `↓`                      | Moves focus to the next option, or to the first option if none was selected.                                                                                                                                                                                                                                                                                                                                                                    |
 | `Alt` + `↓` (_Optional_) | If the popup is available but not displayed, displays the popup without moving focus.                                                                                                                                                                                                                                                                                                                                                           |
-| `↑`                      | Moves to the previous option; when the popup is closed, may open it and move to the last option. DOM focus remains on the input for a listbox popup using `aria-activedescendant`.                                                                                                                                                                                                                                                                                                                                |
+| `↑`                      | Moves to the previous option; when the popup is closed, may open it and move to the last option. DOM focus remains on the input for a listbox popup using `aria-activedescendant`.                                                                                                                                                                                                                                                              |
 | `Alt` + `↑` (_Optional_) | If the popup has focus, returns focus to the combobox, otherwise it closes the popup.                                                                                                                                                                                                                                                                                                                                                           |
 | `Enter`                  | If the combobox is editable and an autocomplete suggestion is selected in the popup, accepts the suggestion either by placing the input cursor at the end of the accepted value in the combobox or by performing a default action on the value. For example, in a messaging application, the default action may be to add the accepted value to a list of message recipients and then clear the combobox so the user can add another recipient. |
 
@@ -241,8 +241,13 @@ Learn more about the listbox role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#l
 ```html
 <!-- Listbox role example -->
 <p id="listbox-label">Season</p>
-<ul role="listbox" id="season-listbox" aria-labelledby="listbox-label"
-    tabindex="0" aria-activedescendant="selected-option">
+<ul
+  role="listbox"
+  id="season-listbox"
+  aria-labelledby="listbox-label"
+  tabindex="0"
+  aria-activedescendant="selected-option"
+>
   <li role="option" id="season-winter" aria-selected="false">Winter</li>
   <li role="option" id="selected-option" aria-selected="true">Spring</li>
   <li role="option" id="season-summer" aria-selected="false">Summer</li>
@@ -298,27 +303,67 @@ Learn more about the menu role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#menu
 ```html
 <!-- Menu role example -->
 <div class="dropdown">
-  <button type="button" id="dropdown-menu" aria-haspopup="menu"
-          aria-expanded="false" aria-controls="actions-menu">
+  <button
+    type="button"
+    id="dropdown-menu"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="actions-menu"
+  >
     Actions
     <span class="caret"></span>
   </button>
   <ul role="menu" id="actions-menu" aria-labelledby="dropdown-menu" hidden>
     <li role="none">
-      <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false">Event</button>
+      <button
+        type="button"
+        role="menuitemradio"
+        tabindex="-1"
+        aria-checked="false"
+      >
+        Event
+      </button>
     </li>
     <li role="none">
-      <button type="button" role="menuitemradio" tabindex="-1" aria-checked="true">Survey</button>
+      <button
+        type="button"
+        role="menuitemradio"
+        tabindex="-1"
+        aria-checked="true"
+      >
+        Survey
+      </button>
     </li>
     <li role="none">
-      <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false">Poll</button>
+      <button
+        type="button"
+        role="menuitemradio"
+        tabindex="-1"
+        aria-checked="false"
+      >
+        Poll
+      </button>
     </li>
     <li role="separator"></li>
     <li role="none">
-      <button type="button" role="menuitemcheckbox" tabindex="-1" aria-checked="false">Save</button>
+      <button
+        type="button"
+        role="menuitemcheckbox"
+        tabindex="-1"
+        aria-checked="false"
+      >
+        Save
+      </button>
     </li>
     <li role="none">
-      <button type="button" role="menuitemcheckbox" tabindex="-1" aria-checked="false">Duplicate</button>
+      <button
+        type="button"
+        role="menuitemcheckbox"
+        tabindex="-1"
+        aria-checked="false"
+      >
+        Duplicate
+      </button>
     </li>
   </ul>
 </div>
@@ -326,14 +371,14 @@ Learn more about the menu role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#menu
 
 #### Keyboard functionality for Menu
 
-| Key                   | Function                                                                                                                                                   |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `space` <br/> `enter` | Activates the menu item, which is equivalent to activating the link element from which the menu item is made.                                              |
-| `Esc`                 | - Closes the menu and returns focus to the menu button or parent menu item.                                                                                                         |
-| `↑`                   | - Moves focus to the previous menu item. <br/> - Focus is on the first menu item, moves focus to the last menu item.                                       |
-| `↓`                   | - Moves focus to the next menu item. <br/> - If focus is on the last menu item, moves focus to the first menu item.                                        |
-| `Home`                | Moves focus to the first menu item.                                                                                                                        |
-| `End`                 | Moves focus to the last menu item.                                                                                                                         |
+| Key                   | Function                                                                                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `space` <br/> `enter` | Activates the menu item, which is equivalent to activating the link element from which the menu item is made.                                             |
+| `Esc`                 | - Closes the menu and returns focus to the menu button or parent menu item.                                                                               |
+| `↑`                   | - Moves focus to the previous menu item. <br/> - Focus is on the first menu item, moves focus to the last menu item.                                      |
+| `↓`                   | - Moves focus to the next menu item. <br/> - If focus is on the last menu item, moves focus to the first menu item.                                       |
+| `Home`                | Moves focus to the first menu item.                                                                                                                       |
+| `End`                 | Moves focus to the last menu item.                                                                                                                        |
 | `A-Z` <br/> `a-z`     | - Moves focus to the next menu item with a label that starts with the typed character if such a menu item exists. <br/> - Otherwise, focus does not move. |
 
 [scroll to top](#roles)
@@ -462,11 +507,11 @@ Learn more about the radiogroup role on [W3C](https://www.w3.org/TR/wai-aria-1.2
 
 #### Keyboard functionality for Radiogroup
 
-| Key             | Function                            |
-| --------------- | ----------------------------------- |
-| `tab`           | Moves keyboard focus to radiogroup. |
+| Key             | Function                                                                    |
+| --------------- | --------------------------------------------------------------------------- |
+| `tab`           | Moves keyboard focus to radiogroup.                                         |
 | `←` `→` `↑` `↓` | Moves to and checks the previous/next radio option, wrapping at either end. |
-| `space` | Checks the focused radio option. |
+| `space`         | Checks the focused radio option.                                            |
 
 [scroll to top](#roles)
 
@@ -488,20 +533,53 @@ Learn more about the tablist role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#t
 <!-- Tablist role example -->
 <!-- tablist > tab roles -->
 <div role="tablist" aria-label="Content">
-  <button type="button" id="tab-maps" role="tab" aria-selected="false"
-          aria-controls="panel-maps" tabindex="-1">Maps</button>
-  <button type="button" id="tab-layers" role="tab" aria-selected="true"
-          aria-controls="panel-layers" tabindex="0">Layers</button>
-  <button type="button" id="tab-data" role="tab" aria-selected="false"
-          aria-controls="panel-data" tabindex="-1">Data</button>
+  <button
+    type="button"
+    id="tab-maps"
+    role="tab"
+    aria-selected="false"
+    aria-controls="panel-maps"
+    tabindex="-1"
+  >
+    Maps
+  </button>
+  <button
+    type="button"
+    id="tab-layers"
+    role="tab"
+    aria-selected="true"
+    aria-controls="panel-layers"
+    tabindex="0"
+  >
+    Layers
+  </button>
+  <button
+    type="button"
+    id="tab-data"
+    role="tab"
+    aria-selected="false"
+    aria-controls="panel-data"
+    tabindex="-1"
+  >
+    Data
+  </button>
 </div>
 <!-- Tabpanel roles -->
 <div class="panels">
-  <article id="panel-maps" role="tabpanel" aria-labelledby="tab-maps" hidden>..Maps panel content..</article>
-  <article id="panel-layers" role="tabpanel" aria-labelledby="tab-layers" tabindex="0">
+  <article id="panel-maps" role="tabpanel" aria-labelledby="tab-maps" hidden>
+    ..Maps panel content..
+  </article>
+  <article
+    id="panel-layers"
+    role="tabpanel"
+    aria-labelledby="tab-layers"
+    tabindex="0"
+  >
     ..Layers panel content..
   </article>
-  <article id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>..Data panel content..</article>
+  <article id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+    ..Data panel content..
+  </article>
 </div>
 ```
 
@@ -611,7 +689,7 @@ For a vertically oriented `tree`, which is the default orientation:
 
 | Key                | Function                                                                                                                                                                                                                                       |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `→`                | - When focus is on a closed node, opens the node; focus does not move. <br/> - When focus is on an open node, moves focus to the first child node.<br/> - When focus is on an end node (a tree item with no children), does nothing.            |
+| `→`                | - When focus is on a closed node, opens the node; focus does not move. <br/> - When focus is on an open node, moves focus to the first child node.<br/> - When focus is on an end node (a tree item with no children), does nothing.           |
 | `←`                | - When focus is on an open node, closes the node. <br/> - When focus is on a child node that is also either an end node or a closed node, moves focus to its parent node.<br/> - When focus is on a closed `tree`, does nothing.               |
 | `↓`                | Moves focus to the next node that is focusable without opening or closing a node.                                                                                                                                                              |
 | `↑`                | Moves focus to the previous node that is focusable without opening or closing a node.                                                                                                                                                          |
@@ -725,27 +803,27 @@ Learn more about the treegrid role on [W3C](https://www.w3.org/TR/wai-aria-1.2/#
 
 Selection behavior depends on the treegrid's supported selection model. `Home` and `End` move within the current row in a cell-focus model; `Ctrl+Home` and `Ctrl+End` move to the first and last row respectively.
 
-| Key                          | Function                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Enter`                      | If cell-only focus is enabled and focus is on the first cell with the `aria-expanded` property, opens or closes the child rows. Otherwise, performs the default action for the cell.                                                                                                                                                                                                                                                                                                                                                                    |
-| `tab`                        | If the row containing focus contains focusable elements such as an `<input>`, `<button>` or `<a>`, moves the focus to the next input in the row. If focus is on the last focusable element in the row, moves focus out of the treegrid widget to the next focusable element.                                                                                                                                                                                                                                                                           |
-| `→`                          | If focus is on a collapsed row, expand the row. If focus is on an expanded row or is on a row that does not have child rows, moves focus to the first cell in the row. If focus is on the right-most cell in a row, focus does not move. If focus is on any other cell, moves focus one cell to the right.                                                                                                                                                                                                                                              |
-| `←`                          | If focus is on an expanded row, collapses the row. If focus is on a collapsed row or on a row that does not have child rows, focus does not move. If focus is on the first cell in a row and row focus is supported, moves focus to the row. If focus is on the first cell in a row and row focus is not supported, focus does not move. If focus is on any other cell, moves focus one cell to the left.                                                                                                                                               |
-| `↓`                          | If focus is on a row, moves focus one row down. If focus is on the last row, focus does not move. If focus is on a cell, moves focus one cell down. If focus is on the bottom cell in the column, focus does not move.                                                                                                                                                                                                                                                                                                                                  |
-| `↑`                          | If focus is on a row, moves focus one row up. If focus is on the first row, focus does not move. If focus is on a cell, moves focus one cell up. If focus is on the top cell in the column, focus does not move.                                                                                                                                                                                                                                                                                                                                        |
-| `Page Down`                  | If focus is on a row or cell, moves focus down a predetermined number of rows or cells. Usually, it moves down the equivalent of the height of the treegrid, scrolling so the bottom row in the currently visible set of rows becomes one of the first visible rows. If focus is in the last row , focus does not move.                                                                                                                                                                                                                                 |
-| `Page Up`                    | If focus is on a row or cell, moves focus up an predetermined number of rows. Usually, it moves up the equivalent of the height of the treegrid, scrolling so the top row in the currently visible set of rows becomes one of the last visible rows. If focus is in the first row, focus does not move.                                                                                                                                                                                                                                                 |
-| `Home` | Moves to the first cell in the current row, or the first row when row focus is used.
-| `Ctrl` + `Home` | Moves to the first cell of the first row, or the first row when row focus is used.                                                                                                                                                                                                                                                                                                                  |
-| `End` | Moves to the last cell in the current row, or the last row when row focus is used.
-| `Ctrl` + `End` | Moves to the last cell of the last row, or the last row when row focus is used. With virtualized data, this may be the last rendered row rather than the last available row. |
-| `Ctrl` + `space`             | If focus is on a row, selects all cells. If focus is on a cell, selects the column that contains the focus.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `Shift` + `space`            | If focus is on a row, select the row. If focus is on a cell, select the row that contains the focus. If the treegrid includes a column with checkboxes for selecting rows, this key can also be used as a shortcut for checking the box when focus is not on the checkbox.                                                                                                                                                                                                                                                                              |
-| `Ctrl` + `A`                 | Selects all cells.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `Shift` + `→`                | If focus is on a cell, extends selection one cell to the right.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `Shift` + `←`                | If focus is on a cell, extends selection one cell to the left.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `Shift` + `↓`                | If focus is on a row, extends selection to all the cells in the next row. If focus is on a cell, extends selection one cell down.                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `Shift` + `↑`                | If focus is on a row, extends selection to all the cells in the previous row. If focus is on a cell, extends selection one cell up.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Key               | Function                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Enter`           | If cell-only focus is enabled and focus is on the first cell with the `aria-expanded` property, opens or closes the child rows. Otherwise, performs the default action for the cell.                                                                                                                                                                                                                      |
+| `tab`             | If the row containing focus contains focusable elements such as an `<input>`, `<button>` or `<a>`, moves the focus to the next input in the row. If focus is on the last focusable element in the row, moves focus out of the treegrid widget to the next focusable element.                                                                                                                              |
+| `→`               | If focus is on a collapsed row, expand the row. If focus is on an expanded row or is on a row that does not have child rows, moves focus to the first cell in the row. If focus is on the right-most cell in a row, focus does not move. If focus is on any other cell, moves focus one cell to the right.                                                                                                |
+| `←`               | If focus is on an expanded row, collapses the row. If focus is on a collapsed row or on a row that does not have child rows, focus does not move. If focus is on the first cell in a row and row focus is supported, moves focus to the row. If focus is on the first cell in a row and row focus is not supported, focus does not move. If focus is on any other cell, moves focus one cell to the left. |
+| `↓`               | If focus is on a row, moves focus one row down. If focus is on the last row, focus does not move. If focus is on a cell, moves focus one cell down. If focus is on the bottom cell in the column, focus does not move.                                                                                                                                                                                    |
+| `↑`               | If focus is on a row, moves focus one row up. If focus is on the first row, focus does not move. If focus is on a cell, moves focus one cell up. If focus is on the top cell in the column, focus does not move.                                                                                                                                                                                          |
+| `Page Down`       | If focus is on a row or cell, moves focus down a predetermined number of rows or cells. Usually, it moves down the equivalent of the height of the treegrid, scrolling so the bottom row in the currently visible set of rows becomes one of the first visible rows. If focus is in the last row , focus does not move.                                                                                   |
+| `Page Up`         | If focus is on a row or cell, moves focus up an predetermined number of rows. Usually, it moves up the equivalent of the height of the treegrid, scrolling so the top row in the currently visible set of rows becomes one of the last visible rows. If focus is in the first row, focus does not move.                                                                                                   |
+| `Home`            | Moves to the first cell in the current row, or the first row when row focus is used.                                                                                                                                                                                                                                                                                                                      |
+| `Ctrl` + `Home`   | Moves to the first cell of the first row, or the first row when row focus is used.                                                                                                                                                                                                                                                                                                                        |
+| `End`             | Moves to the last cell in the current row, or the last row when row focus is used.                                                                                                                                                                                                                                                                                                                        |
+| `Ctrl` + `End`    | Moves to the last cell of the last row, or the last row when row focus is used. With virtualized data, this may be the last rendered row rather than the last available row.                                                                                                                                                                                                                              |
+| `Ctrl` + `space`  | If focus is on a row, selects all cells. If focus is on a cell, selects the column that contains the focus.                                                                                                                                                                                                                                                                                               |
+| `Shift` + `space` | If focus is on a row, select the row. If focus is on a cell, select the row that contains the focus. If the treegrid includes a column with checkboxes for selecting rows, this key can also be used as a shortcut for checking the box when focus is not on the checkbox.                                                                                                                                |
+| `Ctrl` + `A`      | Selects all cells.                                                                                                                                                                                                                                                                                                                                                                                        |
+| `Shift` + `→`     | If focus is on a cell, extends selection one cell to the right.                                                                                                                                                                                                                                                                                                                                           |
+| `Shift` + `←`     | If focus is on a cell, extends selection one cell to the left.                                                                                                                                                                                                                                                                                                                                            |
+| `Shift` + `↓`     | If focus is on a row, extends selection to all the cells in the next row. If focus is on a cell, extends selection one cell down.                                                                                                                                                                                                                                                                         |
+| `Shift` + `↑`     | If focus is on a row, extends selection to all the cells in the previous row. If focus is on a cell, extends selection one cell up.                                                                                                                                                                                                                                                                       |
 
 If navigation functions can dynamically add more rows or columns to the DOM, key events that move focus to the beginning or end of the grid, such as `ctrl` + `End`, may move focus to the last row in the DOM rather than the last available row in the back-end data.
 

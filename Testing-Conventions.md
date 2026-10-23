@@ -45,7 +45,11 @@ simple.parameters = {
 };
 
 export const darkModeRTL = (): string =>
-  html`<my-component demo-prop dir="rtl" class="calcite-mode-dark"></my-component>`;
+  html`<my-component
+    demo-prop
+    dir="rtl"
+    class="calcite-mode-dark"
+  ></my-component>`;
 
 darkModeRTL.parameters = { modes: modesDarkDefault };
 ```
@@ -53,11 +57,11 @@ darkModeRTL.parameters = { modes: modesDarkDefault };
 ### Writing Tests
 
 > [!IMPORTANT]
-> New tests should be added as browser mode tests instead. [Vitest's browser mode is being prioritized](https://github.com/Esri/calcite-design-system/issues/11268) to help move away from Puppeteer/Node tests. 
+> New tests should be added as browser mode tests instead. [Vitest's browser mode is being prioritized](https://github.com/Esri/calcite-design-system/issues/11268) to help move away from Puppeteer/Node tests.
 
 ### Helpers and utilities
 
-There are helpers and utilities to make testing common workflows easier. 
+There are helpers and utilities to make testing common workflows easier.
 
 [`commonTests.ts`](https://github.com/Esri/calcite-design-system/blob/dev/src/packages/components/tests/commonTests/browser/index.ts) contains helpers for common tests that you can import and use for your component. For example, every component should have an [`accessible`](https://github.com/Esri/calcite-design-system/blob/dev/src/tests/commonTests/browser/accessible.ts) test. To use the test in your component, import the helper and assert that the component is accessible.
 
@@ -104,11 +108,11 @@ To skip a test, use the `skip` method that's available on [tests, or suites](htt
 
 ### Determining Coverage
 
-* Make sure the test focuses on the high level fix or feature.
-* Existing coverage can be omitted from focused tests.
-  * For example, if another test already verifies that an event is emitted, a test focused on a different behavior does not need to assert on that event.
-* Unless validating event driven state, use [`vi.waitUntil`](https://vitest.dev/api/vi.html#vi-waituntil) to assert on visual or DOM state. Otherwise, explicitly wait for the relevant event.
-* Make sure tests fail when they should so bugs are not missed. Some options:
+- Make sure the test focuses on the high level fix or feature.
+- Existing coverage can be omitted from focused tests.
+  - For example, if another test already verifies that an event is emitted, a test focused on a different behavior does not need to assert on that event.
+- Unless validating event driven state, use [`vi.waitUntil`](https://vitest.dev/api/vi.html#vi-waituntil) to assert on visual or DOM state. Otherwise, explicitly wait for the relevant event.
+- Make sure tests fail when they should so bugs are not missed. Some options:
   1. Write the test first, then implement the fix or feature until the test passes.
   2. Once the test passes, temporarily comment out or revert the fix or feature and verify the test fails.
   3. Copy the test to `dev` and verify it fails there as well.
@@ -129,8 +133,8 @@ Test supported behavior rather than the mechanism implementing it. Internal even
 
 Use the following to determine whether you use a [locator](https://vitest.dev/api/browser/locators) or query the DOM directly in your test:
 
-* use locators when testing user interactions
-* use DOM queries when testing the component’s API
+- use locators when testing user interactions
+- use DOM queries when testing the component’s API
 
 > [!NOTE]
 > These are general guidelines, not strict rules. Depending on the test, both approaches can still be used. Prefer whatever keeps the test simpler to maintain while remaining stable.
@@ -139,16 +143,15 @@ Use the following to determine whether you use a [locator](https://vitest.dev/ap
 
 Whenever possible, use one of the semantic [locators provided by Vitest](https://vitest.dev/api/browser/locators) instead of querying by CSS selector with `getBySelector`.
 
-> [!NOTE]
-> `getBySelector` is a [custom locator](https://vitest.dev/api/browser/locators.html#custom-locators) added to ease migration of Node E2E tests, which are selector based.
- 
+> [!NOTE] > `getBySelector` is a [custom locator](https://vitest.dev/api/browser/locators.html#custom-locators) added to ease migration of Node E2E tests, which are selector based.
+
 ### Isolated testing
 
 In certain edge cases, tests might need to run in complete isolation to ensure coverage. For example, a test may need lazy-loading and custom element registration to occur in a clean environment.
 
 These tests should have their own files using the following naming scheme:
 
-```
+```text
 <component>.<test-case>.isolated.browser.e2e.tsx
 ```
 
@@ -156,47 +159,46 @@ This ensures the test runs in its own iframe with a clean environment.
 
 ### Typing
 
-* Leverage generics in DOM APIs to preserve semantics.
-  
-    ```ts
-    const { el } = await mount(
-      <calcite-panel>
-        <div id="some-el">Some content</div>
-      </calcite-panel>
-    );
+- Leverage generics in DOM APIs to preserve semantics.
 
-    const someEl = document.querySelector<HTMLDivElement>("#some-el"); // typed as HTMLDivElement | null
-    ```
+  ```ts
+  const { el } = await mount(
+    <calcite-panel>
+      <div id="some-el">Some content</div>
+    </calcite-panel>
+  );
+
+  const someEl = document.querySelector<HTMLDivElement>("#some-el"); // typed as HTMLDivElement | null
+  ```
 
 > [!NOTE]
 > TypeScript properly infers the element type when querying by tag.
 
-* Use the [non-null assertion operator](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-) when an element is known to exist, such as elements provided by the test setup and queried directly after mount.
+- Use the [non-null assertion operator](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-) when an element is known to exist, such as elements provided by the test setup and queried directly after mount.
 
-    ```ts
-    const { el } = await mount(
-      <calcite-panel>
-        <div id="some-el">Some content</div>
-      </calcite-panel>
-    );
+  ```ts
+  const { el } = await mount(
+    <calcite-panel>
+      <div id="some-el">Some content</div>
+    </calcite-panel>
+  );
 
-    const someEl = el.querySelector<HTMLDivElement>("#some-el")!; // typed as HTMLDivElement
-    ```
+  const someEl = el.querySelector<HTMLDivElement>("#some-el")!; // typed as HTMLDivElement
+  ```
 
+- Avoid defensive code in tests. It can make deterministic setup issues harder to catch.
 
-* Avoid defensive code in tests. It can make deterministic setup issues harder to catch.
+  ```ts
+  const { el } = await mount(
+    <calcite-panel>
+      <div id="some-el">Some content</div>
+    </calcite-panel>
+  );
 
-    ```ts
-    const { el } = await mount(
-      <calcite-panel>
-        <div id="some-el">Some content</div>
-      </calcite-panel>
-    );
-
-    const someEl = el.querySelector<HTMLDivElement>("#some-el")!;
-    someEl.parentElement!.disabled = true; // contrived example to demonstrate non-null assertion
-    ```
+  const someEl = el.querySelector<HTMLDivElement>("#some-el")!;
+  someEl.parentElement!.disabled = true; // contrived example to demonstrate non-null assertion
+  ```
 
 ### Gotchas
 
-* JSX is based on properties rather than attributes (compared to HTML string templates). Unless a property reflects to an attribute, attribute selectors won’t work. For example, we don’t reflect `value` properties by convention, so while the property will be set in the test setup, it won’t be available to attribute selectors.
+- JSX is based on properties rather than attributes (compared to HTML string templates). Unless a property reflects to an attribute, attribute selectors won’t work. For example, we don’t reflect `value` properties by convention, so while the property will be set in the test setup, it won’t be available to attribute selectors.

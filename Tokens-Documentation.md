@@ -52,9 +52,10 @@ The type of the token follows the [CSS syntax](https://developer.mozilla.org/en-
 ### Preferred Formats
 
 Often token behavior depends on specific properties or states. Follow the formats below.
-* For specific properties: `When [prop] and/or [prop], [token behavior]`
-* For specific states (e.g., active, hover, etc.): `[token behavior] when [state]`
-* For specific properties and specific states combined: ``When `[prop]` and/or [state], [token behavior]``
+
+- For specific properties: `When [prop] and/or [prop], [token behavior]`
+- For specific states (e.g., active, hover, etc.): `[token behavior] when [state]`
+- For specific properties and specific states combined: ``When `[prop]` and/or [state], [token behavior]``
 
 ### Example
 

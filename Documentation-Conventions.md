@@ -163,7 +163,7 @@ interface ComponentSlots {
    * @since 5.2.0
    */
   "": Node[];
-  /** 
+  /**
    * Example description
    * @public
    * @deprecated in v4.0.0, removal target v6.0.0 - Use the `iconStart` property instead.

@@ -277,7 +277,9 @@ Usage in a component:
 
 ```tsx
 <div class={CSS.card}>
-  <h3 class={{ [CSS.title]: true, [CSS.titleLarge]: this.largeTitle }}>Title</h3>
+  <h3 class={{ [CSS.title]: true, [CSS.titleLarge]: this.largeTitle }}>
+    Title
+  </h3>
   <p class={CSS.text}>Text</p>
 </div>
 ```
@@ -580,12 +582,17 @@ private syncActions(): void {
 Prefer shared slot helpers such as `getSlotAssignedElements()` or `slotChangeGetAssignedElements()` so slot handling stays consistent.
 
 ```ts
-export function getSlotAssignedElements<T extends Element>(slot: HTMLSlotElement, selector?: string): T[] {
+export function getSlotAssignedElements<T extends Element>(
+  slot: HTMLSlotElement,
+  selector?: string,
+): T[] {
   const assignedElements = slot.assignedElements({
     flatten: true,
   });
 
-  return selector ? filterElementsBySelector<T>(assignedElements, selector) : (assignedElements as T[]);
+  return selector
+    ? filterElementsBySelector<T>(assignedElements, selector)
+    : (assignedElements as T[]);
 }
 ```
 
@@ -634,4 +641,3 @@ private handleActionGroupActionsChange(event: CustomEvent<void>): void {
 ```
 
 This keeps the data model aligned with the composed structure without requiring the parent to query through another component's shadow or light DOM implementation.
-

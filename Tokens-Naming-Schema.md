@@ -55,17 +55,17 @@ Semantic tier tokens associate meaning, context, and intent with design decision
 
 Component tokens are platform specific. They may have string and compound values but should not use raw values like “16px” or “#fff” but instead should reference other tier tokens - core and semantic. Component tokens represent component level visual pattern decisions. The names should be clearly understandable and be as specific as possible in order to be applied in component development. Component tokens may be considered by customer request to provide better theme customization. Current component level tokens may be applied to the following CSS properties on the web.
 
-* `border-color`: should reference a `color` token.
-* `color`: should reference a `color.text` token.
-* `background-color`: should reference a `color` token.
-* `border-radius`: should reference a `corner.radius` token.
-* `box-shadow`: should reference a `shadow` token unless a component token is only provided for the `box-shadow-color`, in which case it can reference any `color` token.
+- `border-color`: should reference a `color` token.
+- `color`: should reference a `color.text` token.
+- `background-color`: should reference a `color` token.
+- `border-radius`: should reference a `corner.radius` token.
+- `box-shadow`: should reference a `shadow` token unless a component token is only provided for the `box-shadow-color`, in which case it can reference any `color` token.
 
 Tokens on this tier may be specific to a component's variants and/or states.
 
 ### Domain
 
-The sets of tokens under a team name. *Calcite reserves 'internal' for internal team tokens.* Domain tokens should still follow Calcite Design System best practices.
+The sets of tokens under a team name. _Calcite reserves 'internal' for internal team tokens._ Domain tokens should still follow Calcite Design System best practices.
 
 ## Object
 
@@ -107,7 +107,7 @@ Only found in the semantic tier. These are set as static values but will be expo
 
 #### Line-height
 
-These are set as static values  which may be exported as relative values for certain platform.
+These are set as static values which may be exported as relative values for certain platform.
 
 #### Opacity
 
