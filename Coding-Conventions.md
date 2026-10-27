@@ -136,7 +136,7 @@ There are a few ways to add event listeners within our components:
 
 1 and 2 should be used whenever possible (which one you use will depend on convenience). 3 should only be used whenever 1 and 2 are not possible or ideal.
 
-### Event handling guidelines: Programmatic vs User-initiated actions event story
+### Event handling guidelines: Programmatic vs User-initiated actions.
 
 <img alt="status" src="https://img.shields.io/badge/status-draft-yellow?style=for-the-badge">
 
