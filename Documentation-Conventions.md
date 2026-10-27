@@ -63,7 +63,7 @@ Descriptions that are shared across components should use the `@copyDoc` tag to 
 
 To add shared component documentation definitions, perform the following:
 
-- Add a shared definition in the [api-extractor.config.ts file](../api-extractor.config.ts) within the `copyDocDefinitions` object. The `copyDocDefinitions` object stores shared documentation definitions by section, such as `properties`, `methods`, and `events`. For example with the `properties` section:
+- Add a shared definition in the [api-extractor.config.ts file](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/api-extractor.config.ts) within the `copyDocDefinitions` object. The `copyDocDefinitions` object stores shared documentation definitions by section, such as `properties`, `methods`, and `events`. For example with the `properties` section:
   ```ts
   copyDocDefinitions: {
     properties: {
@@ -91,7 +91,7 @@ To add shared component documentation definitions, perform the following:
 In some cases a component may need different verbiage than the default description in `@copyDoc`. For example, most `heading` properties use the verbiage "Specifies the component's heading text." List Item Group uses the more specific description "Specifies the heading text for the nested `calcite-list-item` rows."
 To facilitate using a component-specific description either:
 
-- Use override functions, such as the [`heading` property in api-extractor.config.ts](../api-extractor.config.ts). Name each override function after the target `property`, `method`, or `event` section. Override functions give access to API metadata which can be used to customize `@copyDoc` definitions.
+- Use override functions, such as the [`heading` property in api-extractor.config.ts](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/api-extractor.config.ts). Name each override function after the target `property`, `method`, or `event` section. Override functions give access to API metadata which can be used to customize `@copyDoc` definitions.
   - In the override function example below, the `heading` property uses `apiClass.name` to return a specific value for List Item Group.
 
   ```ts
