@@ -8,6 +8,7 @@ Deprecations should:
 - Provide a migration path when possible
 - Include both the deprecation version and removal target version
 - Be documented consistently across implementation, documentation, and release notes
+- Have concise reasoning documented via the related GitHub Issue, JSDoc, etc.
 
 ## Deprecation notices
 
