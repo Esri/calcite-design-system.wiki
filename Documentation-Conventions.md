@@ -23,7 +23,17 @@ Use to declare the version the API was introduced. Only required for public APIs
 ```tsx
 /**
  * Year of birth of the user.
- *
+ * @public
+ * @since 4.32
+ */
+@property() yearOfBirth?: number;
+```
+
+With `@copyDoc`
+```tsx
+/**
+ * @copyDoc
+ * @public
  * @since 4.32
  */
 @property() yearOfBirth?: number;
