@@ -57,6 +57,7 @@ When it is time to release:
 5. Review the release PR:
    - Ensure the changelog(s) and package versioning look correct.
    - Wait for a changelog-cleaning commit titled `docs: remove prerelease changelog entries` to be pushed **after** the most recent commit on the release branch. This is done by the `remove-prerelease-changelog-entries.yml` action, which runs automatically on changes to a release branch.
+   - If the changelog needs to be manually updated, add a commit to the `release-please` PR **as well** as in the PR body (used for the GitHub release).
 6. Make sure all PR checks pass.
 7. Approve and merge the PR once all checks pass. You will need administrative privileges 🔐 to override the 6-approval rule.
 8. Wait for the release's [Deploy Latest](https://github.com/Esri/calcite-design-system/actions/workflows/deploy-latest.yml) action to finish.
