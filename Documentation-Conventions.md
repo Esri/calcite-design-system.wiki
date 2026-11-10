@@ -39,6 +39,13 @@ With `@copyDoc`
 @property() yearOfBirth?: number;
 ```
 
+### @docGroup and @parent
+
+To support automated linking and grouping of components on the documentation site, the following tags are should be used when applicable:
+
+- `@docGroup`: provide an arbitrary string to group the component by in the documentation site navigation tree. Use the same string to add components to the same group. Capitalization and spaces will appear as-is.
+- `@parent`: provide the parent element name (eg. `calcite-autocomplete`). Creates a link to the component's parent documentation site page.
+
 ## Style guide
 
 Follow these conventions when adding or editing API reference:
