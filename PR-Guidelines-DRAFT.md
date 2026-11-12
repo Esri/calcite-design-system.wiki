@@ -110,7 +110,8 @@ Focus on the following items while reviewing:
 - PR title adheres to conventional commits
 - Ensure all files are relevant to the associated issue
 - Ask clarifying questions about changes if you don't understand something. This ensures knowledge sharing and helps identify information that might be useful to add as comments or rename variables/functions.
-### Comments
+
+## Comments
 
 When commenting, it is crucial to provide the (PR) author with the priority/context of each comment, e.g., what must be changed, what's a nice-to-have, etc.
 
@@ -125,7 +126,7 @@ Be as specific as possible in your comments to offer reasoning and avoid misinte
 
 If there is a lot of back-and-forth between the reviewer and author, reach out via chat or schedule a call to make sure everyone is on the same page. Once everything is resolved, make sure to summarize the discussion points and resolution in the PR before moving forward.
 
-### Submitting
+## Submitting
 
 **Be accurate** in your review submission. This helps the author confidently know when to merge the PR.
 - `Request changes` if the PR requires a second pass from you after updates or if the PR should not be merged in its current state.
