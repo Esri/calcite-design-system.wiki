@@ -48,7 +48,6 @@ When visual snapshots have already been approved, but additional changes were ma
 - If the changes may affect visual behavior: remove and add the label to run the snapshots again, and ping an involved designer or the [`Esri/calcite-designers`](https://github.com/orgs/Esri/teams/calcite-designers) group.
 - If the changes do not affect visual behavior (or are not expected to via rebasing branch etc.): leave the label on but add `skip visual snapshots` in addition, along with a comment that the recent changes should not affect visual behavior.
 
-## Scope context
 ## Deprecation PRs
 
 When a pull request is strictly intended to deprecate an existing feature or component, use the `deprecate` commit type. This type is reserved for noting changes under the "Deprecations" section of the changelog.
