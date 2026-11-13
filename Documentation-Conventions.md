@@ -224,7 +224,7 @@ export default {
 
 - Story names should be camelCased
 - All stories need to import the `storyFilters` util and include it in the default export so stories can be properly filtered
-- Update the [main custom theme](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/src/05-custom-theme.stories.mdx) story instead of adding a specific story showing how to use a custom CSS prop
+- Update the [main custom theme](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/src/custom-theme.stories.ts) story instead of adding a specific story showing how to use a custom CSS prop
 - Should only have HTML for the component or use case itself (e.g., no need to wrap in calcite-label)
 - Update the `simple` story with a corresponding knob instead of adding a story specific to a new prop
 - Don't add or update a story if it is covered by an existing one
@@ -245,4 +245,4 @@ export default {
 
 ### Using utilities
 
-There are a variety of Storybook [helpers](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/.storybook/helpers.ts) and [utilities](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/.storybook/utils.tsx) that should be used for common patterns. You can use existing stories as a reference for when/how the utilities and helpers should be used.
+There are a variety of Storybook [helpers](https://github.com/Esri/calcite-design-system/blob/main/packages/calcite-components/.storybook/helpers.ts) and [utilities](https://github.com/Esri/calcite-design-system/blob/dev/packages/components/.storybook/utils.ts) that should be used for common patterns. You can use existing stories as a reference for when/how the utilities and helpers should be used.
