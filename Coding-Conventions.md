@@ -112,8 +112,6 @@ Follow [Lumina's listener guidance](https://webgis.esri.com/references/lumina/ev
 
 ### Event handling guidelines: Programmatic vs User-initiated actions.
 
-<img alt="status" src="https://img.shields.io/badge/status-draft-yellow?style=for-the-badge">
-
 #### User-Initiated Events
 
 Public interaction events communicate state changes caused by user interaction.
