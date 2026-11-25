@@ -128,9 +128,9 @@ Do not emit related events when the action does not change the state represented
 
 For example, closing the selected tab closes that tab and changes selection. Emit the close event and the tab-selection events. Closing an unselected tab closes that tab but leaves selection unchanged. Emit the close event, but not selection events.
 
-#### Lifecycle events
+#### Transition events
 
-Lifecycle events that signal the start or completion of an asynchronous component transition may emit for both user-initiated and programmatic changes.
+Transition events that signal the start or completion of an asynchronous component transition may emit for both user-initiated and programmatic changes.
 
 For example, consumers may rely on `before-open`, `open`, `before-close`, and `close` events to coordinate work with an open or close transition.
 
