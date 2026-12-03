@@ -150,7 +150,14 @@ For instance: `placement: "start" | "end" = "start";` is preferred to `placement
 
 ### Reflecting to attributes
 
-Follow [Lumina's reflected-property guidance](https://webgis.esri.com/references/lumina/properties#reflected-properties). Limit reflection to useful state or styling attributes rather than frequently changing data or content.
+Follow [Lumina's reflected-property guidance](https://webgis.esri.com/references/lumina/properties#reflected-properties). Additionally, favor reflecting properties that:
+
+- Are static or change infrequently (e.g., range limits rather than user-controlled values).
+- Represent configuration or state rather than rich data or content (e.g., a mode rather than a placeholder, title, or summary).
+- Enable or simplify internal styling.
+- Are public and belong to a public component.
+
+Selective reflection gives consumers greater flexibility when querying and styling components and helps preserve component configuration and state when cloning elements. This is particularly important in framework environments where properties may be set instead of attributes.
 
 ## Focus support
 
