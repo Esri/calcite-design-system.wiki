@@ -55,7 +55,7 @@
 - **[Documentation Conventions](https://github.com/Esri/calcite-design-system/wiki/Documentation-conventions)**
 - **[General Resources](https://github.com/Esri/calcite-design-system/wiki/general-resources)**
 - **[Documentation Tooling (historical)](https://github.com/Esri/calcite-design-system/wiki/Documentation-Tooling)**
-- **[PR Review Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Review-Guidelines)**
+- **[PR Guidelines](https://github.com/Esri/calcite-design-system/wiki/PR-Guidelines)**
 
 ## Release, Planning & Quality
 
