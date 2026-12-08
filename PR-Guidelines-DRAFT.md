@@ -10,27 +10,27 @@ This document outlines Calcite's guidelines for authoring and reviewing pull req
 
 When opening a new PR, follow these steps:
 1. Open the PR as a **draft**, allowing iteration and refinement before formal team review.
-  1. Draft PRs should not be reviewed unless explicitly requested. This helps avoid spending time on code that is still evolving.
+	1. Draft PRs should not be reviewed unless explicitly requested. This helps avoid spending time on code that is still evolving.
 2. Ensure the PR title adheres to the [conventional commit format](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#commit-message-format)
 3. Ensure the PR description clearly explains the changes made (intent), scope, test coverage, and any known limitations.
-  1. If the PR includes a deprecation, refer to the [deprecation](#deprecation-prs) section.
+	1. If the PR includes a deprecation, refer to the [deprecation](#deprecation-prs) section.
 4. If there are visual changes or additions, add the `pr ready for visual snapshots` label. If not, add the `skip visual snapshots` label.
-  1. See the [visual changes](#visual-changes-snapshots) section for more information about re-running or skipping snapshots.
+	1. See the [visual changes](#visual-changes-snapshots) section for more information about re-running or skipping snapshots.
 5. Request an initial review from GitHub Copilot to catch any errors or improvement opportunities.
-  1. **Ensure** all Copilot review comments are resolved before moving on, using your best judgement. Some suggestions may not align with our tech stack, best practices, or conventions. **Resolve the comments** using the [built-in resolution options](https://github.blog/changelog/2026-08-27-copilot-code-review-resolution-reasons-and-expanded-capabilities/), and add a comment with the relevant context.
+	1. **Ensure** all Copilot review comments are resolved before moving on, using your best judgement. Some suggestions may not align with our tech stack, best practices, or conventions. **Resolve the comments** using the [built-in resolution options](https://github.blog/changelog/2026-08-27-copilot-code-review-resolution-reasons-and-expanded-capabilities/), and add a comment with the relevant context.
 6. Perform a self-review of the PR, adding comments to areas where extra context may be helpful or special attention is required.
 7. Address relevant CI check failures.
-  1. If checks are failing unexpectedly, reach out in the [Core - Development Teams channel](https://teams.microsoft.com/l/channel/19%3A4f39d2df65734cf4a4a1843eea9aa040%40thread.skype/Core%20-%20Development?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) with the check link/error and cc [@jcfranco](https://github.com/jcfranco)
+	1. If checks are failing unexpectedly, reach out in the [Core - Development Teams channel](https://teams.microsoft.com/l/channel/19%3A4f39d2df65734cf4a4a1843eea9aa040%40thread.skype/Core%20-%20Development?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) with the check link/error and cc [@jcfranco](https://github.com/jcfranco)
 8. Mark the PR as ready for review, and request reviewers based on the PR's scope.
 8. Mark the PR as ready for review, and [request reviewers](#requesting-reviewers) based on the PR's scope
-  1. Use the PR body or comments to call out areas that need review from a specific individual or group.
+	1. Use the PR body or comments to call out areas that need review from a specific individual or group.
 
 ## Requesting Reviewers
 
 Request reviews for a PR in the following order:
 
 1. Specific team members that recently worked on the affected files based on GitHub suggestions, Git Blame, or your knowledge of team members area of focus.
-  1. If a specific reviewer is not applicable or extra eyes are needed, use the [`Esri/calcite-devs`](https://github.com/orgs/Esri/teams/calcite-devs) group. **This group notifies all Calcite developers, so be wary of overusing it**.
+	1. If a specific reviewer is not applicable or extra eyes are needed, use the [`Esri/calcite-devs`](https://github.com/orgs/Esri/teams/calcite-devs) group. **This group notifies all Calcite developers, so be wary of overusing it**.
 2. **If UI or UX changes have been made**, request a review from the related designer or the [`Esri/calcite-designers`](https://github.com/orgs/Esri/teams/calcite-designers) group to review screenshot diffs and optionally mention them to increase visibility (especially for design-driven updates).
 3. **If JSDoc/documentation changes have been made**, request a review from the [`Esri/calcite-pes`](https://github.com/orgs/Esri/teams/calcite-pes) group to ensure documentation style and tone consistency.
 
@@ -150,6 +150,6 @@ If there is a lot of back-and-forth between the reviewer and author, reach out v
 
 - `Request changes` if the PR requires a second pass from you after updates or if the PR should not be merged in its current state.
 - `Approve` the PR if it can be merged in its current state.
-  - If the PR only requires a couple straightforward changes, you can approve it and communicate that the PR can be merged once those changes are resolved through trivial and direct changes.
+	- If the PR only requires a couple straightforward changes, you can approve it and communicate that the PR can be merged once those changes are resolved through trivial and direct changes.
 
 Getting extra pairs of eyes on reviews is always a good idea, but not necessary. If you'd like to get someone else to take a look, please mention them or add them as reviewers. Similarly, if you are unfamiliar with the changes, please call this out to give a better idea on whether additional reviewers may be needed. If you're unsure on who to contact, refer to the [requesting reviewers](#requesting-reviewers) section.
