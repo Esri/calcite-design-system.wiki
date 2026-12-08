@@ -15,7 +15,7 @@ When opening a new PR, follow these steps:
 3. Ensure the PR description clearly explains the changes made (intent), scope, test coverage, and any known limitations.
 	1. If the PR includes a deprecation, refer to the [deprecation](#deprecation-prs) section.
 4. If there are visual changes or additions, add the `pr ready for visual snapshots` label. If not, add the `skip visual snapshots` label.
-	1. See the [visual changes](#visual-changes-snapshots) section for more information about re-running or skipping snapshots.
+	1. See the [visual changes](#visual-changes--snapshots) section for more information about re-running or skipping snapshots.
 5. Request an initial review from GitHub Copilot to catch any errors or improvement opportunities.
 	1. **Ensure** all Copilot review comments are resolved before moving on, using your best judgement. Some suggestions may not align with our tech stack, best practices, or conventions. **Resolve the comments** using the [built-in resolution options](https://github.blog/changelog/2026-08-27-copilot-code-review-resolution-reasons-and-expanded-capabilities/), and add a comment with the relevant context.
 6. Perform a self-review of the PR, adding comments to areas where extra context may be helpful or special attention is required.
