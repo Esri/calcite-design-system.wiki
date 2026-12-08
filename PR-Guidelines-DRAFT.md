@@ -21,7 +21,6 @@ When opening a new PR, follow these steps:
 6. Perform a self-review of the PR, adding comments to areas where extra context may be helpful or special attention is required.
 7. Address relevant CI check failures.
 	1. If checks are failing unexpectedly, reach out in the [Core - Development Teams channel](https://teams.microsoft.com/l/channel/19%3A4f39d2df65734cf4a4a1843eea9aa040%40thread.skype/Core%20-%20Development?groupId=56fae21a-9407-4943-859f-a9bfcf0bbad3&tenantId=aee6e3c9-711e-4c7c-bd27-04f2307db20d&ngc=true) with the check link/error and cc [@jcfranco](https://github.com/jcfranco)
-8. Mark the PR as ready for review, and request reviewers based on the PR's scope.
 8. Mark the PR as ready for review, and [request reviewers](#requesting-reviewers) based on the PR's scope
 	1. Use the PR body or comments to call out areas that need review from a specific individual or group.
 
@@ -130,7 +129,7 @@ Focus on the following items while reviewing:
 - Adhering to guidelines 🤝📚
 - Improvements or alternatives to a solution, if applicable
 - Typos and grammar
-- PR title adheres to [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/)
+- PR title adheres to the [conventional commit format](https://github.com/Esri/calcite-design-system/blob/dev/CONTRIBUTING.md#commit-message-format)
 - Ensure all changes are relevant to the associated issue
 - Ask clarifying questions about changes if you don't understand something. This ensures knowledge sharing and helps identify information that might be useful to add as comments or rename variables/functions.
 
