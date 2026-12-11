@@ -21,7 +21,7 @@ These are general guidelines and may vary depending on impact, migration complex
 
 | Type          | Recommended support window                                    |
 | ------------- | ------------------------------------------------------------- |
-| Components    | At least 2 major release cycles                               |
+| Components    | 1 full major release cycle after deprecation <br/><br/> Ex. a component deprecated during 5.x must be supported for all of 6.x, and then removed in 7.0 |
 | Component API | Closest or next major release depending on deprecation timing |
 | Design tokens | 1 to 2 major release cycles depending on impact               |
 
