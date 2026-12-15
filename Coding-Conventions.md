@@ -159,6 +159,97 @@ Follow [Lumina's reflected-property guidance](https://webgis.esri.com/references
 
 Selective reflection gives consumers greater flexibility when querying and styling components and helps preserve component configuration and state when cloning elements. This is particularly important in framework environments where properties may be set instead of attributes.
 
+> [!NOTE]
+> Reflected properties with `useDefault: true` do not automatically expose their initial defaults as attributes. See [Default values](#default-values) for styling and querying implications.
+
+### Default values
+
+Declare `useDefault: true` on properties with defined construction-time defaults, regardless of whether they reflect. This includes initialized accessors.
+
+```ts
+@property({ reflect: true, useDefault: true })
+placement: "start" | "end" = "start";
+
+@property({ useDefault: true })
+active = false;
+```
+
+Omit `useDefault` when the property has no construction-time default:
+
+```ts
+@property({ reflect: true })
+href?: string;
+```
+
+Values such as `false`, `0`, empty strings, arrays, and objects are defined defaults. `undefined` represents the absence of a value, regardless of whether the property is required.
+
+Do not initialize a property solely to use `useDefault`. Values derived later from content, parent components, controllers, or lifecycle logic are ordinary property updates, not construction-time defaults.
+
+For properties with `useDefault: true`:
+
+- Removing the corresponding observed attribute restores the component-provided default, regardless of whether the property reflects.
+- For reflected properties, the initial default does not automatically create an attribute. Subsequent assignments follow normal reflection behavior, including explicit assignments of the default.
+
+> [!NOTE]
+> Choose `reflect` independently. It controls property-to-attribute synchronization, not whether observed attributes update properties. `useDefault` does not normalize assigned property values. See [Reflecting to attributes](#reflecting-to-attributes) for reflection guidance.
+
+#### Default-dependent styles
+
+When styling a reflected default, match both the explicit default attribute value and the absence of the attribute:
+
+```scss
+:host(:is([placement="start"], :not([placement]))) {
+  /* start placement styles */
+}
+```
+
+Keep explicit non-default selectors unchanged. Retain the explicit default value so the stylesheet's assumption is visible and can be validated against the component source.
+
+Read effective values from component properties rather than assuming corresponding attributes exist.
+
+### Handling property updates
+
+With `useDefault: true` and `reflect: true`, assigning an unchanged default while its corresponding attribute is absent can still register the property in `changes`.
+
+A property appearing in `changes` does not necessarily indicate a value change.
+
+For behavior that requires an actual value change, such as emitting change events or starting transitions, compare the previous and current values. Preserve any required initial-render checks:
+
+```ts
+if (
+  changes.has("open") &&
+  changes.get("open") !== this.open &&
+  (this.hasUpdated || this.open !== false)
+) {
+  this.openHandler();
+}
+```
+
+Use the previous value recorded in `changes` rather than introducing additional tracking state. Continue using `changes.has()` alone when reflection-only updates are acceptable, such as ordinary recomputation.
+
+This distinction is particularly important for Boolean defaults. Assigning an unchanged `false` leaves the attribute absent, so repeated assignments can continue to request updates.
+
+#### Synchronizing and normalizing properties
+
+Skip unchanged writes when synchronizing or normalizing values to avoid unnecessary lifecycle updates and potential update cycles:
+
+```ts
+if (child.open !== this.open) {
+  child.open = this.open;
+}
+```
+
+Compare the current and next values rather than skipping default-valued writes. A parent's default must still replace a child's non-default value.
+
+For one-way Boolean actions, use logical assignment as shorthand for conditional assignment to avoid invoking the setter unnecessarily:
+
+```ts
+this.open &&= false; // Close if open.
+this.open ||= true; // Open if closed.
+```
+
+When synchronizing Boolean properties between components, use an explicit comparison and assignment to propagate changes in both directions (`true` to `false` and vice versa).
+
 ## Focus support
 
 Components with focusable content, must implement the following pattern:
@@ -334,9 +425,9 @@ export type ChildComponentLikeElement = ChildComponentLike & HTMLElement;
 export class CustomItem extends LitElement implements ChildComponentLike {
   private childComponentRef = createRef<Child>();
 
-  @property() required = false;
-  @property() props = "";
-  @property({ type: Number }) from = 0;
+  @property({ useDefault: true }) required = false;
+  @property({ useDefault: true }) props = "";
+  @property({ type: Number, useDefault: true }) from = 0;
 
   @method() async parent(): Promise<string> {
     return this.childComponentRef.value!.parent();
